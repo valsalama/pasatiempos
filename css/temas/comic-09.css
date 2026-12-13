@@ -1,0 +1,88 @@
+/* ==========================================================
+   Pasatiempos · temas/comic-09.css
+   10.09 Publicidad vintage pop
+   Papel de revista de los 50 con trama de puntos en turquesa, rojo y amarillo,
+   un televisor sonriente propio como mascota y estallidos de oferta.
+   ========================================================== */
+
+html[data-diseno="comic-09"] {
+  color-scheme: light;
+  --linea: #1a1a1a;
+  --hoja: #f4e6c4;
+  --pagina-color: #f4e6c4;
+  --pagina-img: radial-gradient(rgba(42, 111, 143, .28) 2px, transparent 2.6px), linear-gradient(115deg, #f4e6c4 0 52%, #f2b134 52% 53%, #f4e6c4 53%);
+  --pagina-tam: 14px 14px, 100% 100%;
+  --sobre-pagina: #1a1a1a;
+  --sobre-pagina-suave: #3a3a3a;
+  --trama-color: rgba(224, 69, 47, .12);
+
+  --superficie: #fff8e8;
+  --superficie-2: #f8ebcc;
+  --tinta: #1a1a1a;
+  --tinta-suave: #5a4a3a;
+  --acento: #e0452f;
+  --sobre-acento: #fff;
+  --lila: #2a6f8f;
+  --borde: #1a1a1a;
+  --contorno: #1a1a1a;
+  --velo: rgba(30, 20, 10, .55);
+  --barra: #2a6f8f;
+  --barra-linea: #1a1a1a;
+  --btn-h-fondo: #fff3d0;
+  --btn-h-texto: #1a1a1a;
+  --btn-p-borde: #1a1a1a;
+  --btn-p-h-fondo: #f05a42;
+  --btn-p-h-texto: #fff;
+  --sel: #cfe6ef;
+  --sel-fondo: #2a6f8f;
+  --sel-texto: #fff;
+  --tecla-a-fondo: #e0452f;
+  --tecla-a-texto: #fff;
+  --celeb-titulo: #e0452f;
+  --vista-fondo: #fff8e8;
+  --marco-fondo: #fffdf6;
+
+  --acierto-f: #cfe6ef; --acierto-b: #2a6f8f; --acierto-t: #0f3a4f;
+  --error-fondo: #fbd2c8; --error-texto: #9a1f10;
+  --marcador: #f2b134; --sobre-marcador: #1a1a1a;
+  --igual: #fbf0d8; --par: #f8ebcc;
+  --bandera: #e0452f;
+  --oculta-bg: #9cc8d8;
+  --n1: #2a6f8f; --n2: #3a8a4a; --n3: #e0452f; --n4: #1d3a6f; --n5: #9a4a1a; --n6: #1a8a86; --n7: #1a1a1a; --n8: #5a4a3a;
+  --d48-fondo: #2a6f8f;
+  --d48-hueco: rgba(255, 248, 232, .25);
+  --t2: #fff8e8; --t4: #f8e6b8; --t8: #f2b134; --t16: #f0902a; --t32: #e0452f; --t64: #b8301f;
+  --t128: #7fc4d8; --t256: #2a6f8f; --t512: #1d4f6f; --t1024: #e86a9a; --t2048: #1a1a1a; --tmax: #000;
+  --tx1: #1a1a1a; --tx2: #1a1a1a; --tx3: #fff; --tx4: #fff;
+  --horca: #1a1a1a; --soga: #9a4a1a;
+  --nono-lleno: #2a6f8f;
+  --bloque-bg: #e0452f; --bloque-borde: #1a1a1a;
+  --sticker: #e0452f;
+  --vida-bg: #e0452f;
+  --pal-1: #e0452f; --pal-2: #2a6f8f; --pal-3: #3a8a4a; --pal-4: #f2b134; --pal-5: #8a5ab0;
+  --pal-6: #1a8a86; --pal-7: #f0902a; --pal-8: #e86a9a; --pal-9: #1a1a1a;
+  --sopa-h0: 190; --sopa-s: 55%; --sopa-l: 82%;
+  --confeti: #e0452f, #2a6f8f, #f2b134, #fff8e8, #1a1a1a;
+  --estallido: #f2b134;
+  --onomato-color: #e0452f;
+}
+
+html[data-diseno="comic-09"] .barra { border-bottom: 3px solid #1a1a1a; }
+html[data-diseno="comic-09"] :is(.marca, .marca__texto, .marca__logo) { color: #fff8e8; }
+html[data-diseno="comic-09"] .barra .btn-icono { background: #fff8e8; }
+html[data-diseno="comic-09"] .juego__titulo { color: #2a6f8f; text-shadow: 3px 3px 0 #f2b134; }
+html[data-diseno="comic-09"] .dato { background: #f2b134; }
+
+/* Mascota: el televisor sonriente, y estallidos de oferta */
+html[data-diseno="comic-09"] .md__e3 { left: 1vw; bottom: 3vh; width: clamp(130px, 14vw, 220px); aspect-ratio: 240 / 250; background-image: url("../../img/temas/comic-tele.svg"); }
+@keyframes c09-salta { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-12px) rotate(3deg); } }
+html[data-diseno="comic-09"][data-efectos="completos"] .md__e3 { animation: c09-salta 1.4s ease-in-out infinite; }
+html[data-diseno="comic-09"] .md__e1 { --onomato: "¡GRATIS!"; right: 1.5vw; top: 16vh; width: 190px; height: 140px; }
+html[data-diseno="comic-09"] .md__e2 { --onomato: "¡NUEVO!"; --estallido: #7fc4d8; --onomato-color: #fff8e8; left: 1.5vw; top: 18vh; }
+
+/* Piezas: avisos con fondos de color pleno que se alternan */
+html[data-diseno="comic-09"] .md__item:nth-child(4n + 1) .md-pieza { --pieza-fondo: #fff8e8; }
+html[data-diseno="comic-09"] .md__item:nth-child(4n + 2) .md-pieza { --pieza-fondo: #cfe6ef; }
+html[data-diseno="comic-09"] .md__item:nth-child(4n + 3) .md-pieza { --pieza-fondo: #fbd9a0; }
+html[data-diseno="comic-09"] .md__item:nth-child(4n + 4) .md-pieza { --pieza-fondo: #f6c6bc; }
+html[data-diseno="comic-09"] .md-pieza__nombre { color: #1a1a1a; }

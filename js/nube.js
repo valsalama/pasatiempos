@@ -102,7 +102,37 @@
       const { data } = await cliente.from('perfiles').select('apodo').eq('id', sesion.user.id).maybeSingle();
       apodo = data && data.apodo ? data.apodo : null;
     } catch (e) { /* sin conexión: queda sin apodo cargado hasta el próximo intento */ }
+    await cargarDiseno();
   }
+
+  /* --- Diseño elegido: se guarda en la cuenta para verlo igual en otro celu o compu ---
+     Si en la base todavía no se corrió actualizar-fase-3.sql, la consulta falla y no pasa nada:
+     el diseño queda guardado solo en este navegador, como siempre. */
+  let disenoNube = null;
+  async function cargarDiseno() {
+    disenoNube = null;
+    const D = global.Diseno;
+    if (!D || !sesion || !apodo) return;
+    try {
+      const { data, error } = await cliente.from('perfiles').select('diseno').eq('id', sesion.user.id).maybeSingle();
+      if (error) return;
+      disenoNube = data && typeof data.diseno === 'string' ? data.diseno : null;
+    } catch (e) { return; }
+    if (disenoNube && D.valido(disenoNube)) {
+      if (disenoNube !== D.actual()) D.establecer(disenoNube, { origen: 'nube' });
+    } else if (D.actual() !== 'clasico') {
+      guardarDiseno(D.actual()); // primera vez: sube el que eligió en este navegador
+    }
+  }
+
+  async function guardarDiseno(id) {
+    if (!activa || !sesion || !apodo || id === disenoNube) return;
+    try {
+      const { error } = await cliente.rpc('guardar_diseno', { p_diseno: id });
+      if (!error) disenoNube = id;
+    } catch (e) { /* sin conexión: se vuelve a intentar la próxima vez que elija un diseño */ }
+  }
+  document.addEventListener('diseno:elegido', (e) => { guardarDiseno(e.detail.id); });
 
   async function iniciar() {
     if (!activa) { emitir(); return; }
@@ -170,6 +200,7 @@
       apodo = data;
       emitir();
       sincronizar().then((n) => { if (n) emitir(); });
+      cargarDiseno();
       return { ok: true, apodo: data };
     } catch (e) { return { ok: false, mensaje: mensajeDe(e) }; }
   }

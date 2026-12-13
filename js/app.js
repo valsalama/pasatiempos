@@ -45,7 +45,7 @@
     '2048': SVG(
       '<rect x="6" y="6" width="36" height="36"/>' +
       '<text x="24" y="29.5" text-anchor="middle" font-size="12.5" fill="currentColor" ' +
-      'stroke="none" font-weight="700" font-family="Source Serif 4, Georgia, serif">2048</text>'),
+      'stroke="none" font-weight="700" font-family="Fraunces, Georgia, serif">2048</text>'),
     'nonogramas': SVG(
       '<rect x="6" y="6" width="36" height="36"/>' +
       '<path d="M18 6v36M30 6v36M6 18h36M6 30h36"/>' +
@@ -322,16 +322,12 @@
 
   /* ---------- Celebración (ganaste, fin de partida, etc.) ---------- */
   function crearConfeti(capa) {
-    // Mismo confeti en todas las paletas (cuadrados); cambian los colores
-    const MODELOS = {
-      diario: { forma: '\u25A0', colores: ['#1f3b5c', '#b0801f', '#5a5954', '#8199b7'] },
-      rosa: { forma: '\u25A0', colores: ['#ff6fa5', '#ffb8d2', '#d6336c', '#c3a5ff', '#ffd23f'] },
-      bosque: { forma: '\u25A0', colores: ['#2f6b3f', '#c9921a', '#8fcf9a', '#7a4a14'] },
-      terminal: { forma: '\u25A0', colores: ['#5fd068', '#f0b429', '#b8f5bd', '#0a6b1e'] },
-      oceano: { forma: '\u25A0', colores: ['#0b6bcb', '#5db3ff', '#7fd8e0', '#f2b01e'] }
-    };
-    const modelo = MODELOS[global.Estilo ? global.Estilo.actual() : 'diario'] || MODELOS.diario;
-    const colores = modelo.colores;
+    // Papelitos con los colores de la aldea: tejas, pasto, trigo, pizarra
+    const modelo = { forma: '\u25A0', colores: ['#c0673f', '#6f8f4e', '#d9a441', '#56657a', '#e8d9b8'] };
+    // Cada diseño puede traer sus colores en la variable --confeti (lista separada por comas)
+    const propios = global.getComputedStyle(document.documentElement).getPropertyValue('--confeti').trim();
+    const colores = propios ? propios.split(/\s*,\s*/).filter((c) => /^#[0-9a-f]{3,8}$/i.test(c)) : modelo.colores;
+    if (!colores.length) colores.push(...modelo.colores);
     for (let k = 0; k < 22; k++) {
       const s = el('span', { clase: 'confeti', texto: modelo.forma });
       s.style.setProperty('--x', Math.round(Math.random() * 96) + '%');
@@ -400,25 +396,6 @@
   }
 
   /* ---------- Menú ---------- */
-  function crearTarjeta(juego) {
-    const listo = registrados.has(juego.id);
-    const enCurso = listo && Guardado.existe(juego.id);
-
-    let pie;
-    if (!listo) pie = el('span', { clase: 'chip', texto: 'Próximamente, etapa ' + juego.etapa });
-    else if (enCurso) pie = el('span', { clase: 'chip chip--marcador', texto: 'Partida en curso' });
-    else pie = null;
-
-    const tarjeta = el('a', { clase: 'tarjeta', attrs: { href: '#/' + juego.id } },
-      el('span', { clase: 'tarjeta__icono', html: juego.icono }),
-      el('h2', { clase: 'tarjeta__nombre', texto: juego.nombre }),
-      pie ? el('div', { clase: 'tarjeta__pie' }, pie) : null
-    );
-    tarjeta.style.setProperty('--h', juego.hue);
-    return tarjeta;
-  }
-
-  /* Libre / Desafío del día, arriba de cada juego que lo tiene */
   function crearSelectorModo(juego, diario) {
     const libre = el('a', { clase: 'modos__op', texto: 'Partida libre', attrs: { href: '#/' + juego.id + '/libre' } });
     const dia = el('a', { clase: 'modos__op', texto: 'Desafío del día', attrs: { href: '#/' + juego.id + '/diario' } });
@@ -463,60 +440,48 @@
   }
 
   /* ---------- Filtros del menú ---------- */
-  const FILTROS = [
-    { id: 'todos', nombre: 'Todos' },
-    { id: 'logica', nombre: 'Lógica' },
-    { id: 'palabras', nombre: 'Palabras' },
-    { id: 'mesa', nombre: 'Mesa y cartas' }
-  ];
-
-  function filtroGuardado() {
-    const f = Almacen.leer('menu:filtro', 'todos');
-    return FILTROS.some((x) => x.id === f) ? f : 'todos';
+  function infoJuego(id) {
+    const j = JUEGOS.find((x) => x.id === id);
+    if (!j) return null;
+    const listo = registrados.has(j.id);
+    return { id: j.id, nombre: j.nombre, icono: j.icono, listo, enCurso: listo && Guardado.existe(j.id) };
   }
 
-  function crearFiltros(alCambiar) {
-    const grupo = el('div', { clase: 'seg filtros', attrs: { role: 'group', 'aria-label': 'Filtrar juegos por tipo' } });
-    const botones = {};
-    FILTROS.forEach((f) => {
-      const n = f.id === 'todos' ? JUEGOS.length : JUEGOS.filter((j) => j.categoria === f.id).length;
-      const b = el('button', { texto: f.nombre + ' (' + n + ')', attrs: { type: 'button', 'aria-pressed': 'false', 'data-filtro': f.id } });
-      b.addEventListener('click', () => {
-        Almacen.escribir('menu:filtro', f.id);
-        marcar(f.id);
-        alCambiar(f.id);
-      });
-      botones[f.id] = b;
-      grupo.append(b);
-    });
-    function marcar(id) {
-      FILTROS.forEach((f) => botones[f.id].setAttribute('aria-pressed', String(f.id === id)));
-    }
-    marcar(filtroGuardado());
-    return el('div', { clase: 'filtros-caja' }, grupo);
-  }
+  /* El menú es la aldea: una plataforma por juego (js/aldea.js).
+     Con un diseño elegido, el menú lo arma js/menu-diseno.js con las piezas de ese diseño
+     (mismo orden de popularidad). */
+  let aldeaMontada = null;
 
-  function pintarGrilla(filtro) {
-    const grilla = $('#grilla');
-    grilla.replaceChildren();
-    JUEGOS.filter((j) => filtro === 'todos' || j.categoria === filtro).forEach((j) => grilla.append(crearTarjeta(j)));
+  function disenoActivo() {
+    return global.Diseno && global.Diseno.actual() !== 'clasico' ? global.Diseno.actual() : null;
   }
 
   function mostrarMenu() {
+    if (global.Diseno) global.Diseno.alAbrir(null);
     $('#vista-juego').hidden = true;
     $('#vista-menu').hidden = false;
-    const grilla = $('#grilla');
-    grilla.replaceChildren();
-    const filtrosPrevio = $('.filtros-caja');
-    if (filtrosPrevio) filtrosPrevio.remove();
-    grilla.before(crearFiltros(pintarGrilla));
-    pintarGrilla(filtroGuardado());
+    document.body.dataset.vista = 'menu';
+    const contenedor = $('#aldea');
+    if (aldeaMontada) { aldeaMontada.destruir(); aldeaMontada = null; }
+    contenedor.replaceChildren();
+    const diseno = disenoActivo();
+    const orden = global.Aldea ? global.Aldea.orden() : JUEGOS.map((j) => j.id);
+    if (diseno && global.MenuDiseno) aldeaMontada = global.MenuDiseno.montar(contenedor, { el, infoJuego, orden, diseno });
+    else if (global.Aldea) aldeaMontada = global.Aldea.montar(contenedor, { el, infoJuego });
     document.title = 'Pasatiempos: juegos de lógica infinitos';
   }
+
+  // Si cambia el diseño con el menú abierto, se rearma el menú con las piezas nuevas
+  document.addEventListener('diseno:cambio', () => {
+    if (document.body.dataset.vista === 'menu') mostrarMenu();
+  });
 
   /* ---------- Vista de juego ---------- */
   function mostrarJuego(juego, modo) {
     const diario = modo === 'libre' ? false : modo;
+    if (aldeaMontada) { aldeaMontada.destruir(); aldeaMontada = null; }
+    if (global.Diseno) global.Diseno.alAbrir(juego.id);
+    document.body.dataset.vista = 'juego';
     $('#vista-menu').hidden = true;
     const vista = $('#vista-juego');
     vista.hidden = false;
@@ -536,6 +501,9 @@
       cab.append(ayuda);
     }
     vista.append(cab);
+    if (global.Diseno && global.Diseno.enPausa()) {
+      vista.append(el('p', { clase: 'aviso-diseno', texto: 'Este juego se ve con el estilo de la aldea: el diseño que elegiste no deja leer bien su tablero. Al volver al menú, tu diseño sigue puesto.' }));
+    }
     if (hayDiario && !modo) {
       vista.append(crearEleccion(juego));
       document.title = juego.nombre + ' · Pasatiempos';
@@ -690,34 +658,6 @@
     $('#btn-borrar-records').hidden = !hay;
   }
 
-  /* ---------- Selector de diseño ---------- */
-  function iniciarSelectorEstilo() {
-    const dlg = $('#dlg-estilo');
-    const lista = $('#estilo-lista');
-    if (!dlg || !lista || !global.Estilo) return;
-
-    function pintar() {
-      const actual = Estilo.actual();
-      lista.replaceChildren();
-      Estilo.lista().forEach((e) => {
-        const btn = el('button', { clase: 'estilo-op', attrs: { type: 'button', 'data-estilo': e.id, 'aria-pressed': String(e.id === actual) } },
-          el('span', { clase: 'estilo-op__muestra', attrs: { 'aria-hidden': 'true' } }, el('span'), el('span'), el('span')),
-          el('span', { clase: 'estilo-op__nombre', texto: e.nombre }));
-        btn.addEventListener('click', () => {
-          Estilo.establecer(e.id);
-          pintar();
-        });
-        lista.append(el('li', {}, btn));
-      });
-    }
-
-    $('#btn-estilo').addEventListener('click', () => { pintar(); abrirDialogo(dlg); });
-    $('#btn-cerrar-estilo').addEventListener('click', () => cerrarDialogo(dlg));
-    dlg.addEventListener('click', (e) => {
-      if (e.target === e.currentTarget) cerrarDialogo(dlg);
-    });
-  }
-
   function abrirRecords() {
     pintarRecords();
     abrirDialogo($('#dlg-records'));
@@ -741,6 +681,8 @@
 
   function iniciar() {
     Tema.vincular($('#btn-tema'));
+    if (global.SelectorDiseno) global.SelectorDiseno.iniciar({ el, notificar, abrirDialogo, cerrarDialogo });
+    if (global.Sonido) global.Sonido.iniciar({ abrirDialogo, cerrarDialogo });
     limpiarPruebas();
 
     // "Saltar al contenido" (sin código en línea, por la política de seguridad de la página)
@@ -750,8 +692,6 @@
       principal.setAttribute('tabindex', '-1');
       principal.focus();
     });
-
-    iniciarSelectorEstilo();
 
     $('#btn-records').addEventListener('click', abrirRecords);
     $('#btn-cerrar-records').addEventListener('click', () => cerrarDialogo($('#dlg-records')));

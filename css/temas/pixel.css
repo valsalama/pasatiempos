@@ -1,0 +1,175 @@
+/* ==========================================================
+   Pasatiempos · temas/pixel.css
+   Base común de la familia Retro pixel arcade (2.01, 2.03 y 2.10).
+   Esquinas rectas, bordes gruesos con sombra dura, letras pixeladas.
+   Letras: Press Start 2P (títulos y botones), Pixelify Sans (texto) y VT323 (números), en fonts/.
+   Los sonidos los pone js/temas/pixel.js.
+   ========================================================== */
+
+@font-face { font-family: "Press Start 2P"; font-style: normal; font-weight: 400; font-display: swap; src: url("../../fonts/press-start-2p-latin.woff2") format("woff2"); }
+@font-face { font-family: "Pixelify Sans"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../../fonts/pixelify-sans-latin.woff2") format("woff2"); }
+@font-face { font-family: "VT323"; font-style: normal; font-weight: 400; font-display: swap; src: url("../../fonts/vt323-latin.woff2") format("woff2"); }
+
+html[data-diseno^="pixel-"] {
+  --fuente: "Pixelify Sans", "Courier New", monospace;
+  --fuente-titulo: "Press Start 2P", "Courier New", monospace;
+  --w-titulo: 400;
+  --w-neg: 700;
+  --w-fuerte: 600;
+  --ls-titulo: 0;
+  --ls-etq: .06em;
+  --r-celda: 0;
+  --r-chico: 0;
+  --r-medio: 0;
+  --r-grande: 0;
+  --r-dialogo: 0;
+  --r-icono: 0;
+  --r-palabra: 0;
+  --r-pill: 0;
+  --r-seg: 0;
+  --r-circ-juego: 0;
+  --rx-svg: 0;
+  --rx-svg-pt: 0;
+  --trazo-cap: square;
+  --trazo-join: miter;
+  --g: 2px;
+  --g-fuerte: 3px;
+  --desenfoque: none;
+  --pad-marco: 12px;
+  --pad-marco-bm: 10px;
+  --btn-h-mov: translate(-1px, -1px);
+  --btn-a-mov: translate(3px, 3px);
+  --sombra-btn: 4px 4px 0 #000;
+  --sombra-btn-h: 5px 5px 0 #000;
+  --sombra-btn-a: 1px 1px 0 #000;
+  --sombra-dialogo: 8px 8px 0 #000;
+  --sombra-panel: 6px 6px 0 rgba(0, 0, 0, .8);
+  --sombra-marco: 6px 6px 0 rgba(0, 0, 0, .8);
+  --sombra-tablero: 6px 6px 0 rgba(0, 0, 0, .8);
+}
+
+html[data-diseno^="pixel-"] body { -webkit-font-smoothing: none; font-size: 1.05rem; }
+html[data-diseno^="pixel-"] :is(h1, h2, h3) { line-height: 1.4; }
+html[data-diseno^="pixel-"] .juego__titulo { font-size: clamp(1rem, 3.6vw, 1.5rem); }
+html[data-diseno^="pixel-"] .dlg__cab h2 { font-size: .95rem; }
+html[data-diseno^="pixel-"] :is(.icono-svg, .md-pieza__icono svg, .marca__logo, .btn-icono svg) { shape-rendering: crispEdges; }
+html[data-diseno^="pixel-"] :is(.juego__titulo, .marca, .marca__texto, .marca__logo, .pie) { color: var(--sobre-pagina); }
+html[data-diseno^="pixel-"] .marca__texto { font: 400 .85rem/1 var(--fuente-titulo); }
+html[data-diseno^="pixel-"] .barra { border-bottom: 4px solid var(--barra-linea); }
+
+/* Botones de máquina: bisel de pixel y sombra dura que se hunde al apretar */
+html[data-diseno^="pixel-"] :is(.btn, .volver, .btn-icono) {
+  border: 3px solid #000;
+  box-shadow: inset -3px -3px 0 rgba(0, 0, 0, .35), inset 3px 3px 0 rgba(255, 255, 255, .3), 4px 4px 0 #000;
+  font-family: var(--fuente-titulo);
+  font-size: .62rem;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  transition: transform .06s steps(2), box-shadow .06s steps(2);
+}
+html[data-diseno^="pixel-"] :is(.btn, .volver, .btn-icono):active { box-shadow: inset 3px 3px 0 rgba(0, 0, 0, .35), 1px 1px 0 #000; }
+html[data-diseno^="pixel-"] .btn--primario { background: var(--acento); color: var(--sobre-acento); }
+html[data-diseno^="pixel-"] .btn--texto { box-shadow: none; border-color: transparent; }
+html[data-diseno^="pixel-"] .volver { color: var(--tinta); }
+html[data-diseno^="pixel-"] :is(.seg button, .modos__op, .eleccion__op, .chip) { font-family: var(--fuente-titulo); font-size: .58rem; letter-spacing: .03em; }
+html[data-diseno^="pixel-"] :is(.dato__valor, .demo__reloj) { font-family: "VT323", monospace; font-size: 1.7rem; line-height: 1; }
+html[data-diseno^="pixel-"] .dato__etq { font-family: var(--fuente-titulo); font-size: .5rem; }
+html[data-diseno^="pixel-"] :is(.panel, dialog, .eleccion, .dato, .seg, .modos) { border: 3px solid #000; box-shadow: var(--sombra-panel); }
+html[data-diseno^="pixel-"] :is(.wd__celda, .wd__tecla, .cru__celda, .sdk__celda, .an__ficha, .es__letra, .d48__ficha, .pz__ficha) { font-family: var(--fuente); font-weight: 700; }
+
+/* Tableros: borde grueso de pixel y sombra dura */
+html[data-diseno^="pixel-"] #area-juego :is([class*="__marco"], .d48__tablero, .mem__tablero, .kl__mesa, .cx__tablero, .sm__tablero, .wd__grilla) {
+  position: relative;
+  border: 4px solid var(--marco-color);
+  background-color: var(--marco-fondo);
+  background-image: var(--marco-img, none);
+  box-shadow: 0 0 0 4px #000, 10px 10px 0 4px rgba(0, 0, 0, .55), var(--marco-brillo, 0 0 0 transparent);
+}
+
+/* Al ganar: corte de color RGB en el título */
+@keyframes px-glitch {
+  0%, 100% { text-shadow: 2px 0 #ff2a6d, -2px 0 #05d9e8; transform: none; }
+  20% { text-shadow: -3px 0 #ff2a6d, 3px 0 #05d9e8; transform: translateX(2px); }
+  40% { text-shadow: 3px 1px #ff2a6d, -3px -1px #05d9e8; transform: translateX(-2px); }
+  60% { text-shadow: 1px 0 #ff2a6d, -1px 0 #05d9e8; transform: none; }
+}
+html[data-diseno^="pixel-"] .celebracion h2 { font-size: 1.1rem; line-height: 1.5; color: var(--celeb-titulo); }
+html[data-diseno^="pixel-"][data-efectos="completos"] dialog[open] .celebracion h2 { animation: px-glitch .5s steps(4) 3; }
+html[data-diseno^="pixel-"] .confeti { font-family: var(--fuente); }
+
+/* "INSERT COIN" titilando en el aviso de juego en pausa y en la elección */
+@keyframes px-titila { 50% { opacity: 0; } }
+
+/* ---------- Menú: un gabinete arcade por juego ---------- */
+
+html[data-diseno^="pixel-"] .md__lista { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 30px 20px; }
+html[data-diseno^="pixel-"] .md-pieza {
+  --cab: var(--gab-color, #2a2340);
+  padding: 0 10px 0;
+  border: 3px solid #000;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, .35) 0 6px, transparent 6px calc(100% - 6px), rgba(0, 0, 0, .35) calc(100% - 6px)),
+    var(--cab);
+  box-shadow: inset 3px 0 0 rgba(255, 255, 255, .18), 6px 6px 0 rgba(0, 0, 0, .6);
+  color: var(--gab-texto, #fff);
+  transition: transform .08s steps(2);
+}
+html[data-diseno^="pixel-"] .md-pieza:hover { transform: translateY(-4px); }
+html[data-diseno^="pixel-"] .md-pieza:active { transform: translateY(2px); }
+/* Marquesina */
+html[data-diseno^="pixel-"] .md-pieza__tapa {
+  display: grid;
+  place-items: center;
+  height: 26px;
+  margin: 8px 0 8px;
+  border: 3px solid #000;
+  background: var(--marquesina, #ff3a6e);
+  box-shadow: 0 0 12px var(--marquesina, #ff3a6e), inset 0 0 0 2px rgba(255, 255, 255, .35);
+}
+/* Pantalla CRT */
+html[data-diseno^="pixel-"] .md-pieza__pantalla {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border: 6px solid #111;
+  border-radius: 10px / 14px;
+  background:
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, .28) 0 2px, transparent 2px 4px),
+    radial-gradient(ellipse at 50% 45%, var(--pantalla-luz, #18323a), var(--pantalla, #071216) 75%);
+  box-shadow: inset 0 0 14px rgba(0, 0, 0, .8), 0 0 0 2px #000;
+}
+html[data-diseno^="pixel-"] .md-pieza__icono { color: var(--fosforo, #9ff7ff); filter: drop-shadow(0 0 4px var(--fosforo, #9ff7ff)); }
+html[data-diseno^="pixel-"] .md-pieza__nombre {
+  display: grid;
+  place-items: center;
+  min-height: 3.1em;
+  margin: 8px 0 0;
+  font: 400 .58rem/1.5 var(--fuente-titulo);
+  text-transform: uppercase;
+  color: var(--gab-texto, #fff);
+  text-shadow: 2px 2px 0 #000;
+}
+/* Panel de control: joystick y botones */
+html[data-diseno^="pixel-"] .md-pieza__base {
+  position: relative;
+  margin: 8px -10px 0;
+  width: calc(100% + 20px);
+  padding: 22px 6px 6px;
+  border-top: 3px solid #000;
+  background:
+    radial-gradient(circle at 22% 9px, #e8402e 0 5px, #000 5px 6.5px, transparent 7px),
+    linear-gradient(#000, #000) 22% 9px / 3px 10px no-repeat,
+    radial-gradient(circle at 52% 12px, #ffd23f 0 4px, #000 4px 5.5px, transparent 6px),
+    radial-gradient(circle at 66% 12px, #3fd26b 0 4px, #000 4px 5.5px, transparent 6px),
+    radial-gradient(circle at 80% 12px, #3f8bff 0 4px, #000 4px 5.5px, transparent 6px),
+    var(--panel-ctrl, #1b1b24);
+}
+html[data-diseno^="pixel-"] .md-pieza__estado { font: 400 .5rem var(--fuente-titulo); color: var(--fosforo, #9ff7ff); text-transform: uppercase; }
+html[data-diseno^="pixel-"] .md-pieza--pronto { filter: grayscale(.8) brightness(.7); }
+html[data-diseno^="pixel-"][data-efectos="completos"] .md-pieza--curso .md-pieza__estado { animation: px-titila 1s steps(1) infinite; }
+
+@media (max-width: 520px) {
+  html[data-diseno^="pixel-"] .md__lista { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; }
+  html[data-diseno^="pixel-"] .md-pieza__nombre { font-size: .5rem; }
+  html[data-diseno^="pixel-"] :is(.btn, .volver) { font-size: .55rem; }
+}
+html[data-diseno^="pixel-"][data-efectos="bajos"] .md-pieza { transition: none; }

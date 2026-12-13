@@ -1,0 +1,119 @@
+/* ==========================================================
+   Pasatiempos · temas/cozy-02-09.css
+   3.02 Herbario y botánica + 3.09 Domingo en el jardín
+   Luz de jardín desenfocada de fondo, cada juego sobre papel de acuarela con borde menta
+   dentro de un marco de mimbre, flores silvestres en las esquinas, macetas en el menú.
+   ========================================================== */
+
+html[data-diseno="cozy-02-09"] {
+  color-scheme: light;
+  --mimbre: repeating-linear-gradient(45deg, #c9a46a 0 6px, #b38a4e 6px 8px, #d8b77e 8px 14px), repeating-linear-gradient(-45deg, rgba(120, 85, 40, .35) 0 2px, transparent 2px 10px);
+  --hoja: #a9bf8e;
+  --pagina-color: #b7c99a;
+  --pagina-img:
+    radial-gradient(circle at 12% 20%, rgba(255, 250, 220, .75), transparent 22%),
+    radial-gradient(circle at 78% 12%, rgba(255, 244, 200, .6), transparent 18%),
+    radial-gradient(circle at 88% 64%, rgba(230, 245, 210, .55), transparent 20%),
+    radial-gradient(circle at 30% 80%, rgba(255, 255, 235, .45), transparent 16%),
+    radial-gradient(ellipse at 50% 110%, #7f9c62, transparent 60%),
+    linear-gradient(180deg, #d4e0b8, #9fb882);
+  --pagina-tam: 100% 100%;
+  --sobre-pagina: #2f4a28;
+  --sobre-pagina-suave: #43603a;
+
+  --vista-fondo: #fbf8ee;
+  --vista-grosor: 14px;
+  --vista-borde: #c9a46a;
+  --vista-radio: 10px;
+  --vista-img: url("../../img/temas/cozy-flores.svg"), url("../../img/temas/cozy-hoja.svg"), var(--tx-papel);
+  --vista-tam: 120px auto, 64px auto, 220px 220px;
+  --vista-rep: no-repeat, no-repeat, repeat;
+  --vista-pos: left -14px bottom -6px, right 10px top 10px, 0 0;
+  --vista-sombra: inset 0 0 0 6px #dfeedd, inset 0 0 0 7px #b9d3b4, 0 24px 50px -20px rgba(40, 60, 25, .6);
+
+  --superficie: #fffdf6;
+  --superficie-2: #eef2e2;
+  --tinta: #24321f;
+  --tinta-suave: #556b4c;
+  --acento: #5f8a4e;            /* verde hoja */
+  --sobre-acento: #fbfff4;
+  --lila: #d9a23a;
+  --borde: #c9d8bf;
+  --contorno: #6f8a5f;
+  --velo: rgba(30, 45, 25, .5);
+  --barra: rgba(251, 248, 238, .85);
+  --barra-linea: #c9a46a;
+  --btn-h-fondo: #f2f7e8;
+  --btn-p-h-fondo: #4c7540;
+  --btn-p-h-texto: #fbfff4;
+  --sel: #dfeccf;
+  --sel-fondo: #5f8a4e;
+  --sel-texto: #fbfff4;
+  --tecla-a-fondo: #5f8a4e;
+  --tecla-a-texto: #fbfff4;
+
+  --marco-grosor: 2px;
+  --marco-estilo: dashed;
+  --marco-color: #9bb88f;
+  --marco-fondo: #fffdf6;
+  --marco-capas: var(--tx-lino);
+  --marco-tam: 160px 160px, 160px 160px;
+  --marco-sombra: 0 0 0 6px #fffdf6, 0 0 0 7px #cfe0c8, 0 14px 26px -14px rgba(40, 60, 25, .5);
+
+  --acierto-f: #dcebc9;
+  --acierto-b: #6f9a52;
+  --acierto-t: #24401a;
+  --error-fondo: #f6dccf;
+  --error-texto: #8a3a1e;
+  --marcador: #f5dc8a;
+  --sobre-marcador: #24321f;
+  --igual: #eef3e2;
+  --par: #e8efda;
+  --oculta-bg: #cfdcbc;
+  --d48-fondo: #a9bf8e;
+  --d48-hueco: rgba(255, 255, 240, .4);
+  --t2: #fffdf6; --t4: #f3f0d6; --t8: #f5dc8a; --t16: #f2c84b; --t32: #e8a24a; --t64: #d9783a;
+  --t128: #c9a0c4; --t256: #a87aa8; --t512: #8aa66a; --t1024: #5f8a4e; --t2048: #3f6a36; --tmax: #24321f;
+  --tx1: #24321f;
+  --pal-1: #d9783a; --pal-2: #5f86a8; --pal-3: #5f8a4e; --pal-4: #e3b83a; --pal-5: #a87aa8;
+  --pal-6: #4f9a8a; --pal-7: #e8a24a; --pal-8: #d98a9a; --pal-9: #6b5a3a;
+  --sopa-h0: 90;
+  --sopa-s: 40%;
+  --sopa-l: 82%;
+  --confeti: #f2c84b, #ffffff, #c9a0c4, #8aa66a, #d98a9a;
+  --pieza-fondo: #fffdf6;
+}
+
+/* Marco de mimbre alrededor de la hoja */
+html[data-diseno="cozy-02-09"] #vista-juego:not([hidden]) { border-image: var(--mimbre) 14; }
+html[data-diseno="cozy-02-09"] .btn { border-color: #9bb88f; background: #fffdf6; }
+html[data-diseno="cozy-02-09"] .btn--primario { background: #5f8a4e; border-color: #4c7540; color: #fbfff4; }
+html[data-diseno="cozy-02-09"] .dato { border-color: #c9d8bf; background: #f7faef; }
+
+/* Las flores se mecen con viento suave */
+html[data-diseno="cozy-02-09"] .md__e1,
+html[data-diseno="cozy-02-09"] .md__e2 { transform-origin: 50% 100%; }
+html[data-diseno="cozy-02-09"][data-efectos="completos"] .md__e1 { animation: cozy-mece 6s ease-in-out infinite; }
+html[data-diseno="cozy-02-09"][data-efectos="completos"] .md__e2 { animation: cozy-mece 7s ease-in-out -2s infinite; }
+@keyframes c29-mariposa { 0% { transform: translate(0, 0) scale(1, 1); } 25% { transform: translate(30vw, -6vh) scale(.6, 1); } 50% { transform: translate(60vw, 4vh) scale(1, 1); } 75% { transform: translate(30vw, 10vh) scale(.6, 1); } 100% { transform: translate(0, 0) scale(1, 1); } }
+
+/* ---------- Menú: fichas de herbario con cinta washi ---------- */
+html[data-diseno="cozy-02-09"] .md-pieza { border: 1px solid #d8e2cc; }
+html[data-diseno="cozy-02-09"] .md-pieza__tapa {
+  left: 50%; right: auto; top: -8px; width: 64px; height: 20px;
+  border-radius: 2px;
+  transform: translateX(-50%) rotate(-3deg);
+  background: rgba(190, 220, 185, .75) repeating-linear-gradient(90deg, transparent 0 6px, rgba(255, 255, 255, .35) 6px 9px);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .12);
+}
+html[data-diseno="cozy-02-09"] .md__item:nth-child(3n+2) .md-pieza__tapa { background-color: rgba(245, 220, 140, .75); transform: translateX(-50%) rotate(2deg); }
+html[data-diseno="cozy-02-09"] .md__item:nth-child(3n) .md-pieza__tapa { background-color: rgba(225, 190, 220, .7); }
+html[data-diseno="cozy-02-09"] .md-pieza__nombre {
+  padding: 4px 8px;
+  border: 1px solid #b9cfb0;
+  background: #fbfdf5;
+  font-size: .95rem;
+}
+html[data-diseno="cozy-02-09"] .md__e1 { left: 0; bottom: 0; width: clamp(140px, 14vw, 220px); aspect-ratio: 180 / 260; background-image: url("../../img/temas/cozy-flores.svg"); }
+html[data-diseno="cozy-02-09"] .md__e2 { right: 1vw; bottom: 0; width: clamp(110px, 11vw, 160px); aspect-ratio: 140 / 170; background-image: url("../../img/temas/cozy-maceta.svg"); }
+html[data-diseno="cozy-02-09"] .md__e3 { right: calc(1vw + clamp(110px, 11vw, 160px)); bottom: 0; width: clamp(80px, 8vw, 120px); aspect-ratio: 140 / 170; background-image: url("../../img/temas/cozy-maceta.svg"); filter: hue-rotate(-20deg) saturate(.8); }

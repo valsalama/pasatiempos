@@ -1,0 +1,109 @@
+/* ==========================================================
+   Pasatiempos · selector.css
+   Ventana de diseño (js/selector-diseno.js), ventana de sonido (js/sonido.js) y avisos de diseño.
+   Usa las variables del estilo puesto, así que se ve bien en la aldea y en cada diseño.
+   ========================================================== */
+
+/* Con un diseño puesto no hay día y noche: el diseño trae su propio tono */
+html[data-diseno] #btn-tema,
+html[data-diseno-pausa] #btn-tema { display: none; }
+
+dialog.sd { width: min(760px, calc(100% - 24px)); max-height: min(88dvh, 820px); }
+.sd__cuerpo { padding: 4px 20px 20px; }
+
+.sd__grupo { margin: 16px 0 0; padding: 0; border: 0; min-width: 0; }
+.sd__leyenda {
+  padding: 0;
+  margin-bottom: 8px;
+  color: var(--tinta-suave);
+  font: var(--w-neg) .8rem var(--fuente);
+  letter-spacing: var(--ls-etq);
+  text-transform: var(--tt-etq);
+}
+.sd__ops {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+  gap: 12px;
+}
+
+/* Cada diseño: vista previa + nombre. El radio queda accesible pero sin el círculo del navegador */
+.sd-op {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: var(--g-fuerte) solid var(--borde);
+  border-radius: var(--r-medio);
+  background: var(--superficie);
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color .12s ease, transform .12s ease;
+}
+.sd-op:hover { border-color: var(--contorno); transform: translateY(-2px); }
+.sd-op__radio { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.sd-op:has(.sd-op__radio:checked) { border-color: var(--acento); box-shadow: 0 0 0 2px var(--acento); }
+.sd-op:has(.sd-op__radio:focus-visible) { outline: 3px solid var(--lila); outline-offset: 3px; }
+.sd-op__vista { display: block; aspect-ratio: 16 / 10; background: var(--superficie-2); overflow: hidden; }
+.sd-op__img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.sd-op__img--falta { visibility: hidden; }
+.sd-op__texto { display: grid; gap: 2px; padding: 8px 10px 10px; }
+.sd-op__nombre { font: var(--w-neg) 1rem/1.2 var(--fuente-titulo); color: var(--tinta); }
+.sd-op__estado { font-size: .82rem; font-weight: var(--w-neg); color: var(--acento); min-height: 1.1em; }
+.sd-op--cargando { opacity: .75; cursor: progress; }
+
+.sd__error {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border-radius: var(--r-chico);
+  background: var(--error-fondo);
+  color: var(--error-texto);
+  font-weight: var(--w-fuerte);
+}
+
+.sd__efectos { display: flex; flex-wrap: wrap; gap: 8px; }
+.sd__efectos .sd-chip { flex: 1 1 auto; }
+.sd-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border: var(--g) solid var(--borde);
+  border-radius: var(--r-chico);
+  background: var(--superficie);
+  cursor: pointer;
+}
+.sd-chip:has(input:checked) { border-color: var(--acento); background: var(--sel); }
+.sd-chip input { margin: 0; accent-color: var(--acento); width: 18px; height: 18px; flex: none; }
+.sd-chip__texto { display: grid; gap: 1px; font-size: .9rem; color: var(--tinta-suave); }
+.sd-chip__texto strong { color: var(--tinta); font-size: 1rem; }
+
+/* Aviso arriba de un juego que se ve con la aldea porque el diseño elegido lo evita */
+.aviso-diseno {
+  margin: 0 0 14px;
+  padding: 10px 14px;
+  border: var(--g) dashed var(--borde);
+  border-radius: var(--r-chico);
+  background: var(--superficie);
+  color: var(--tinta-suave);
+  font-size: .92rem;
+}
+
+@media (max-width: 520px) {
+  .sd__ops { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .sd-chip { padding: 10px 8px; }
+  .sd-chip__texto strong { font-size: .92rem; }
+  .sd__cuerpo { padding: 4px 14px 16px; }
+}
+
+/* ---------- Ventana de sonido: dos controles de volumen ---------- */
+dialog.vs { width: min(420px, calc(100% - 24px)); }
+.vs__cuerpo { display: grid; gap: 18px; padding: 8px 20px 22px; }
+.vs__fila { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 6px 12px; }
+.vs__nombre { font: var(--w-neg) 1.05rem var(--fuente); color: var(--tinta); }
+.vs__valor { font-size: .92rem; color: var(--tinta-suave); font-variant-numeric: tabular-nums; }
+.vs__control { grid-column: 1 / -1; width: 100%; height: 32px; margin: 0; accent-color: var(--acento); cursor: pointer; }
+.vs__control:focus-visible { outline: 3px solid var(--lila); outline-offset: 2px; }
+
+/* Ícono del parlante: con todo en cero se ve tachado */
+#btn-sonido .icono-parlante__mudo { display: none; }
+#btn-sonido.btn-sonido--mudo .icono-parlante__mudo { display: inline; }
+#btn-sonido.btn-sonido--mudo .icono-parlante__ondas { display: none; }

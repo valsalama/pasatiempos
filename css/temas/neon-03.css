@@ -1,0 +1,102 @@
+/* ==========================================================
+   Pasatiempos · temas/neon-03.css
+   6.03 Vaporwave cyber-grid
+   Atardecer violeta, sol de franjas, montañas de alambre y un suelo de grilla
+   en perspectiva que avanza. Tubos magenta y cian.
+   ========================================================== */
+
+html[data-diseno="neon-03"] {
+  --neon1: #ff3fd0;
+  --neon2: #3ff4ff;
+  --hoja: #1a0730;
+  --pagina-color: #1a0730;
+  --pagina-img: linear-gradient(180deg, #0d0420 0%, #2a0b52 42%, #6a1a7a 60%, #1a0730 60.2%);
+  --pagina-tam: 100% 100%;
+
+  --superficie: #1c0b36;
+  --superficie-2: #29124a;
+  --tinta: #f6eeff;
+  --tinta-suave: #c7b0ee;
+  --acento: #ff3fd0;
+  --lila: #3ff4ff;
+  --borde: #4e2a85;
+  --contorno: #3ff4ff;
+  --btn-h-fondo: #34186a;
+  --btn-h-texto: #fff;
+  --btn-p-h-fondo: #ff79e3;
+  --btn-p-h-texto: #1a0730;
+  --sel: #3a1a6e;
+  --sel-fondo: #3ff4ff;
+  --sel-texto: #0d0420;
+  --tecla-a-fondo: #ff3fd0;
+  --tecla-a-texto: #1a0730;
+  --celeb-titulo: #3ff4ff;
+  --marco-fondo: rgba(13, 4, 32, .88);
+
+  --acierto-f: #0f4a52; --acierto-b: #3ff4ff; --acierto-t: #d4fbff;
+  --error-fondo: #5a0f3f; --error-texto: #ff9ae6;
+  --marcador: #ffe14f; --sobre-marcador: #1a0730;
+  --igual: #2a1450; --par: #241046;
+  --bandera: #ff3fd0;
+  --oculta-bg: #43237a;
+  --n1: #3ff4ff; --n2: #6fff9a; --n3: #ff3fd0; --n4: #b48cff; --n5: #ffb347; --n6: #4ff0d8; --n7: #fff; --n8: #c7b0ee;
+  --d48-fondo: #12052a;
+  --d48-hueco: rgba(63, 244, 255, .08);
+  --t2: #f6eeff; --t4: #d9c6ff; --t8: #3ff4ff; --t16: #4fb8ff; --t32: #8a6bff; --t64: #c44fff;
+  --t128: #ff3fd0; --t256: #ff4f8a; --t512: #ff8a4f; --t1024: #ffe14f; --t2048: #6fff9a; --tmax: #fff;
+  --tx1: #1a0730; --tx2: #1a0730; --tx3: #fff; --tx4: #1a0730;
+  --horca: #3ff4ff; --soga: #ff3fd0;
+  --nono-lleno: #3ff4ff;
+  --bloque-bg: #0a0218; --bloque-borde: #3ff4ff;
+  --sticker: #3ff4ff;
+  --vida-bg: #ff3fd0;
+  --pal-1: #ff3fd0; --pal-2: #3ff4ff; --pal-3: #6fff9a; --pal-4: #ffe14f; --pal-5: #b48cff;
+  --pal-6: #4ff0d8; --pal-7: #ff8a4f; --pal-8: #ff4f8a; --pal-9: #f6eeff;
+  --sopa-h0: 290; --sopa-s: 70%; --sopa-l: 34%;
+  --ic-bg-l: 24%; --ic-fg-l: 82%;
+  --confeti: #ff3fd0, #3ff4ff, #ffe14f, #6fff9a, #b48cff;
+}
+
+/* Sol de franjas (fijo, centrado) y suelo de grilla en perspectiva */
+html[data-diseno="neon-03"] body::before,
+html[data-diseno="neon-03"] body::after { content: ""; position: fixed; z-index: -1; pointer-events: none; }
+html[data-diseno="neon-03"] body::before {
+  top: 16vh; left: 50%;
+  width: min(44vh, 70vw); aspect-ratio: 1;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: linear-gradient(180deg, #ffe66d 0%, #ff9a4f 45%, #ff3fd0 88%);
+  -webkit-mask: linear-gradient(180deg, #000 0 54%, transparent 54% 58%, #000 58% 65%, transparent 65% 70%, #000 70% 77%, transparent 77% 82%, #000 82% 88%, transparent 88% 93%, #000 93%);
+  mask: linear-gradient(180deg, #000 0 54%, transparent 54% 58%, #000 58% 65%, transparent 65% 70%, #000 70% 77%, transparent 77% 82%, #000 82% 88%, transparent 88% 93%, #000 93%);
+  filter: drop-shadow(0 0 40px rgba(255, 63, 208, .7));
+  max-height: 44vh;
+}
+html[data-diseno="neon-03"] body::after {
+  left: -20vw; right: -20vw; top: 60vh; bottom: -30vh;
+  background:
+    linear-gradient(#3ff4ff 1.5px, transparent 1.5px) 0 0 / 100% 52px,
+    linear-gradient(90deg, #ff3fd0 1.5px, transparent 1.5px) 50% 0 / 70px 100%,
+    linear-gradient(180deg, #2a0b52, #0d0420);
+  transform: perspective(260px) rotateX(60deg);
+  transform-origin: 50% 0;
+  -webkit-mask: linear-gradient(180deg, rgba(0, 0, 0, .3), #000 35%);
+  mask: linear-gradient(180deg, rgba(0, 0, 0, .3), #000 35%);
+}
+@keyframes n03-avanza { from { background-position: 0 0, 50% 0, 0 0; } to { background-position: 0 52px, 50% 0, 0 0; } }
+html[data-diseno="neon-03"][data-efectos="completos"] body::after { animation: n03-avanza 1.4s linear infinite; }
+
+/* Montañas de alambre sobre el horizonte (capa del menú) */
+html[data-diseno="neon-03"] .md__e1 {
+  left: 0;
+  width: 100%;
+  height: 18.3vw;
+  top: calc(60vh - 18.3vw + 2px);
+  background: url("../../img/temas/neon-montanas.svg") center bottom / 100% 100% no-repeat;
+  opacity: .9;
+}
+@media (max-width: 1100px) { html[data-diseno="neon-03"] .md__e1 { opacity: .9; } }
+@media (max-width: 700px) { html[data-diseno="neon-03"] .md__e1 { display: block; opacity: .7; } }
+
+/* Las piezas, con un degradé de atardecer en el borde de arriba */
+html[data-diseno="neon-03"] .md-pieza { background: linear-gradient(180deg, rgba(255, 63, 208, .14), rgba(13, 4, 32, .82) 40%); }
+html[data-diseno="neon-03"] :is(.juego__titulo) { font-style: italic; text-shadow: 0 0 4px #fff, 0 0 14px #ff3fd0, 3px 3px 0 #3ff4ff; }

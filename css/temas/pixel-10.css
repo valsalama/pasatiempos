@@ -1,0 +1,141 @@
+/* ==========================================================
+   Pasatiempos · temas/pixel-10.css
+   2.10 Cyberpunk pixel de los 90
+   Callejón de noche con edificios pixelados, lluvia, carteles de neón que fallan
+   y vuelven, tablero verde y violeta en el centro.
+   ========================================================== */
+
+html[data-diseno="pixel-10"] {
+  color-scheme: dark;
+  --hoja: #0d0f1e;
+  --pagina-color: #0d0f1e;
+  --pagina-img:
+    url("../../img/temas/pixel-ciudad.svg"),
+    linear-gradient(180deg, #07080f 0%, #151033 55%, #2a1145 100%);
+  --pagina-tam: 960px 300px, 100% 100%;
+  --sobre-pagina: #e6fff8;
+  --sobre-pagina-suave: #a99fd8;
+
+  --superficie: #161a2e;
+  --superficie-2: #20253f;
+  --tinta: #e6fff8;
+  --tinta-suave: #9fa8d0;
+  --acento: #00f0c8;
+  --sobre-acento: #0d0f1e;
+  --lila: #ff3a6e;
+  --borde: #3a3f6a;
+  --contorno: #000;
+  --velo: rgba(4, 4, 10, .8);
+  --barra: #0a0b17;
+  --barra-linea: #b14fff;
+  --btn-h-fondo: #262c4c;
+  --btn-h-texto: #fff;
+  --btn-p-h-fondo: #4fffe0;
+  --btn-p-h-texto: #0d0f1e;
+  --sel: #12352f;
+  --sel-fondo: #b14fff;
+  --sel-texto: #fff;
+  --tecla-a-fondo: #00f0c8;
+  --tecla-a-texto: #0d0f1e;
+  --celeb-titulo: #00f0c8;
+
+  --marco-color: #b14fff;
+  --marco-fondo: #0f1426;
+  --marco-brillo: 0 0 26px rgba(177, 79, 255, .55);
+
+  --acierto-f: #0d4a3c;
+  --acierto-b: #00f0c8;
+  --acierto-t: #c9fff4;
+  --error-fondo: #4a0f22;
+  --error-texto: #ff9ab4;
+  --marcador: #ffd36e;
+  --sobre-marcador: #0d0f1e;
+  --igual: #1c2440;
+  --par: #191f38;
+  --bandera: #ff3a6e;
+  --oculta-bg: #2f3a66;
+  --oculta-sombra: inset 3px 3px 0 rgba(255, 255, 255, .18), inset -3px -3px 0 rgba(0, 0, 0, .45);
+  --n1: #4fc3ff; --n2: #00f0c8; --n3: #ff3a6e; --n4: #b14fff; --n5: #ffd36e; --n6: #4ff0d8; --n7: #fff; --n8: #9fa8d0;
+  --d48-fondo: #0a0d1c;
+  --d48-hueco: rgba(0, 240, 200, .07);
+  --t2: #e6fff8; --t4: #b8ffef; --t8: #00f0c8; --t16: #00c8a8; --t32: #4fc3ff; --t64: #7a6bff;
+  --t128: #b14fff; --t256: #ff3a6e; --t512: #ff7a3a; --t1024: #ffd36e; --t2048: #39ff6a; --tmax: #fff;
+  --tx1: #0d0f1e; --tx2: #0d0f1e; --tx3: #fff; --tx4: #fff;
+  --horca: #00f0c8;
+  --soga: #ff3a6e;
+  --nono-lleno: #00f0c8;
+  --bloque-bg: #05060c;
+  --bloque-borde: #05060c;
+  --sticker: #00f0c8;
+  --vida-bg: #00f0c8;
+  --pal-1: #ff3a6e; --pal-2: #4fc3ff; --pal-3: #39ff6a; --pal-4: #ffd36e; --pal-5: #b14fff;
+  --pal-6: #00f0c8; --pal-7: #ff7a3a; --pal-8: #ff7ad8; --pal-9: #e6fff8;
+  --sopa-h0: 150;
+  --sopa-s: 70%;
+  --sopa-l: 26%;
+  --ic-bg-l: 24%;
+  --ic-fg-l: 82%;
+  --confeti: #00f0c8, #b14fff, #ff3a6e, #ffd36e, #39ff6a;
+
+  --gab-color: #1a1d33;
+  --marquesina: #00f0c8;
+  --fosforo: #39ff6a;
+  --pantalla: #04140e;
+  --pantalla-luz: #0b2a1f;
+  --panel-ctrl: #0f1120;
+}
+
+/* La ciudad queda abajo y fija; arriba, lluvia */
+html[data-diseno="pixel-10"] body,
+html[data-diseno="pixel-10"] body[data-vista] {
+  background-position: center bottom, 0 0;
+  background-repeat: repeat-x, no-repeat;
+}
+html[data-diseno="pixel-10"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: repeating-linear-gradient(105deg, transparent 0 22px, rgba(160, 200, 255, .13) 22px 23px, transparent 23px 47px);
+  background-size: 100% 100%;
+}
+@keyframes p10-lluvia { from { background-position: 0 0; } to { background-position: -40px 220px; } }
+html[data-diseno="pixel-10"][data-efectos="completos"] body::after { background-size: 300px 220px; animation: p10-lluvia .5s linear infinite; }
+
+/* Botones y paneles: acero oscuro con canto de neón */
+html[data-diseno="pixel-10"] :is(.btn, .volver, .btn-icono) { background: #20253f; color: #00f0c8; border-color: #000; box-shadow: inset 0 -3px 0 #b14fff, 4px 4px 0 #000; }
+html[data-diseno="pixel-10"] .btn--primario { background: #00f0c8; color: #0d0f1e; box-shadow: inset 0 -3px 0 #008a72, 4px 4px 0 #000; }
+html[data-diseno="pixel-10"] :is(.panel, dialog, .eleccion, .dato, .seg, .modos) { border-color: #b14fff; }
+html[data-diseno="pixel-10"] #area-juego :is([class*="__marco"], .d48__tablero, .mem__tablero, .kl__mesa, .cx__tablero, .sm__tablero, .wd__grilla) {
+  box-shadow: 0 0 0 4px #000, 0 0 0 8px #3a1460, 0 0 30px 6px rgba(177, 79, 255, .5), inset 0 0 20px rgba(0, 240, 200, .15);
+}
+html[data-diseno="pixel-10"] :is(.wd__celda, .cru__celda, .sdk__celda, .sl__celda) { border-color: #2c5a4c; }
+html[data-diseno="pixel-10"] :is(.juego__titulo) { color: #e6fff8; text-shadow: 0 0 8px #00f0c8, 3px 3px 0 #b14fff; }
+
+/* Carteles de neón del menú: fallan y vuelven */
+html[data-diseno="pixel-10"] .md__e {
+  font: 400 clamp(.7rem, 1.4vw, 1rem) "Press Start 2P", monospace;
+  padding: 10px 12px;
+  border: 3px solid currentColor;
+  text-shadow: 0 0 8px currentColor;
+  box-shadow: 0 0 14px currentColor, inset 0 0 10px currentColor;
+}
+html[data-diseno="pixel-10"] .md__e1 { top: 16vh; left: 2vw; color: #ff3a6e; transform: rotate(-6deg); }
+html[data-diseno="pixel-10"] .md__e1::before { content: "24 HS"; }
+html[data-diseno="pixel-10"] .md__e2 { top: 22vh; right: 3vw; color: #00f0c8; }
+html[data-diseno="pixel-10"] .md__e2::before { content: "SCORE"; }
+html[data-diseno="pixel-10"] .md__e3 { bottom: 14vh; right: 6vw; color: #b14fff; border: 0; box-shadow: none; font-size: clamp(1rem, 2.4vw, 1.8rem); transform: rotate(-8deg); text-shadow: 3px 3px 0 #000, 0 0 12px #b14fff; }
+html[data-diseno="pixel-10"] .md__e3::before { content: "GG!"; }
+html[data-diseno="pixel-10"] .md__e4 { bottom: 10vh; left: 4vw; color: #39ff6a; border: 0; box-shadow: none; transform: rotate(5deg); text-shadow: 3px 3px 0 #000, 0 0 10px #39ff6a; }
+html[data-diseno="pixel-10"] .md__e4::before { content: "PIXEL CREW"; }
+@keyframes p10-falla { 0%, 18%, 22%, 60%, 64%, 100% { opacity: 1; } 20%, 62% { opacity: .15; } }
+html[data-diseno="pixel-10"][data-efectos="completos"] .md__e1 { animation: p10-falla 4s steps(1) infinite; }
+html[data-diseno="pixel-10"][data-efectos="completos"] .md__e2 { animation: p10-falla 5.3s steps(1) 1s infinite; }
+@media (max-width: 900px) { html[data-diseno="pixel-10"] .md__e { opacity: .4; } }
+
+/* Menú: gabinetes de acero con pantallas verdes y marquesinas que alternan */
+html[data-diseno="pixel-10"] .md__item:nth-child(3n+2) .md-pieza { --marquesina: #b14fff; }
+html[data-diseno="pixel-10"] .md__item:nth-child(3n) .md-pieza { --marquesina: #ff3a6e; }
+html[data-diseno="pixel-10"] .md-pieza { box-shadow: inset 3px 0 0 #b14fff, inset -3px 0 0 #b14fff, 0 0 14px rgba(177, 79, 255, .4), 6px 6px 0 rgba(0, 0, 0, .7); }
+@media (max-width: 1400px) { html[data-diseno="pixel-10"] :is(.md__e1, .md__e2) { display: none; } }

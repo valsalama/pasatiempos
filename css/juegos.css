@@ -788,13 +788,6 @@
    Mastermind, Lights Out y Ta-te-ti
    ========================================================== */
 
-/* ---------- Filtros del menú ---------- */
-.filtros-caja { margin: 0 0 20px; }
-.filtros button { white-space: nowrap; }
-@media (max-width: 520px) {
-  .filtros button { white-space: nowrap; padding: 4px 12px; }
-}
-
 /* Marco común de estos tableros */
 .pz__marco, .han__marco, .mm__marco, .lo__marco, .ttt__marco {
   padding: var(--pad-marco);

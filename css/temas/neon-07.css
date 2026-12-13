@@ -1,0 +1,87 @@
+/* ==========================================================
+   Pasatiempos · temas/neon-07.css
+   6.07 Neón underground
+   Pared de ladrillo a oscuras, manchas de aerosol, tubos fluorescentes arriba
+   y letras de grafiti en verde ácido y rojo.
+   ========================================================== */
+
+html[data-diseno="neon-07"] {
+  --neon1: #39ff88;
+  --neon2: #ff2d55;
+  --hoja: #121214;
+  --pagina-color: #141416;
+  /* Ladrillos: juntas horizontales y verticales alternadas, con una luz cenital */
+  --pagina-img:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(57, 255, 136, .16), transparent 70%),
+    radial-gradient(ellipse 120% 80% at 50% 50%, transparent 40%, rgba(0, 0, 0, .6)),
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='80'><rect width='180' height='80' fill='%230b0b0c'/><g fill='%23222226'><rect x='2' y='2' width='86' height='36'/><rect x='92' y='2' width='86' height='36' fill='%231d1d21'/><rect x='-43' y='42' width='86' height='36' fill='%231f1f23'/><rect x='47' y='42' width='86' height='36'/><rect x='137' y='42' width='86' height='36' fill='%231f1f23'/></g></svg>");
+  --pagina-tam: 100% 100%, 100% 100%, 180px 80px;
+
+  --superficie: #18181c;
+  --superficie-2: #222228;
+  --tinta: #f1f3f0;
+  --tinta-suave: #a9b3ac;
+  --acento: #39ff88;
+  --lila: #ff2d55;
+  --borde: #3a3a42;
+  --contorno: #39ff88;
+  --btn-h-fondo: #20302a;
+  --btn-h-texto: #fff;
+  --btn-p-h-fondo: #7dffb0;
+  --btn-p-h-texto: #07060f;
+  --sel: #1d3a2b;
+  --sel-fondo: #39ff88;
+  --sel-texto: #07060f;
+  --tecla-a-fondo: #39ff88;
+  --tecla-a-texto: #07060f;
+  --celeb-titulo: #39ff88;
+  --marco-fondo: rgba(10, 10, 12, .9);
+
+  --acierto-f: #123d26; --acierto-b: #39ff88; --acierto-t: #d6ffe6;
+  --error-fondo: #4a0f1c; --error-texto: #ff8aa0;
+  --marcador: #ffd23f; --sobre-marcador: #121214;
+  --igual: #20202a; --par: #1a1a20;
+  --bandera: #ff2d55;
+  --oculta-bg: #34343c;
+  --n1: #3fb8ff; --n2: #39ff88; --n3: #ff2d55; --n4: #b48cff; --n5: #ffb347; --n6: #4ff0d8; --n7: #fff; --n8: #a9b3ac;
+  --d48-fondo: #0e0e10;
+  --d48-hueco: rgba(57, 255, 136, .07);
+  --t2: #f1f3f0; --t4: #d6dcd6; --t8: #39ff88; --t16: #21d36c; --t32: #3fb8ff; --t64: #2a7fff;
+  --t128: #ffd23f; --t256: #ff9a2d; --t512: #ff2d55; --t1024: #d41d8a; --t2048: #b48cff; --tmax: #fff;
+  --tx1: #121214; --tx2: #121214; --tx3: #07060f; --tx4: #fff;
+  --horca: #39ff88; --soga: #ff2d55;
+  --nono-lleno: #39ff88;
+  --bloque-bg: #0a0a0c; --bloque-borde: #39ff88;
+  --sticker: #39ff88;
+  --vida-bg: #ff2d55;
+  --pal-1: #ff2d55; --pal-2: #3fb8ff; --pal-3: #39ff88; --pal-4: #ffd23f; --pal-5: #b48cff;
+  --pal-6: #4ff0d8; --pal-7: #ff9a2d; --pal-8: #ff6fb5; --pal-9: #f1f3f0;
+  --sopa-h0: 140; --sopa-s: 60%; --sopa-l: 30%;
+  --ic-bg-l: 22%; --ic-fg-l: 80%;
+  --confeti: #39ff88, #ff2d55, #ffd23f, #3fb8ff, #f1f3f0;
+}
+
+/* Grafiti en la pared y tubos fluorescentes arriba */
+html[data-diseno="neon-07"] .md__e1,
+html[data-diseno="neon-07"] .md__e2 {
+  width: clamp(200px, 26vw, 420px); aspect-ratio: 480 / 260;
+  background: url("../../img/temas/neon-grafiti.svg") center / contain no-repeat;
+  opacity: .75;
+}
+html[data-diseno="neon-07"] .md__e1 { left: -2vw; top: 48vh; transform: rotate(-8deg); }
+html[data-diseno="neon-07"] .md__e2 { right: -3vw; top: 20vh; transform: scaleX(-1) rotate(6deg); }
+html[data-diseno="neon-07"] :is(.md__e3, .md__e4) {
+  top: 64px; height: 6px; width: 22vw; border-radius: 3px;
+  background: #eafff1;
+  box-shadow: 0 0 10px 2px var(--c), 0 0 40px 6px var(--c), 0 20px 80px 10px color-mix(in srgb, var(--c) 35%, transparent);
+}
+html[data-diseno="neon-07"] .md__e3 { --c: #39ff88; left: 8vw; }
+html[data-diseno="neon-07"] .md__e4 { --c: #ff2d55; right: 8vw; background: #ffe6eb; }
+@keyframes n07-tubo { 0%, 100% { opacity: 1; } 3% { opacity: .3; } 5% { opacity: 1; } 7% { opacity: .5; } 9% { opacity: 1; } }
+html[data-diseno="neon-07"][data-efectos="completos"] .md__e4 { animation: n07-tubo 6s linear 1s infinite; }
+
+/* Título del juego en letra de grafiti */
+html[data-diseno="neon-07"] .juego__titulo { font-family: "Permanent Marker", var(--fuente-titulo); text-transform: none; letter-spacing: .02em; font-size: clamp(1.4rem, 5vw, 2.2rem); color: #ff2d55; text-shadow: 0 0 6px #ff2d55, 0 0 20px #ff2d55, 3px 3px 0 #0a0a0b; }
+html[data-diseno="neon-07"] .md-pieza__nombre { font-family: "Permanent Marker", var(--fuente); font-weight: 400; font-size: 1rem; text-transform: none; letter-spacing: .02em; }
+html[data-diseno="neon-07"] .md-pieza { border-radius: 4px; background: rgba(12, 12, 14, .86); }
+html[data-diseno="neon-07"] #vista-juego:not([hidden]) { border-radius: 6px; }

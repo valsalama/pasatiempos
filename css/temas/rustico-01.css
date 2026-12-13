@@ -1,0 +1,127 @@
+/* ==========================================================
+   Pasatiempos · temas/rustico-01.css
+   1.01 Carpintería y madera tallada
+   Tablones de nogal oscuro, marcos con tornillos, fichas de arce tipo letras de madera,
+   pestañas de madera clara que se hunden al tocarlas.
+   ========================================================== */
+
+html[data-diseno="rustico-01"] {
+  color-scheme: light;
+  --hoja: #3a2415;
+  --pagina-color: #3a2415;
+  --pagina-img:
+    linear-gradient(90deg, rgba(0, 0, 0, .38) 0 2px, transparent 2px 100%),
+    var(--tx-veta),
+    var(--tx-grano),
+    linear-gradient(180deg, #4a2e1a, #2f1d10);
+  --pagina-tam: 190px 100%, 520px 260px, 180px 180px, 100% 100%;
+  --sobre-pagina: #f3e1bd;
+  --sobre-pagina-suave: #d8bf93;
+
+  --vista-borde: #5a3519;
+  --vista-estilo: ridge;
+  --vista-fondo: #d9b885;
+  --vista-img: var(--tornillo), var(--tornillo), var(--tornillo), var(--tornillo), var(--tx-veta-clara), var(--tx-grano);
+  --superficie: #ead2a4;        /* arce claro */
+  --superficie-2: #d9b97f;
+  --tinta: #2b1a0e;
+  --tinta-suave: #5c3f25;
+  --acento: #7b3d18;            /* nogal teñido */
+  --sobre-acento: #f8e9c9;
+  --lila: #e0912f;
+  --borde: #b88f5a;
+  --contorno: #4a2c17;
+  --velo: rgba(20, 10, 4, .66);
+  --barra: #2d1b0f;
+  --barra-linea: #1c1009;
+  --panel-img: var(--tx-veta-clara), var(--tx-grano);
+  --btn-img: var(--tx-veta-clara), linear-gradient(180deg, #f0dcb3, #d7b47a);
+  --btn-canto: #6e4524;
+  --btn-p-img: var(--tx-veta), linear-gradient(180deg, #9a5528, #6b3414);
+  --btn-h-fondo: #f2dfb9;
+  --btn-p-borde: #3a200e;
+  --btn-p-h-fondo: #8e4a1f;
+  --btn-p-h-texto: #fff4dc;
+  --sel: #f0d9a8;
+  --sel-fondo: #7b3d18;
+  --sel-texto: #fff4dc;
+  --tecla-a-fondo: #7b3d18;
+  --tecla-a-texto: #fff4dc;
+
+  --marco-color: #5a3519;
+  --marco-estilo: ridge;
+  --marco-fondo: #8a5a33;
+  --marco-capas: var(--tornillo), var(--tornillo), var(--tornillo), var(--tornillo), var(--tx-veta), var(--tx-grano);
+  --marco-rep: no-repeat, no-repeat, no-repeat, no-repeat, repeat, repeat;
+  --marco-pos: left 2px top 2px, right 2px top 2px, left 2px bottom 2px, right 2px bottom 2px, 0 0, 0 0;
+  --marco-tam: 11px 11px, 11px 11px, 11px 11px, 11px 11px, 520px 260px, 180px 180px;
+
+  --acierto-f: #c7d79a;
+  --acierto-b: #5f7a2e;
+  --acierto-t: #253310;
+  --error-fondo: #e9b49a;
+  --error-texto: #7a2410;
+  --marcador: #f1c25e;
+  --sobre-marcador: #2b1a0e;
+  --igual: #e3caa0;
+  --par: #dcc093;
+  --oculta-bg: #b88a52;
+  --oculta-sombra: inset 1px 1px 0 rgba(255, 236, 200, .5), inset -2px -2px 0 rgba(60, 30, 10, .35);
+  --d48-fondo: #6b4325;
+  --d48-hueco: rgba(255, 230, 190, .16);
+  --t2: #f1dfba; --t4: #e9cd98; --t8: #ddb173; --t16: #cf9350; --t32: #bb7337; --t64: #a2562a;
+  --t128: #8c6b35; --t256: #725227; --t512: #5b3d1c; --t1024: #452c13; --t2048: #2f1d0c; --tmax: #1d1208;
+  --tx1: #2b1a0e;
+  --horca: #4a2c17;
+  --soga: #a67b47;
+  --pal-1: #a84a24; --pal-2: #3f6382; --pal-3: #5a7a35; --pal-4: #d39a2e; --pal-5: #7a4f78;
+  --pal-6: #2f7a72; --pal-7: #c86e2c; --pal-8: #b45f6c; --pal-9: #5a3c22;
+  --sopa-h0: 30;
+  --sopa-s: 46%;
+  --sopa-l: 74%;
+  --confeti: #ead2a4, #c98a4a, #7b3d18, #f1c25e, #5a7a35;
+}
+
+/* Celdas de letras y números como fichas de madera con bisel */
+html[data-diseno="rustico-01"] :is(.wd__celda, .cru__celda, .an__ficha, .an__slot, .es__letra, .cr__celda, .sdk__celda, .pz__ficha, .pr__casilla) {
+  box-shadow: inset 1px 1px 0 rgba(255, 245, 220, .55), inset -1px -2px 0 rgba(80, 45, 15, .28);
+}
+html[data-diseno="rustico-01"] :is(.wd__celda, .an__ficha, .es__letra, .d48__ficha, .pz__ficha) {
+  font-family: "Alegreya SC", var(--fuente);
+  font-weight: 700;
+}
+html[data-diseno="rustico-01"][data-efectos="completos"] :is(.d48__ficha, .an__ficha) { animation: rus-cae .32s ease-out both; }
+
+/* ---------- Menú: tablillas de arce atornilladas sobre los tablones ---------- */
+html[data-diseno="rustico-01"] .md-pieza {
+  color: var(--tinta);
+  background-color: #e3c48e;
+  background-image:
+    var(--tornillo), var(--tornillo), var(--tornillo), var(--tornillo),
+    var(--tx-veta-clara),
+    linear-gradient(180deg, rgba(255, 245, 220, .45), rgba(120, 70, 30, .18)),
+    var(--tx-grano);
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat, no-repeat, repeat;
+  background-position: left 7px top 7px, right 7px top 7px, left 7px bottom 7px, right 7px bottom 7px, 0 0, 0 0, 0 0;
+  background-size: 12px 12px, 12px 12px, 12px 12px, 12px 12px, 520px 260px, 100% 100%, 180px 180px;
+  border: 2px solid #4a2c17;
+  box-shadow: inset 0 2px 0 rgba(255, 248, 228, .6), inset 0 -4px 0 rgba(90, 50, 20, .25), 0 5px 0 #24150b, 0 12px 18px -8px rgba(0, 0, 0, .7);
+}
+html[data-diseno="rustico-01"] .md-pieza__icono {
+  width: 62px;
+  height: 62px;
+  padding: 8px;
+  border-radius: 6px;
+  color: #3d220f;
+  background: rgba(90, 50, 20, .12);
+  box-shadow: inset 2px 2px 3px rgba(60, 30, 10, .35), inset -1px -1px 0 rgba(255, 245, 220, .6);
+}
+html[data-diseno="rustico-01"] .md-pieza__nombre { color: #2b1a0e; text-shadow: 0 1px 0 rgba(255, 245, 220, .7); }
+html[data-diseno="rustico-01"] .md-pieza__estado { color: #6b4424; }
+html[data-diseno="rustico-01"] .md-pieza--curso { background-color: #f0d49a; }
+html[data-diseno="rustico-01"] .md-pieza--curso .md-pieza__estado { color: #7b3d18; }
+html[data-diseno="rustico-01"] #vista-juego:not([hidden]) {
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat, repeat;
+  background-position: left 8px top 8px, right 8px top 8px, left 8px bottom 8px, right 8px bottom 8px, 0 0, 0 0;
+  background-size: 14px 14px, 14px 14px, 14px 14px, 14px 14px, 520px 260px, 180px 180px;
+}

@@ -1,0 +1,145 @@
+/* ==========================================================
+   Pasatiempos · temas/galaxia-03.css
+   8.03 Retro sci-fi pulp
+   Portada de revista de ciencia ficción de los 50: cielo azul noche con trama
+   de puntos, cohete y planeta con anillo, paneles color papel con borde azul
+   y carteles rojos con letra Bungee.
+   ========================================================== */
+
+@font-face { font-family: "Bungee"; font-style: normal; font-weight: 400; font-display: swap; src: url("../../fonts/bungee-latin.woff2") format("woff2"); }
+
+html[data-diseno="galaxia-03"] {
+  color-scheme: light;
+  --hoja: #f2ead8;
+  --pagina-color: #14213d;
+  --pagina-img: radial-gradient(rgba(252, 163, 17, .16) 1.2px, transparent 1.6px), radial-gradient(ellipse 90% 60% at 50% 110%, #e76f51 0%, rgba(231, 111, 81, 0) 60%), linear-gradient(180deg, #14213d, #1f3a5f);
+  --pagina-tam: 9px 9px, 100% 100%, 100% 100%;
+  --sobre-pagina: #f2ead8;
+  --sobre-pagina-suave: #f6c66a;
+  --estrellas-op: .55;
+
+  --fuente-titulo: "Bungee", "Arial Black", sans-serif;
+  --w-titulo: 400;
+  --ls-titulo: .02em;
+
+  --superficie: #fbf5e6;
+  --superficie-2: #efe4c8;
+  --tinta: #14213d;
+  --tinta-suave: #4f5d78;
+  --acento: #e63946;
+  --sobre-acento: #fbf5e6;
+  --lila: #2a9d8f;
+  --borde: #14213d;
+  --contorno: #14213d;
+  --velo: rgba(10, 16, 32, .6);
+  --barra: #14213d;
+  --barra-linea: #fca311;
+  --btn-h-fondo: #fff2d6;
+  --btn-h-texto: #14213d;
+  --btn-p-borde: #14213d;
+  --btn-p-h-fondo: #f05a66;
+  --btn-p-h-texto: #fff;
+  --sel: #ffe3a8;
+  --sel-fondo: #14213d;
+  --sel-texto: #fbf5e6;
+  --tecla-a-fondo: #e63946;
+  --tecla-a-texto: #fff;
+  --celeb-titulo: #e63946;
+  --g: 2px;
+  --g-fuerte: 3px;
+  --r-celda: 2px;
+  --r-chico: 4px;
+  --r-medio: 6px;
+  --r-grande: 8px;
+  --r-dialogo: 8px;
+  --r-pill: 6px;
+  --r-seg: 6px;
+  --sombra-btn: 3px 3px 0 #14213d;
+  --sombra-btn-h: 4px 4px 0 #14213d;
+  --sombra-btn-a: 1px 1px 0 #14213d;
+  --btn-h-mov: translate(-1px, -1px);
+  --btn-a-mov: translate(2px, 2px);
+  --sombra-panel: 4px 4px 0 rgba(20, 33, 61, .9);
+  --sombra-dialogo: 8px 8px 0 #14213d;
+  --sombra-marco: 5px 5px 0 #14213d;
+  --marco-grosor: 3px;
+  --marco-color: #14213d;
+  --marco-fondo: #fbf5e6;
+  --vista-fondo: radial-gradient(rgba(20, 33, 61, .07) 1px, transparent 1.4px) 0 0 / 7px 7px, #f2ead8;
+  --vista-borde: #14213d;
+  --vista-grosor: 4px;
+  --vista-radio: 6px;
+  --vista-blur: none;
+  --vista-sombra: 10px 10px 0 #fca311, 10px 10px 0 4px #14213d;
+
+  --acierto-f: #cdeee8; --acierto-b: #2a9d8f; --acierto-t: #0f4a43;
+  --error-fondo: #fbd5d8; --error-texto: #9a1b26;
+  --marcador: #ffd166; --sobre-marcador: #14213d;
+  --igual: #f6edd6; --par: #efe4c8;
+  --bandera: #e63946;
+  --oculta-bg: #c9d3e6;
+  --n1: #1f5fa8; --n2: #2a9d8f; --n3: #e63946; --n4: #14213d; --n5: #9a4a1a; --n6: #1a8a86; --n7: #14213d; --n8: #4f5d78;
+  --d48-fondo: #1f3a5f;
+  --d48-hueco: rgba(242, 234, 216, .18);
+  --t2: #fbf5e6; --t4: #f2e2b8; --t8: #fcbf49; --t16: #fca311; --t32: #f77f00; --t64: #e63946;
+  --t128: #2a9d8f; --t256: #218276; --t512: #457b9d; --t1024: #1d3557; --t2048: #9b2226; --tmax: #14213d;
+  --tx1: #14213d; --tx2: #14213d; --tx3: #fff; --tx4: #fff;
+  --horca: #14213d; --soga: #9a4a1a;
+  --nono-lleno: #14213d;
+  --bloque-bg: #e63946; --bloque-borde: #14213d;
+  --sticker: #e63946;
+  --vida-bg: #e63946;
+  --pal-1: #e63946; --pal-2: #457b9d; --pal-3: #2a9d8f; --pal-4: #fcbf49; --pal-5: #8d5fd3;
+  --pal-6: #1a8a86; --pal-7: #f77f00; --pal-8: #e5839a; --pal-9: #14213d;
+  --sopa-h0: 30; --sopa-s: 85%; --sopa-l: 80%;
+  --confeti: #e63946, #fca311, #2a9d8f, #457b9d, #fbf5e6;
+}
+
+html[data-diseno="galaxia-03"] .barra { border-bottom: 4px solid var(--barra-linea); }
+html[data-diseno="galaxia-03"] :is(.marca, .marca__texto, .marca__logo) { color: #f2ead8; }
+html[data-diseno="galaxia-03"] .marca__texto { font: 400 1rem var(--fuente-titulo); letter-spacing: .04em; }
+html[data-diseno="galaxia-03"] .barra .btn-icono { background: transparent; border: 2px solid rgba(242, 234, 216, .5); color: #f2ead8; box-shadow: none; }
+html[data-diseno="galaxia-03"] .barra .btn-icono:hover { border-color: #fcbf49; color: #fcbf49; }
+
+/* Título del juego en un cartel rojo */
+html[data-diseno="galaxia-03"] .juego__titulo {
+  display: inline-block;
+  padding: 2px 14px 4px;
+  background: #e63946;
+  color: #fbf5e6;
+  box-shadow: 4px 4px 0 #14213d;
+  transform: rotate(-1.2deg);
+  font-size: clamp(1.1rem, 3.8vw, 1.6rem);
+}
+html[data-diseno="galaxia-03"] :is(.btn, .volver) { border: 2px solid #14213d; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; font-size: .88rem; }
+html[data-diseno="galaxia-03"] .btn--primario { background: #e63946; color: #fff; }
+html[data-diseno="galaxia-03"] :is(.panel, .eleccion, .seg, .modos, .dato) { border: 2px solid #14213d; }
+html[data-diseno="galaxia-03"] .dato { background: #fcbf49; }
+html[data-diseno="galaxia-03"] .dato__valor { font-family: var(--fuente-titulo); }
+html[data-diseno="galaxia-03"] .celebracion h2 { color: #e63946; text-shadow: 3px 3px 0 #fcbf49; }
+
+/* Cohete que sube y planeta que flota */
+html[data-diseno="galaxia-03"] .md__e1 { left: max(8px, calc(50% - 420px)); top: 70px; width: clamp(70px, 7vw, 100px); aspect-ratio: 2 / 3; background-image: url("../../img/temas/galaxia-cohete.svg"); transform: rotate(18deg); }
+html[data-diseno="galaxia-03"] .md__e2 { right: 2vw; top: 54vh; width: clamp(140px, 16vw, 240px); aspect-ratio: 26 / 18; background-image: url("../../img/temas/galaxia-planeta.svg"); }
+@keyframes g03-sube { 0%, 100% { translate: 0 0; } 50% { translate: 6px -14px; } }
+@keyframes g03-flota { 0%, 100% { translate: 0 0; rotate: -3deg; } 50% { translate: 0 10px; rotate: 3deg; } }
+html[data-diseno="galaxia-03"][data-efectos="completos"] .md__e1 { animation: g03-sube 4s ease-in-out infinite; }
+html[data-diseno="galaxia-03"][data-efectos="completos"] .md__e2 { animation: g03-flota 7s ease-in-out infinite; }
+
+/* Piezas: tarjetas de revista con un cartel rojo arriba */
+html[data-diseno="galaxia-03"] .md-pieza {
+  padding: 0 0 12px;
+  border-radius: 4px;
+  background: radial-gradient(rgba(20, 33, 61, .08) 1px, transparent 1.4px) 0 0 / 6px 6px, #fbf5e6;
+  border: 3px solid #14213d;
+  box-shadow: 5px 5px 0 #14213d;
+  color: #14213d;
+}
+html[data-diseno="galaxia-03"] .md-pieza:hover { transform: translate(-2px, -4px) rotate(-1deg); box-shadow: 8px 9px 0 #14213d; }
+html[data-diseno="galaxia-03"] .md-pieza__tapa { position: static; display: block; width: 100%; padding: 5px 0 4px; background: #e63946; border-bottom: 3px solid #14213d; }
+html[data-diseno="galaxia-03"] .md__item:nth-child(3n + 2) .md-pieza__tapa { background: #2a9d8f; }
+html[data-diseno="galaxia-03"] .md__item:nth-child(3n) .md-pieza__tapa { background: #fca311; }
+html[data-diseno="galaxia-03"] .md-pieza__pantalla { margin: 12px 0 8px; }
+html[data-diseno="galaxia-03"] .md-pieza__icono { color: #14213d; }
+html[data-diseno="galaxia-03"] .md-pieza__nombre { padding: 0 8px; font: 400 .82rem/1.25 var(--fuente-titulo); }
+html[data-diseno="galaxia-03"] .md-pieza__estado { color: #e63946; font-weight: 800; }

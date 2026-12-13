@@ -1,0 +1,26 @@
+/* ==========================================================
+   Pasatiempos · disenos.css
+   Selector de diseño (diálogo de la paleta) y estado de carga de un tema.
+   Usa las variables de estilos.css, así que se ve bien con cualquier paleta.
+   El CSS propio de cada diseño va en css/temas/<id>.css y se carga solo al elegirlo.
+   ========================================================== */
+
+.disenos__seccion { padding: 12px 0 6px; }
+.disenos__seccion + .disenos__seccion { border-top: var(--g-fina) var(--linea-estilo) var(--borde); }
+.disenos__titulo { margin: 0 0 10px; font-size: 1.1rem; }
+.disenos__ayuda { margin: 8px 0 4px; font-size: .92rem; color: var(--tinta-suave, var(--tinta)); opacity: .85; }
+.disenos__error { margin: 12px 0 0; padding: 10px 12px; background: var(--error-fondo); color: var(--error-texto); font-weight: var(--w-neg, 600); }
+.disenos__efectos { display: inline-flex; flex-wrap: wrap; }
+.disenos__lista .estilo-op__muestra span { background: transparent; }
+.disenos__lista .estilo-op .estilo-op__muestra { grid-row: span 2; }
+.disenos__lista .estilo-op .chip { grid-column: 2; justify-self: start; font-size: .75rem; }
+.disenos__lista .estilo-op .estilo-op__nombre:last-child { grid-row: span 2; }
+.estilo-op[aria-disabled="true"] { cursor: not-allowed; opacity: .8; }
+.estilo-op[aria-disabled="true"] .estilo-op__muestra { opacity: .6; }
+.estilo-op[aria-disabled="true"]:hover { border-color: var(--borde); }
+
+/* Mientras baja el CSS de un tema, el cursor avisa que algo está pasando */
+html[data-diseno-cargando] body { cursor: progress; }
+
+/* El menú en modo parque ocupa todo el ancho (sin la grilla de tarjetas) */
+.grilla.grilla--parque { display: block; }

@@ -1,0 +1,140 @@
+/* ==========================================================
+   Pasatiempos · temas/rustico.css
+   Base común de la familia Rústico (1.01, 1.02, 1.03 y 1.06).
+   Se carga antes del CSS de cada diseño. Todo va dentro de html[data-diseno^="rustico-"].
+   Texturas: SVG con filtros de ruido escritos acá (sin imágenes de afuera).
+   Letras: Alegreya y Alegreya SC (texto) y Rye (marca), alojadas en fonts/.
+   ========================================================== */
+
+@font-face { font-family: "Alegreya"; font-style: normal; font-weight: 400 800; font-display: swap; src: url("../../fonts/alegreya-latin.woff2") format("woff2"); }
+@font-face { font-family: "Alegreya SC"; font-style: normal; font-weight: 500; font-display: swap; src: url("../../fonts/alegreya-sc-500-latin.woff2") format("woff2"); }
+@font-face { font-family: "Alegreya SC"; font-style: normal; font-weight: 700; font-display: swap; src: url("../../fonts/alegreya-sc-700-latin.woff2") format("woff2"); }
+@font-face { font-family: "Rye"; font-style: normal; font-weight: 400; font-display: swap; src: url("../../fonts/rye-latin.woff2") format("woff2"); }
+
+html[data-diseno^="rustico-"] {
+  /* Texturas compartidas */
+  --tx-veta: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='520' height='260'><filter id='a'><feTurbulence type='fractalNoise' baseFrequency='0.0035 0.21' numOctaves='4' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.12  0 0 0 0 0.06  0 0 0 0 0.02  0 0 0 1.7 -0.62'/></filter><rect width='100%' height='100%' filter='url(%23a)'/></svg>");
+  --tx-veta-clara: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='520' height='260'><filter id='a'><feTurbulence type='fractalNoise' baseFrequency='0.004 0.17' numOctaves='3' seed='21' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 0.93  0 0 0 0 0.8  0 0 0 1.4 -0.6'/></filter><rect width='100%' height='100%' filter='url(%23a)'/></svg>");
+  --tx-grano: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='a'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' seed='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.55 -0.18'/></filter><rect width='100%' height='100%' filter='url(%23a)'/></svg>");
+  --tx-grano-claro: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='a'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='9' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.5 -0.22'/></filter><rect width='100%' height='100%' filter='url(%23a)'/></svg>");
+  --tx-manchas: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='a'><feTurbulence type='fractalNoise' baseFrequency='0.012' numOctaves='4' seed='11' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.45  0 0 0 0 0.3  0 0 0 0 0.12  0 0 0 0.9 -0.38'/></filter><rect width='100%' height='100%' filter='url(%23a)'/></svg>");
+  --tornillo: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><defs><radialGradient id='g' cx='35%' cy='30%' r='75%'><stop offset='0' stop-color='%23f1dfb8'/><stop offset='.55' stop-color='%23a78452'/><stop offset='1' stop-color='%234b3420'/></radialGradient></defs><circle cx='10' cy='10' r='8.5' fill='url(%23g)' stroke='%232a1a0d' stroke-width='1.2'/><path d='M5.2 12.6L14.8 7.4' stroke='%232a1a0d' stroke-width='2' stroke-linecap='round'/></svg>");
+
+  /* Forma general */
+  --fuente: "Alegreya", Georgia, "Times New Roman", serif;
+  --fuente-titulo: "Alegreya SC", "Alegreya", Georgia, serif;
+  --w-titulo: 700;
+  --ls-titulo: .01em;
+  --ls-etq: .08em;
+  --r-celda: 3px;
+  --r-chico: 4px;
+  --r-medio: 6px;
+  --r-grande: 8px;
+  --r-dialogo: 10px;
+  --r-icono: 6px;
+  --r-palabra: 4px;
+  --r-pill: 6px;
+  --r-seg: 6px;
+  --g-fuerte: 2px;
+  --desenfoque: none;
+  --pad-marco: 14px;
+  --pad-marco-bm: 12px;
+  --btn-h-mov: translateY(-1px);
+  --btn-a-mov: translateY(2px);
+  --pagina-tam: auto;
+}
+
+/* Textos que van directo sobre la madera, el fieltro o el cuero de la página */
+html[data-diseno^="rustico-"] :is(.marca, .marca__texto, .marca__logo, .pie) { color: var(--sobre-pagina); }
+
+/* Cada juego va sobre una mesa clara enmarcada (como en las hojas: toda la interfaz dentro del tablero).
+   Así los textos sueltos de los juegos (avisos, listas, turnos) se leen sobre fondo claro. */
+html[data-diseno^="rustico-"] #vista-juego:not([hidden]) {
+  display: block;
+  padding: clamp(14px, 3vw, 30px);
+  border: var(--vista-grosor, 12px) var(--vista-estilo, solid) var(--vista-borde);
+  border-radius: var(--r-grande);
+  background-color: var(--vista-fondo);
+  background-image: var(--vista-img, none);
+  background-size: var(--vista-tam, auto);
+  box-shadow: inset 0 0 24px rgba(60, 30, 10, .25), 0 18px 40px -16px rgba(0, 0, 0, .8);
+}
+@media (max-width: 520px) {
+  html[data-diseno^="rustico-"] #vista-juego:not([hidden]) { padding: 12px 8px; --vista-grosor: 6px; }
+  html[data-diseno^="rustico-"] body[data-vista="juego"] main { width: calc(100% - 12px); padding-top: 14px; }
+}
+html[data-diseno^="rustico-"] .marca__texto { font-family: "Rye", var(--fuente-titulo); font-weight: 400; letter-spacing: .02em; }
+html[data-diseno^="rustico-"] .juego__titulo { color: var(--tinta); text-shadow: 0 1px 0 rgba(255, 245, 220, .6); }
+html[data-diseno^="rustico-"] .barra { border-bottom: 3px solid var(--barra-linea); box-shadow: 0 6px 14px -8px rgba(0, 0, 0, .6); }
+
+/* Botones como tablillas: relieve de madera y se hunden al tocarlas */
+html[data-diseno^="rustico-"] :is(.btn, .volver) {
+  color: var(--tinta);
+  font-family: var(--fuente-titulo);
+  font-weight: 700;
+  letter-spacing: .03em;
+  background-image: var(--btn-img, none);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), inset 0 -2px 0 rgba(0, 0, 0, .18), 0 3px 0 var(--btn-canto, #3a2414), 0 5px 8px -3px rgba(0, 0, 0, .5);
+}
+html[data-diseno^="rustico-"] .btn--primario { background-image: var(--btn-p-img, none); color: var(--sobre-acento); }
+html[data-diseno^="rustico-"] .btn--texto { background-image: none; box-shadow: none; }
+html[data-diseno^="rustico-"] :is(.btn, .volver):active {
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, .35), 0 1px 0 var(--btn-canto, #3a2414);
+}
+html[data-diseno^="rustico-"] .btn-icono {
+  border-radius: var(--r-medio);
+  background-image: var(--btn-img, none);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 3px 0 var(--btn-canto, #3a2414);
+}
+
+/* Paneles y ventanas: papel o madera clara con grano */
+html[data-diseno^="rustico-"] :is(.panel, dialog, .eleccion) {
+  background-image: var(--panel-img, none);
+}
+
+/* Tableros: marco grueso con tornillos o esquinas, según el diseño */
+html[data-diseno^="rustico-"] #area-juego :is([class*="__marco"], .d48__tablero, .mem__tablero, .kl__mesa, .cx__tablero, .sm__tablero, .wd__grilla) {
+  border: var(--marco-grosor, 10px) var(--marco-estilo, solid) var(--marco-color);
+  border-radius: var(--r-grande);
+  background-color: var(--marco-fondo);
+  background-image: var(--marco-capas, none);
+  background-repeat: var(--marco-rep, repeat);
+  background-position: var(--marco-pos, 0 0);
+  background-size: var(--marco-tam, auto);
+  background-origin: var(--marco-origen, padding-box);
+  background-clip: var(--marco-clip, border-box);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .35), inset 0 6px 14px -6px rgba(0, 0, 0, .55), 0 14px 26px -12px rgba(0, 0, 0, .7);
+}
+
+/* Fichas que caen y rebotan (2048 y letras), solo con efectos completos */
+@keyframes rus-cae {
+  0% { transform: translateY(-14px) scale(.96); opacity: 0; }
+  60% { transform: translateY(2px) scale(1.01); opacity: 1; }
+  100% { transform: none; }
+}
+html[data-diseno^="rustico-"][data-efectos="completos"] #area-juego { animation: rus-entra .38s ease-out both; }
+@keyframes rus-entra { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Menú: una pieza por juego ---------- */
+html[data-diseno^="rustico-"] .md__lista { grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 26px 20px; }
+html[data-diseno^="rustico-"] .md-pieza {
+  padding: 16px 12px 12px;
+  border-radius: var(--r-medio);
+  transition: transform .16s ease, filter .16s ease;
+}
+html[data-diseno^="rustico-"] .md-pieza:hover { transform: translateY(-4px) rotate(-.6deg); }
+html[data-diseno^="rustico-"] .md-pieza:active { transform: translateY(2px); filter: brightness(.95); }
+html[data-diseno^="rustico-"] .md-pieza__tapa { position: absolute; top: 6px; left: 0; right: 0; height: 0; }
+html[data-diseno^="rustico-"] .md-pieza__pantalla { margin: 8px 0 10px; }
+html[data-diseno^="rustico-"] .md-pieza__nombre { font: 700 1.02rem/1.15 var(--fuente-titulo); letter-spacing: .02em; }
+html[data-diseno^="rustico-"] .md-pieza__base { margin-top: auto; padding-top: 8px; }
+html[data-diseno^="rustico-"] .md-pieza__estado { font: 600 .8rem var(--fuente); font-style: italic; opacity: .85; }
+html[data-diseno^="rustico-"] .md-pieza--pronto { filter: grayscale(.6) opacity(.75); }
+html[data-diseno^="rustico-"] .md-pieza--curso .md-pieza__estado { font-style: normal; font-weight: 800; opacity: 1; }
+
+@media (max-width: 520px) {
+  html[data-diseno^="rustico-"] .md__lista { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
+  html[data-diseno^="rustico-"] { --marco-grosor: 7px; --pad-marco: 8px; --pad-marco-bm: 8px; }
+}
+
+html[data-diseno^="rustico-"][data-efectos="bajos"] .md-pieza { transition: none; }

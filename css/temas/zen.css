@@ -1,0 +1,108 @@
+/* ==========================================================
+   Pasatiempos · temas/zen.css
+   Base común de la familia Minimalista zen (5.03 y 5.08).
+   Mucho aire, líneas finas, una tarjeta blanca con sombra suave para cada juego.
+   Letras: Noto Serif JP (títulos y letras de los tableros) y Zen Kaku Gothic New (texto), en fonts/.
+   ========================================================== */
+
+@font-face { font-family: "Noto Serif JP"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../../fonts/noto-serif-jp-latin.woff2") format("woff2"); }
+@font-face { font-family: "Zen Kaku Gothic New"; font-style: normal; font-weight: 400; font-display: swap; src: url("../../fonts/zen-kaku-gothic-new-400-latin.woff2") format("woff2"); }
+@font-face { font-family: "Zen Kaku Gothic New"; font-style: normal; font-weight: 500 700; font-display: swap; src: url("../../fonts/zen-kaku-gothic-new-500-latin.woff2") format("woff2"); }
+
+html[data-diseno^="zen-"] {
+  --tx-washi: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='a'><feTurbulence type='fractalNoise' baseFrequency='0.02 0.6' numOctaves='3' seed='8' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.48  0 0 0 0 0.44  0 0 0 0.35 -0.12'/></filter><rect width='100%' height='100%' filter='url(%23a)'/></svg>");
+  --fuente: "Zen Kaku Gothic New", "Hiragino Sans", "Segoe UI", system-ui, sans-serif;
+  --fuente-titulo: "Noto Serif JP", Georgia, serif;
+  --w-titulo: 400;
+  --w-neg: 500;
+  --w-fuerte: 500;
+  --w-celda: 400;
+  --w-dada: 600;
+  --ls-titulo: .04em;
+  --ls-etq: .14em;
+  --g: 1px;
+  --g-fuerte: 1px;
+  --r-celda: 2px;
+  --r-chico: 8px;
+  --r-medio: 14px;
+  --r-grande: 18px;
+  --r-dialogo: 20px;
+  --r-pill: 999px;
+  --r-seg: 999px;
+  --desenfoque: none;
+  --pad-marco: 16px;
+  --sombra-btn: none;
+  --sombra-btn-h: none;
+  --sombra-btn-a: none;
+  --btn-h-mov: none;
+  --btn-a-mov: scale(.98);
+  --sombra-panel: 0 18px 40px -26px rgba(40, 40, 35, .35);
+  --sombra-marco: none;
+  --sombra-tablero: none;
+  --sombra-dialogo: 0 30px 70px -30px rgba(30, 30, 25, .45);
+  --barra: transparent;
+  --barra-linea: transparent;
+}
+
+html[data-diseno^="zen-"] body { letter-spacing: .01em; }
+html[data-diseno^="zen-"] .juego__titulo { font-weight: 400; letter-spacing: .06em; }
+html[data-diseno^="zen-"] .marca__texto { font-weight: 400; letter-spacing: .12em; font-size: 1.15rem; }
+html[data-diseno^="zen-"] :is(.btn, .volver) { box-shadow: none; font-weight: 500; letter-spacing: .04em; min-height: 40px; }
+html[data-diseno^="zen-"] .btn--primario { background: var(--acento); border-color: var(--acento); color: var(--sobre-acento); }
+html[data-diseno^="zen-"] .btn-icono { box-shadow: none; background: transparent; border-color: transparent; }
+html[data-diseno^="zen-"] .btn-icono:hover { border-color: var(--borde); }
+html[data-diseno^="zen-"] :is(.panel, .eleccion, .dato) { box-shadow: none; }
+html[data-diseno^="zen-"] .dato { background: transparent; border-color: transparent; text-align: center; }
+html[data-diseno^="zen-"] .dato__valor { font: 300 1.5rem/1.1 var(--fuente); letter-spacing: .06em; }
+html[data-diseno^="zen-"] :is(.wd__celda, .cru__letra, .sdk__celda, .sl__celda, .cr__celda, .es__letra, .an__ficha, .d48__ficha, .pz__ficha) { font-family: var(--fuente-titulo); }
+
+/* Una tarjeta en el centro, como en las hojas: el juego respira */
+html[data-diseno^="zen-"] #vista-juego:not([hidden]) {
+  display: block;
+  position: relative;
+  max-width: 900px;
+  margin-inline: auto;
+  padding: clamp(16px, 4vw, 40px);
+  border-radius: 22px;
+  background: var(--tarjeta, #fffefb);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .8) inset, 0 30px 60px -34px rgba(30, 30, 25, .45), 0 2px 6px -2px rgba(30, 30, 25, .1);
+}
+@media (max-width: 520px) {
+  html[data-diseno^="zen-"] #vista-juego:not([hidden]) { padding: 16px 10px; border-radius: 16px; }
+  html[data-diseno^="zen-"] body[data-vista="juego"] main { width: calc(100% - 14px); padding-top: 12px; }
+}
+/* Aparece con una disolución lenta */
+@keyframes zen-aparece { from { opacity: 0; filter: blur(4px); } to { opacity: 1; filter: none; } }
+html[data-diseno^="zen-"][data-efectos="completos"] #vista-juego:not([hidden]) { animation: zen-aparece .9s ease-out both; }
+
+html[data-diseno^="zen-"] #area-juego :is([class*="__marco"], .d48__tablero, .mem__tablero, .kl__mesa, .cx__tablero, .sm__tablero) {
+  border: 1px solid var(--marco-color, var(--borde));
+  border-radius: 6px;
+  background-color: var(--marco-fondo, transparent);
+  box-shadow: none;
+}
+html[data-diseno^="zen-"] #area-juego .d48__tablero { background-color: var(--d48-fondo); }
+
+/* ---------- Menú: tarjetas blancas con mucho aire ---------- */
+
+html[data-diseno^="zen-"] .md__lista { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 28px 24px; max-width: 1000px; margin-inline: auto; }
+html[data-diseno^="zen-"] .md-pieza {
+  padding: 26px 14px 16px;
+  border-radius: 18px;
+  background: var(--tarjeta, #fffefb);
+  color: var(--tinta);
+  box-shadow: 0 22px 40px -28px rgba(30, 30, 25, .45), 0 1px 3px rgba(30, 30, 25, .06);
+  transition: transform .5s cubic-bezier(.2, .7, .2, 1), box-shadow .5s;
+}
+html[data-diseno^="zen-"] .md-pieza:hover { transform: translateY(-4px); box-shadow: 0 30px 50px -28px rgba(30, 30, 25, .5), 0 1px 3px rgba(30, 30, 25, .06); }
+html[data-diseno^="zen-"] .md-pieza__tapa { position: absolute; top: 12px; left: 0; right: 0; height: 0; }
+html[data-diseno^="zen-"] .md-pieza__pantalla { margin: 4px 0 14px; }
+html[data-diseno^="zen-"] .md-pieza__icono { color: var(--tinta); }
+html[data-diseno^="zen-"] .md-pieza__icono svg { stroke-width: 1.6; }
+html[data-diseno^="zen-"] .md-pieza__nombre { font: 400 1rem/1.3 var(--fuente-titulo); letter-spacing: .04em; }
+html[data-diseno^="zen-"] .md-pieza__base { margin-top: auto; padding-top: 10px; }
+html[data-diseno^="zen-"] .md-pieza__estado { font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; color: var(--tinta-suave); }
+html[data-diseno^="zen-"] .md-pieza--curso .md-pieza__estado { color: var(--acento); }
+html[data-diseno^="zen-"] .md-pieza--pronto { opacity: .55; }
+@media (max-width: 520px) { html[data-diseno^="zen-"] .md__lista { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; } }
+html[data-diseno^="zen-"][data-efectos="bajos"] .md-pieza { transition: none; }

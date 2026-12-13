@@ -1,0 +1,14 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 150' width='220' height='150'><defs><filter id='a' x='-10%' y='-10%' width='120%' height='120%'><feTurbulence type='fractalNoise' baseFrequency='0.02' numOctaves='3' seed='3'/><feDisplacementMap in='SourceGraphic' scale='2'/></filter></defs>
+<g filter='url(#a)'>
+<ellipse cx='110' cy='122' rx='100' ry='24' fill='#e9dcc4' stroke='#b89a78' stroke-width='2'/>
+<ellipse cx='110' cy='118' rx='70' ry='14' fill='#f6eddc' stroke='#c9b08e' stroke-width='1.5'/>
+<path d='M168 58c26-4 34 24 8 34' fill='none' stroke='#efe3cc' stroke-width='10' stroke-linecap='round'/>
+<path d='M168 58c26-4 34 24 8 34' fill='none' stroke='#b89a78' stroke-width='2'/>
+<path d='M46 48h128c0 46-24 70-64 70S46 94 46 48z' fill='#f7efe0' stroke='#b89a78' stroke-width='2'/>
+<path d='M50 74h120c-2 7-4 12-7 17H57c-3-5-5-10-7-17z' fill='#c9754f' opacity='.85'/>
+<ellipse cx='110' cy='48' rx='64' ry='13' fill='#f3e7d2' stroke='#b89a78' stroke-width='2'/>
+<ellipse cx='110' cy='50' rx='56' ry='9' fill='#6b3f26'/>
+<ellipse cx='98' cy='48' rx='20' ry='3' fill='#a8714a' opacity='.7'/>
+</g>
+<g fill='#5a3420'><ellipse cx='30' cy='134' rx='7' ry='4.5' transform='rotate(-20 30 134)'/><ellipse cx='194' cy='138' rx='7' ry='4.5' transform='rotate(25 194 138)'/></g>
+</svg>

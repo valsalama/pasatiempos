@@ -1,0 +1,152 @@
+/* ==========================================================
+   Pasatiempos · temas/pixel-03.css
+   2.03 Neón vaporwave arcade
+   Cielo violeta, sol de franjas, suelo de grilla en perspectiva que avanza sin fin,
+   palmeras pixel y marcos cian y magenta con brillo de neón.
+   ========================================================== */
+
+html[data-diseno="pixel-03"] {
+  color-scheme: dark;
+  --hoja: #1d0838;
+  --pagina-color: #1d0838;
+  --pagina-img: linear-gradient(180deg, #12052a 0%, #2a0b4a 45%, #5a1470 62%, #1d0838 62.2%);
+  --pagina-tam: 100% 100%;
+  --sobre-pagina: #ffe3fb;
+  --sobre-pagina-suave: #c9b1ff;
+
+  --superficie: #1f0d3d;
+  --superficie-2: #2c1554;
+  --tinta: #f4ecff;
+  --tinta-suave: #c3a8ec;
+  --acento: #ff4fd8;
+  --sobre-acento: #1d0838;
+  --lila: #33e1ff;
+  --borde: #5a2e8f;
+  --contorno: #000;
+  --velo: rgba(10, 2, 24, .78);
+  --barra: #170530;
+  --barra-linea: #ff4fd8;
+  --btn-h-fondo: #34186a;
+  --btn-h-texto: #fff;
+  --btn-p-h-fondo: #ff79e3;
+  --btn-p-h-texto: #1d0838;
+  --sel: #3a1a6e;
+  --sel-fondo: #33e1ff;
+  --sel-texto: #12052a;
+  --tecla-a-fondo: #ff4fd8;
+  --tecla-a-texto: #1d0838;
+  --celeb-titulo: #33e1ff;
+
+  --marco-color: #33e1ff;
+  --marco-fondo: rgba(18, 5, 42, .88);
+  --marco-brillo: 0 0 24px rgba(255, 79, 216, .55);
+
+  --acierto-f: #0f4a52;
+  --acierto-b: #33e1ff;
+  --acierto-t: #d4fbff;
+  --error-fondo: #5a0f3f;
+  --error-texto: #ff9ae6;
+  --marcador: #ffe14f;
+  --sobre-marcador: #1d0838;
+  --igual: #2a1450;
+  --par: #241046;
+  --bandera: #ff4fd8;
+  --oculta-bg: #4a2a8a;
+  --oculta-sombra: inset 3px 3px 0 rgba(255, 255, 255, .22), inset -3px -3px 0 rgba(0, 0, 0, .45);
+  --n1: #33e1ff; --n2: #6fff9a; --n3: #ff4fd8; --n4: #b48cff; --n5: #ffb347; --n6: #4ff0d8; --n7: #fff; --n8: #c3a8ec;
+  --d48-fondo: #170530;
+  --d48-hueco: rgba(51, 225, 255, .08);
+  --t2: #f4ecff; --t4: #d9c6ff; --t8: #33e1ff; --t16: #4fb8ff; --t32: #8a6bff; --t64: #c44fff;
+  --t128: #ff4fd8; --t256: #ff4f8a; --t512: #ff8a4f; --t1024: #ffe14f; --t2048: #6fff9a; --tmax: #fff;
+  --tx1: #1d0838; --tx2: #1d0838; --tx3: #fff; --tx4: #1d0838;
+  --horca: #33e1ff;
+  --soga: #ff4fd8;
+  --nono-lleno: #33e1ff;
+  --bloque-bg: #0a0218;
+  --bloque-borde: #0a0218;
+  --sticker: #33e1ff;
+  --vida-bg: #ff4fd8;
+  --pal-1: #ff4fd8; --pal-2: #33e1ff; --pal-3: #6fff9a; --pal-4: #ffe14f; --pal-5: #b48cff;
+  --pal-6: #4ff0d8; --pal-7: #ff8a4f; --pal-8: #ff4f8a; --pal-9: #f4ecff;
+  --sopa-h0: 280;
+  --sopa-s: 70%;
+  --sopa-l: 32%;
+  --ic-bg-l: 24%;
+  --ic-fg-l: 82%;
+  --confeti: #ff4fd8, #33e1ff, #ffe14f, #6fff9a, #b48cff;
+
+  --gab-color: #241046;
+  --marquesina: #ff4fd8;
+  --fosforo: #33e1ff;
+  --pantalla: #12052a;
+  --pantalla-luz: #2a0b4a;
+  --panel-ctrl: #170530;
+}
+
+/* Sol de franjas y suelo de grilla, fijos detrás de todo */
+html[data-diseno="pixel-03"] body::before,
+html[data-diseno="pixel-03"] body::after {
+  content: "";
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+html[data-diseno="pixel-03"] body::before {
+  top: 18vh;
+  left: 50%;
+  right: auto;
+  width: min(46vh, 70vw);
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: linear-gradient(180deg, #ffe14f 0%, #ff8a4f 45%, #ff4fd8 85%);
+  -webkit-mask: linear-gradient(180deg, #000 0 52%, transparent 52% 56%, #000 56% 63%, transparent 63% 68%, #000 68% 75%, transparent 75% 81%, #000 81% 87%, transparent 87% 93%, #000 93%);
+  mask: linear-gradient(180deg, #000 0 52%, transparent 52% 56%, #000 56% 63%, transparent 63% 68%, #000 68% 75%, transparent 75% 81%, #000 81% 87%, transparent 87% 93%, #000 93%);
+  filter: drop-shadow(0 0 30px rgba(255, 79, 216, .6));
+  max-height: 44vh;
+}
+html[data-diseno="pixel-03"] body::after {
+  top: 62vh;
+  bottom: -20vh;
+  background:
+    linear-gradient(#ff4fd8 2px, transparent 2px) 0 0 / 100% 48px,
+    linear-gradient(90deg, #ff4fd8 2px, transparent 2px) 50% 0 / 64px 100%,
+    linear-gradient(180deg, #2a0b4a, #12052a);
+  transform: perspective(240px) rotateX(58deg);
+  transform-origin: 50% 0;
+  -webkit-mask: linear-gradient(180deg, rgba(0, 0, 0, .35), #000 40%);
+  mask: linear-gradient(180deg, rgba(0, 0, 0, .35), #000 40%);
+}
+@keyframes p03-avanza { from { background-position: 0 0, 50% 0, 0 0; } to { background-position: 0 48px, 50% 0, 0 0; } }
+@keyframes p03-late { 50% { filter: drop-shadow(0 0 46px rgba(255, 79, 216, .85)); } }
+html[data-diseno="pixel-03"][data-efectos="completos"] body::after { animation: p03-avanza 1.2s linear infinite; }
+html[data-diseno="pixel-03"][data-efectos="completos"] body::before { animation: p03-late 3s ease-in-out infinite; }
+
+/* Paneles translúcidos con borde de neón */
+html[data-diseno="pixel-03"] :is(.panel, dialog, .eleccion, .dato, .seg, .modos) { border-color: #ff4fd8; box-shadow: 0 0 0 3px #000, 0 0 16px rgba(255, 79, 216, .45); }
+html[data-diseno="pixel-03"] :is(.btn, .volver, .btn-icono) { background: #2c1554; color: #33e1ff; border-color: #33e1ff; box-shadow: 0 0 0 2px #000, 4px 4px 0 #000, 0 0 12px rgba(51, 225, 255, .45); }
+html[data-diseno="pixel-03"] .btn--primario { background: #ff4fd8; color: #1d0838; border-color: #000; }
+html[data-diseno="pixel-03"] #area-juego :is([class*="__marco"], .d48__tablero, .mem__tablero, .kl__mesa, .cx__tablero, .sm__tablero, .wd__grilla) {
+  box-shadow: 0 0 0 4px #000, 0 0 0 8px #ff4fd8, 0 0 30px 8px rgba(255, 79, 216, .45), inset 0 0 22px rgba(51, 225, 255, .25);
+}
+html[data-diseno="pixel-03"] :is(.juego__titulo) { color: #fff; text-shadow: 3px 3px 0 #ff4fd8, -2px -2px 0 #33e1ff; }
+
+/* Palmeras pixel a los costados del menú */
+html[data-diseno="pixel-03"] .md__e1,
+html[data-diseno="pixel-03"] .md__e2 {
+  bottom: 30vh;
+  width: clamp(110px, 16vw, 220px);
+  aspect-ratio: 80 / 72;
+  background: url("../../img/temas/pixel-palmera.svg") center / contain no-repeat;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 0 10px rgba(51, 225, 255, .6));
+}
+html[data-diseno="pixel-03"] .md__e1 { left: 2vw; }
+html[data-diseno="pixel-03"] .md__e2 { right: 2vw; transform: scaleX(-1); }
+
+/* Menú: gabinetes violetas con marquesinas que alternan cian y magenta */
+html[data-diseno="pixel-03"] .md__item:nth-child(even) .md-pieza { --marquesina: #33e1ff; --fosforo: #ff4fd8; }
+html[data-diseno="pixel-03"] .md-pieza { box-shadow: 0 0 0 2px #33e1ff, 0 0 18px rgba(51, 225, 255, .35), 6px 6px 0 2px rgba(0, 0, 0, .6); }
+@media (max-width: 700px) { html[data-diseno="pixel-03"] :is(.md__e1, .md__e2) { opacity: .45; } }

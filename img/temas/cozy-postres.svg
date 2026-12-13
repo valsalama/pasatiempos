@@ -1,0 +1,11 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 160' width='240' height='160'><defs><filter id='c' x='-10%' y='-10%' width='120%' height='120%'><feTurbulence type='fractalNoise' baseFrequency='0.035' numOctaves='3' seed='3'/><feDisplacementMap in='SourceGraphic' scale='3'/></filter></defs>
+<g filter='url(#c)'>
+<ellipse cx='120' cy='146' rx='112' ry='12' fill='#e8dcc6'/>
+<path d='M44 96h72l-10 42H54z' fill='#f2c2a4' stroke='#c98a68' stroke-width='2'/><line x1='52' y1='96' x2='56' y2='136' stroke='#d99a7a' stroke-width='1.5'/><line x1='60' y1='96' x2='63' y2='136' stroke='#d99a7a' stroke-width='1.5'/><line x1='68' y1='96' x2='70' y2='136' stroke='#d99a7a' stroke-width='1.5'/><line x1='76' y1='96' x2='77' y2='136' stroke='#d99a7a' stroke-width='1.5'/><line x1='84' y1='96' x2='84' y2='136' stroke='#d99a7a' stroke-width='1.5'/><line x1='92' y1='96' x2='91' y2='136' stroke='#d99a7a' stroke-width='1.5'/><line x1='100' y1='96' x2='98' y2='136' stroke='#d99a7a' stroke-width='1.5'/>
+<path d='M40 98c-6-16 8-22 14-22-4-14 14-20 22-12 4-12 24-12 28 0 10-6 22 4 16 16 12 2 12 18 0 20H40z' fill='#f7d9de' stroke='#d79aa6' stroke-width='2'/>
+<path d='M50 84c14 6 36 6 56-2' fill='none' stroke='#e9b3bd' stroke-width='3' stroke-linecap='round'/>
+<circle cx='80' cy='58' r='9' fill='#c23b3b'/><path d='M80 50c2-8 8-12 14-12' fill='none' stroke='#4f7a3a' stroke-width='2'/>
+<circle cx='76' cy='55' r='2.5' fill='#f6b3b3'/>
+<ellipse cx='170' cy='120' rx='44' ry='24' fill='#d8a86a' stroke='#a8783e' stroke-width='2'/>
+<ellipse cx='170' cy='116' rx='38' ry='18' fill='#e3b77a'/><circle cx='160' cy='112' r='3.2' fill='#6b3f26'/><circle cx='178' cy='104' r='3.2' fill='#6b3f26'/><circle cx='170' cy='126' r='3.2' fill='#6b3f26'/><circle cx='190' cy='120' r='3.2' fill='#6b3f26'/><circle cx='150' cy='124' r='3.2' fill='#6b3f26'/><circle cx='184' cy='134' r='3.2' fill='#6b3f26'/>
+</g></svg>

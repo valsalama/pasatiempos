@@ -1,0 +1,135 @@
+/* ==========================================================
+   Pasatiempos · temas/pixel-01.css
+   2.01 Cabina arcade clásica (CRT)
+   Sala de arcade a oscuras, gabinetes con marquesina de neón, juego dentro de una
+   pantalla CRT con líneas de escaneo y resplandor. Encendido de tubo al entrar.
+   ========================================================== */
+
+html[data-diseno="pixel-01"] {
+  color-scheme: dark;
+  --hoja: #120e1c;
+  --pagina-color: #120e1c;
+  --pagina-img:
+    radial-gradient(90% 70% at 50% 0%, rgba(255, 80, 180, .14), transparent 70%),
+    linear-gradient(rgba(255, 255, 255, .035) 2px, transparent 2px),
+    linear-gradient(90deg, rgba(255, 255, 255, .035) 2px, transparent 2px);
+  --pagina-tam: 100% 100%, 32px 32px, 32px 32px;
+  --sobre-pagina: #ffe9a8;
+  --sobre-pagina-suave: #c9b8e8;
+
+  --superficie: #1c2733;        /* vidrio de la pantalla */
+  --superficie-2: #26323f;
+  --tinta: #e8fbff;
+  --tinta-suave: #9fb7c4;
+  --acento: #ffd23f;            /* amarillo arcade */
+  --sobre-acento: #120e1c;
+  --lila: #ff4fd8;
+  --borde: #3b4a5a;
+  --contorno: #000;
+  --velo: rgba(5, 3, 10, .78);
+  --barra: #1a1428;
+  --barra-linea: #ff3a6e;
+  --btn-h-fondo: #2c3a48;
+  --btn-h-texto: #fff;
+  --btn-p-borde: #000;
+  --btn-p-h-fondo: #ffe066;
+  --btn-p-h-texto: #120e1c;
+  --sel: #2f3f22;
+  --sel-fondo: #ffd23f;
+  --sel-texto: #120e1c;
+  --tecla-a-fondo: #ffd23f;
+  --tecla-a-texto: #120e1c;
+  --celeb-titulo: #ffd23f;
+
+  --marco-color: #2a2a2a;
+  --marco-fondo: #071216;
+  --marco-img: radial-gradient(ellipse at 50% 45%, #10262c, #050c0f 80%);
+  --marco-brillo: 0 0 28px rgba(110, 240, 255, .25);
+
+  --acierto-f: #1d4a2c;
+  --acierto-b: #3fd26b;
+  --acierto-t: #c8ffd8;
+  --error-fondo: #4a1620;
+  --error-texto: #ff9aa8;
+  --marcador: #ffd23f;
+  --sobre-marcador: #120e1c;
+  --igual: #22313d;
+  --par: #1f2b36;
+  --bandera: #ff3a6e;
+  --oculta-bg: #3a4a5c;
+  --oculta-sombra: inset 3px 3px 0 rgba(255, 255, 255, .22), inset -3px -3px 0 rgba(0, 0, 0, .45);
+  --n1: #6fc3ff; --n2: #3fd26b; --n3: #ff5a5a; --n4: #b48cff; --n5: #ffb347; --n6: #3fe0d0; --n7: #fff; --n8: #9fb7c4;
+  --d48-fondo: #0b1418;
+  --d48-hueco: rgba(110, 240, 255, .07);
+  --t2: #e8fbff; --t4: #bff3ff; --t8: #ffd23f; --t16: #ffa63f; --t32: #ff6b3f; --t64: #ff3a6e;
+  --t128: #3fd26b; --t256: #3fe0d0; --t512: #3f8bff; --t1024: #b48cff; --t2048: #ff4fd8; --tmax: #fff;
+  --tx1: #120e1c;
+  --tx2: #120e1c;
+  --tx3: #fff;
+  --tx4: #fff;
+  --horca: #9ff7ff;
+  --soga: #ffd23f;
+  --ah-piel: #ffd9b0;
+  --nono-lleno: #9ff7ff;
+  --bloque-bg: #000;
+  --bloque-borde: #000;
+  --sticker: #9ff7ff;
+  --vida-bg: #ff3a6e;
+  --pal-1: #ff3a6e; --pal-2: #3f8bff; --pal-3: #3fd26b; --pal-4: #ffd23f; --pal-5: #b48cff;
+  --pal-6: #3fe0d0; --pal-7: #ffa63f; --pal-8: #ff8ad8; --pal-9: #e8fbff;
+  --sopa-h0: 190;
+  --sopa-s: 70%;
+  --sopa-l: 30%;
+  --ic-bg-l: 24%;
+  --ic-fg-l: 82%;
+  --confeti: #ffd23f, #ff3a6e, #3fd26b, #3f8bff, #9ff7ff;
+
+  --gab-color: #2b1d12;
+  --marquesina: #ff3a6e;
+  --fosforo: #9ff7ff;
+  --panel-ctrl: #191919;
+}
+
+/* Botones de colores, como los del gabinete */
+html[data-diseno="pixel-01"] .btn { background: #2c3a48; color: #e8fbff; }
+html[data-diseno="pixel-01"] .btn--primario { background: #e8402e; color: #fff; }
+html[data-diseno="pixel-01"] .btn-icono { background: #2c3a48; color: #ffd23f; }
+
+/* Pantalla CRT: bisel curvo, líneas de escaneo y viñeta encima del juego */
+html[data-diseno="pixel-01"] #area-juego :is([class*="__marco"], .d48__tablero, .mem__tablero, .kl__mesa, .cx__tablero, .sm__tablero, .wd__grilla) {
+  border: 12px solid #1b1b1b;
+  border-radius: 16px / 22px;
+  box-shadow: 0 0 0 4px #000, 0 0 0 10px #3a2a1c, 0 0 0 13px #000, 0 0 30px 10px rgba(110, 240, 255, .18), 14px 14px 0 10px rgba(0, 0, 0, .5);
+}
+html[data-diseno="pixel-01"] #area-juego :is([class*="__marco"], .d48__tablero, .mem__tablero, .kl__mesa, .cx__tablero, .sm__tablero, .wd__grilla)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  border-radius: 8px / 14px;
+  background:
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, .22) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at 50% 50%, transparent 60%, rgba(0, 0, 0, .45) 100%);
+  mix-blend-mode: multiply;
+}
+html[data-diseno="pixel-01"] #area-juego :is(.wd__celda, .cru__celda, .sdk__celda, .sl__celda, .es__letra, .an__ficha) { text-shadow: 0 0 6px rgba(159, 247, 255, .55); }
+
+/* Encendido del tubo al entrar a un juego */
+@keyframes p01-encendido {
+  0% { transform: scale(1, .006); filter: brightness(6); opacity: .9; }
+  45% { transform: scale(1, .006); filter: brightness(4); }
+  70% { transform: scale(1, 1.02); filter: brightness(1.6); }
+  100% { transform: none; filter: none; opacity: 1; }
+}
+html[data-diseno="pixel-01"][data-efectos="completos"] #area-juego { animation: p01-encendido .55s steps(10) both; }
+@keyframes p01-parpadeo { 0%, 100% { opacity: 1; } 50% { opacity: .96; } }
+html[data-diseno="pixel-01"][data-efectos="completos"] #area-juego :is([class*="__marco"], .d48__tablero)::after { animation: p01-parpadeo .12s steps(2) infinite; }
+
+/* ---------- Menú: gabinetes de madera con marquesinas de colores ---------- */
+html[data-diseno="pixel-01"] .md__item:nth-child(5n+1) .md-pieza { --marquesina: #ff3a6e; }
+html[data-diseno="pixel-01"] .md__item:nth-child(5n+2) .md-pieza { --marquesina: #ffd23f; }
+html[data-diseno="pixel-01"] .md__item:nth-child(5n+3) .md-pieza { --marquesina: #3fd26b; }
+html[data-diseno="pixel-01"] .md__item:nth-child(5n+4) .md-pieza { --marquesina: #3fc3ff; }
+html[data-diseno="pixel-01"] .md__item:nth-child(5n) .md-pieza { --marquesina: #ff8a3f; }
+html[data-diseno="pixel-01"] .md-pieza { border-color: #000; box-shadow: inset 4px 0 0 #e0902f, inset -4px 0 0 #e0902f, 6px 6px 0 rgba(0, 0, 0, .6); }

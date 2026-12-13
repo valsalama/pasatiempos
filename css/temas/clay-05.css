@@ -1,0 +1,268 @@
+/* ==========================================================
+   Pasatiempos · temas/clay-05.css
+   4.05 Bloques de madera pintada
+   Mesa de pino claro, bloques pintados en rojo, azul, amarillo y verde
+   con canto biselado, bandejas de madera para los tableros y un dado 3D
+   que gira en el fondo del menú. Letra: Fredoka (fonts/).
+   ========================================================== */
+
+@font-face { font-family: "Fredoka"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../../fonts/fredoka-latin.woff2") format("woff2"); }
+
+html[data-diseno="clay-05"] {
+  color-scheme: light;
+  /* Veta de pino: ruido estirado en horizontal */
+  --tx-pino: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='300'><filter id='a'><feTurbulence type='fractalNoise' baseFrequency='0.004 0.09' numOctaves='3' seed='4' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.55  0 0 0 0 0.36  0 0 0 0 0.16  0 0 0 0.55 -0.18'/></filter><rect width='100%' height='100%' filter='url(%23a)'/></svg>");
+  --c-rojo: #e8453c;   --c-rojo-o: #b52e27;
+  --c-azul: #2f7fd8;   --c-azul-o: #1f5ea6;
+  --c-amar: #f5c02e;   --c-amar-o: #c8951a;
+  --c-verde: #3aa655;  --c-verde-o: #287a3c;
+  --pino: #f3dfb8;     --pino-o: #d9b884;   --pino-borde: #b98d55;
+
+  --hoja: #f3dfb8;
+  --pagina-color: #ecd3a3;
+  --pagina-img: var(--tx-pino), linear-gradient(180deg, #f2dcb0, #e6c793);
+  --pagina-tam: 600px 300px, 100% 100%;
+
+  --superficie: #fff7e6;
+  --superficie-2: #f6e6c4;
+  --tinta: #3a2a18;
+  --tinta-suave: #7a5c38;
+  --acento: var(--c-azul);
+  --sobre-acento: #ffffff;
+  --lila: var(--c-rojo);
+  --borde: #d9b884;
+  --contorno: #a87a45;
+  --velo: rgba(60, 40, 15, .45);
+  --barra: transparent;
+  --barra-linea: transparent;
+  --desenfoque: none;
+
+  --fuente: "Fredoka", "Trebuchet MS", system-ui, sans-serif;
+  --fuente-titulo: "Fredoka", "Trebuchet MS", system-ui, sans-serif;
+  --w-titulo: 700;
+  --w-neg: 600;
+  --w-fuerte: 600;
+  --w-celda: 600;
+  --w-dada: 700;
+  --ls-titulo: .01em;
+  --ls-etq: .06em;
+  --g: 2px;
+  --g-fuerte: 2px;
+  --r-celda: 6px;
+  --r-chico: 8px;
+  --r-medio: 12px;
+  --r-grande: 16px;
+  --r-dialogo: 18px;
+  --r-pill: 12px;
+  --r-seg: 12px;
+
+  /* Botones: bloque con canto (sombra dura abajo) que se hunde al tocarlo */
+  --sombra-btn: 0 4px 0 var(--pino-borde);
+  --sombra-btn-h: 0 5px 0 var(--pino-borde);
+  --sombra-btn-a: 0 1px 0 var(--pino-borde);
+  --btn-h-mov: translateY(-1px);
+  --btn-a-mov: translateY(3px);
+  --btn-h-fondo: #fffbf0;
+  --btn-p-borde: var(--c-azul-o);
+  --btn-p-h-fondo: #3b8ce6;
+  --btn-p-h-texto: #ffffff;
+  --sombra-panel: 0 4px 0 var(--pino-o), 0 14px 24px -16px rgba(80, 50, 15, .5);
+  --sombra-marco: 0 6px 0 #a87a45, 0 18px 28px -18px rgba(80, 50, 15, .6);
+  --sombra-tablero: none;
+  --sombra-dialogo: 0 8px 0 var(--pino-o), 0 30px 60px -24px rgba(60, 40, 15, .55);
+  --pad-marco: 14px;
+
+  --sel: #dcebfb;
+  --sel-fondo: var(--c-azul);
+  --sel-texto: #ffffff;
+  --tecla-a-fondo: var(--c-azul);
+  --tecla-a-texto: #ffffff;
+  --celeb-titulo: var(--c-rojo-o);
+
+  --acierto-f: #d6f0da;
+  --acierto-b: var(--c-verde);
+  --acierto-t: #1d5a2c;
+  --error-fondo: #fbd9d6;
+  --error-texto: #9a2620;
+  --marcador: #fde9a8;
+  --sobre-marcador: #3a2a18;
+  --igual: #fff3d6;
+  --par: #f8eacb;
+  --oculta-bg: #d9b884;
+  --n1: var(--c-azul); --n2: var(--c-verde); --n3: var(--c-rojo); --n4: #2a3f8f; --n5: #8a3a1a; --n6: #1f8a86; --n7: #3a2a18; --n8: #7a5c38;
+  --d48-fondo: #c99d62;
+  --d48-hueco: rgba(255, 240, 210, .45);
+  --t2: #fff7e6; --t4: #f6e6c4;
+  --t8: #f5c02e; --t16: #f0a52a; --t32: #e8453c; --t64: #c9302a;
+  --t128: #3aa655; --t256: #287a3c; --t512: #2f7fd8; --t1024: #1f5ea6; --t2048: #7a3fc0; --tmax: #3a2a18;
+  --tx1: #3a2a18; --tx2: #3a2a18; --tx3: #ffffff; --tx4: #ffffff;
+  --bloque-bg: var(--c-azul);
+  --bloque-borde: var(--c-azul-o);
+  --nono-lleno: var(--c-azul);
+  --pal-1: #e8453c; --pal-2: #2f7fd8; --pal-3: #3aa655; --pal-4: #f5c02e; --pal-5: #8a5cc8;
+  --pal-6: #1fa6a0; --pal-7: #f08a2a; --pal-8: #e86aa0; --pal-9: #5a4630;
+  --sopa-h0: 30;
+  --sopa-s: 80%;
+  --sopa-l: 78%;
+  --confeti: #e8453c, #2f7fd8, #f5c02e, #3aa655, #fff7e6;
+}
+
+/* ---------- Cabecera y textos ---------- */
+html[data-diseno="clay-05"] :is(.juego__titulo) { font-weight: 700; color: var(--tinta); }
+html[data-diseno="clay-05"] .marca__texto { font-weight: 700; }
+
+/* ---------- Botones como bloques ---------- */
+html[data-diseno="clay-05"] :is(.btn, .volver) {
+  border: 2px solid var(--pino-borde);
+  background: var(--superficie);
+  font-weight: 600;
+  box-shadow: var(--sombra-btn);
+  transition: transform .12s, box-shadow .12s, background-color .15s;
+}
+html[data-diseno="clay-05"] :is(.btn, .volver):hover { box-shadow: var(--sombra-btn-h); transform: var(--btn-h-mov); }
+html[data-diseno="clay-05"] :is(.btn, .volver):active { box-shadow: var(--sombra-btn-a); transform: var(--btn-a-mov); }
+html[data-diseno="clay-05"] .btn--primario { background: var(--c-azul); border-color: var(--c-azul-o); color: #fff; box-shadow: 0 4px 0 var(--c-azul-o); }
+html[data-diseno="clay-05"] .btn--primario:hover { background: #3b8ce6; box-shadow: 0 5px 0 var(--c-azul-o); }
+html[data-diseno="clay-05"] .btn--primario:active { box-shadow: 0 1px 0 var(--c-azul-o); }
+
+/* Datos (tiempo, puntos): bloques amarillos */
+html[data-diseno="clay-05"] .dato {
+  background: var(--c-amar);
+  border: 2px solid var(--c-amar-o);
+  border-radius: 10px;
+  box-shadow: 0 4px 0 var(--c-amar-o);
+  color: #3a2a18;
+}
+html[data-diseno="clay-05"] .dato :is(.dato__etq, .dato__valor) { color: #3a2a18; }
+
+/* ---------- Vista de juego: bandeja de pino ---------- */
+html[data-diseno="clay-05"] #vista-juego:not([hidden]) {
+  display: block;
+  position: relative;
+  padding: clamp(14px, 3vw, 30px);
+  border-radius: 18px;
+  background: var(--tx-pino), #f7e5c0;
+  background-size: 600px 300px, auto;
+  border: 3px solid var(--pino-borde);
+  box-shadow: 0 8px 0 #a87a45, 0 26px 40px -24px rgba(70, 40, 10, .6);
+}
+@media (max-width: 520px) {
+  html[data-diseno="clay-05"] #vista-juego:not([hidden]) { padding: 14px 8px; border-radius: 14px; }
+  html[data-diseno="clay-05"] body[data-vista="juego"] main { width: calc(100% - 14px); padding-top: 12px; }
+}
+
+/* Tableros: bandeja con borde de madera más oscura */
+html[data-diseno="clay-05"] #area-juego :is([class*="__marco"], .d48__tablero, .mem__tablero, .kl__mesa, .cx__tablero, .sm__tablero, .wd__grilla) {
+  border: 3px solid #a87a45;
+  border-radius: 14px;
+  background-color: #fff7e6;
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, .6), var(--sombra-marco);
+}
+html[data-diseno="clay-05"] #area-juego .d48__tablero { background-color: var(--d48-fondo); }
+/* Fichas de 2048 como bloques pintados con canto */
+html[data-diseno="clay-05"] #area-juego .d48__ficha { box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .18), inset 0 2px 0 rgba(255, 255, 255, .35); font-family: var(--fuente); }
+
+/* ---------- Menú: un bloque pintado por juego ---------- */
+html[data-diseno="clay-05"] .md__lista { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 26px 20px; }
+html[data-diseno="clay-05"] .md__item:nth-child(4n + 1) { --bq: var(--c-rojo); --bq-o: var(--c-rojo-o); --bq-t: #fff; }
+html[data-diseno="clay-05"] .md__item:nth-child(4n + 2) { --bq: var(--c-azul); --bq-o: var(--c-azul-o); --bq-t: #fff; }
+html[data-diseno="clay-05"] .md__item:nth-child(4n + 3) { --bq: var(--c-amar); --bq-o: var(--c-amar-o); --bq-t: #3a2a18; }
+html[data-diseno="clay-05"] .md__item:nth-child(4n + 4) { --bq: var(--c-verde); --bq-o: var(--c-verde-o); --bq-t: #fff; }
+
+html[data-diseno="clay-05"] .md-pieza {
+  padding: 14px 12px 12px;
+  border-radius: 14px;
+  background: var(--bq);
+  color: var(--bq-t);
+  border: 2px solid var(--bq-o);
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, .3), inset 0 -3px 0 rgba(0, 0, 0, .12), 0 6px 0 var(--bq-o), 0 16px 22px -14px rgba(60, 35, 10, .6);
+  transition: transform .18s cubic-bezier(.3, 1.6, .5, 1), box-shadow .18s;
+}
+html[data-diseno="clay-05"] .md-pieza:hover { transform: translateY(-4px) rotate(-1deg); box-shadow: inset 0 3px 0 rgba(255, 255, 255, .3), inset 0 -3px 0 rgba(0, 0, 0, .12), 0 10px 0 var(--bq-o), 0 22px 26px -14px rgba(60, 35, 10, .6); }
+html[data-diseno="clay-05"] .md-pieza:active { transform: translateY(4px); box-shadow: inset 0 3px 0 rgba(255, 255, 255, .3), 0 2px 0 var(--bq-o); }
+html[data-diseno="clay-05"] .md-pieza__tapa { display: flex; justify-content: flex-start; }
+html[data-diseno="clay-05"] .md-pieza__pantalla {
+  width: 78px; height: 78px; margin: 2px auto 10px;
+  border-radius: 12px;
+  background: #fff7e6;
+  box-shadow: inset 0 -3px 0 rgba(120, 80, 30, .25), 0 3px 0 rgba(0, 0, 0, .15);
+}
+html[data-diseno="clay-05"] .md-pieza__icono { color: var(--bq-o); }
+html[data-diseno="clay-05"] .md-pieza__icono svg { stroke-width: 2.2; }
+/* Plaqueta de madera natural con el nombre */
+html[data-diseno="clay-05"] .md-pieza__nombre {
+  width: 100%;
+  padding: 6px 6px;
+  border-radius: 8px;
+  background: var(--tx-pino), var(--pino);
+  background-size: 300px 150px, auto;
+  color: #3a2a18;
+  font: 600 .95rem/1.2 var(--fuente);
+  box-shadow: inset 0 -2px 0 var(--pino-o);
+}
+html[data-diseno="clay-05"] .md-pieza__base { margin-top: auto; padding-top: 8px; }
+html[data-diseno="clay-05"] .md-pieza__estado { font: 600 .74rem var(--fuente); letter-spacing: .08em; text-transform: uppercase; color: var(--bq-t); }
+html[data-diseno="clay-05"] .md-pieza--pronto { filter: saturate(.35); opacity: .75; }
+
+/* Los bloques caen en su lugar con un rebote al abrir el menú */
+@keyframes c05-cae { 0% { opacity: 0; transform: translateY(-40px); } 60% { opacity: 1; transform: translateY(6px); } 80% { transform: translateY(-2px); } 100% { transform: none; } }
+html[data-diseno="clay-05"][data-efectos="completos"] .md__item { animation: c05-cae .55s ease-out both; animation-delay: calc(min(var(--i, 0), 24) * 35ms); }
+
+@media (max-width: 520px) {
+  html[data-diseno="clay-05"] .md__lista { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; }
+  html[data-diseno="clay-05"] .md-pieza__pantalla { width: 64px; height: 64px; }
+}
+
+/* ---------- Escena: bloques sueltos y un dado 3D ---------- */
+html[data-diseno="clay-05"] .md__e { width: 70px; height: 70px; border-radius: 12px; opacity: .9;
+  box-shadow: inset 0 4px 0 rgba(255, 255, 255, .3), inset 0 -5px 0 rgba(0, 0, 0, .15), 0 14px 20px -12px rgba(60, 35, 10, .6); }
+html[data-diseno="clay-05"] .md__e1 { left: 2vw; top: 18vh; background: var(--c-rojo); rotate: -12deg; }
+html[data-diseno="clay-05"] .md__e2 { left: 4vw; top: 62vh; background: var(--c-verde); rotate: 9deg; width: 56px; height: 56px; }
+html[data-diseno="clay-05"] .md__e3 { right: 3vw; top: 64vh; background: var(--c-amar); rotate: -6deg; }
+html[data-diseno="clay-05"] .md__e4 { right: 6vw; top: 14vh; background: var(--c-azul); rotate: 14deg; width: 52px; height: 52px; }
+html[data-diseno="clay-05"] .md__e5 { left: 8vw; top: 40vh; background: var(--c-azul); width: 40px; height: 40px; border-radius: 50%; }
+html[data-diseno="clay-05"] .md__e6 { right: 2vw; top: 88vh; background: var(--c-rojo); width: 44px; height: 44px; border-radius: 50%; }
+
+html[data-diseno="clay-05"] .md__dado {
+  --lado: 64px;
+  display: block;
+  position: absolute;
+  left: calc(50% + 190px);
+  top: 70px;
+  width: var(--lado);
+  height: var(--lado);
+  transform-style: preserve-3d;
+  transform: rotateX(-24deg) rotateY(36deg);
+}
+html[data-diseno="clay-05"][data-efectos="completos"] .md__dado { animation: c05-gira 14s linear infinite; }
+@keyframes c05-gira { from { transform: rotateX(-24deg) rotateY(0deg); } to { transform: rotateX(-24deg) rotateY(360deg); } }
+html[data-diseno="clay-05"] .md__cara {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  background-color: #fffaf0;
+  box-shadow: inset 0 0 0 2px #e8d8b8, inset 0 0 14px rgba(150, 110, 60, .25);
+  backface-visibility: hidden;
+  --p: radial-gradient(circle, var(--pt, var(--c-rojo)) 0 6px, transparent 7px);
+}
+/* Puntos del dado (pintados como en la hoja: rojo y azul) */
+html[data-diseno="clay-05"] .md__cara1 { transform: translateZ(calc(var(--lado) / 2)); background-image: var(--p); background-size: 100% 100%; }
+html[data-diseno="clay-05"] .md__cara6 { transform: rotateY(180deg) translateZ(calc(var(--lado) / 2)); --pt: var(--c-azul);
+  background-image: var(--p), var(--p), var(--p), var(--p), var(--p), var(--p);
+  background-size: 50% 33.3%; background-repeat: no-repeat;
+  background-position: 0 0, 100% 0, 0 50%, 100% 50%, 0 100%, 100% 100%; }
+html[data-diseno="clay-05"] .md__cara2 { transform: rotateY(90deg) translateZ(calc(var(--lado) / 2)); --pt: var(--c-azul);
+  background-image: var(--p), var(--p); background-size: 50% 50%; background-repeat: no-repeat; background-position: 0 0, 100% 100%; }
+html[data-diseno="clay-05"] .md__cara5 { transform: rotateY(-90deg) translateZ(calc(var(--lado) / 2));
+  background-image: var(--p), var(--p), var(--p), var(--p), var(--p); background-size: 50% 50%, 50% 50%, 50% 50%, 50% 50%, 100% 100%; background-repeat: no-repeat;
+  background-position: 0 0, 100% 0, 0 100%, 100% 100%, 50% 50%; }
+html[data-diseno="clay-05"] .md__cara3 { transform: rotateX(90deg) translateZ(calc(var(--lado) / 2));
+  background-image: var(--p), var(--p), var(--p); background-size: 33.3% 33.3%; background-repeat: no-repeat; background-position: 0 0, 50% 50%, 100% 100%; }
+html[data-diseno="clay-05"] .md__cara4 { transform: rotateX(-90deg) translateZ(calc(var(--lado) / 2)); --pt: var(--c-azul);
+  background-image: var(--p), var(--p), var(--p), var(--p); background-size: 50% 50%; background-repeat: no-repeat; background-position: 0 0, 100% 0, 0 100%, 100% 100%; }
+
+@media (max-width: 1100px) { html[data-diseno="clay-05"] :is(.md__e, .md__dado) { opacity: .4; } }
+@media (max-width: 700px) { html[data-diseno="clay-05"] :is(.md__e, .md__dado) { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  html[data-diseno="clay-05"] :is(.md__item, .md__dado) { animation: none !important; }
+}

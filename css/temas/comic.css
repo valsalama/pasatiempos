@@ -1,0 +1,154 @@
+/* ==========================================================
+   Pasatiempos · temas/comic.css
+   Base común de la familia Cómic y pop art (10.04, 10.05 y 10.09).
+   Contornos negros gruesos, sombra dura, trama de puntos y viñetas.
+   Letras: Bangers (títulos y onomatopeyas) y Comic Neue (texto), en fonts/.
+   Los personajes y dibujos son propios (img/temas/comic-*.svg).
+   ========================================================== */
+
+@font-face { font-family: "Bangers"; font-style: normal; font-weight: 400; font-display: swap; src: url("../../fonts/bangers-latin.woff2") format("woff2"); }
+@font-face { font-family: "Comic Neue"; font-style: normal; font-weight: 700; font-display: swap; src: url("../../fonts/comic-neue-700-latin.woff2") format("woff2"); }
+
+html[data-diseno^="comic-"] {
+  --fuente: "Comic Neue", "Trebuchet MS", system-ui, sans-serif;
+  --fuente-titulo: "Bangers", "Impact", sans-serif;
+  --w-titulo: 400;
+  --w-neg: 700;
+  --w-fuerte: 700;
+  --w-item: 700;
+  --w-celda: 700;
+  --w-dada: 700;
+  --ls-titulo: .04em;
+  --ls-etq: .08em;
+  --g: 2px;
+  --g-fuerte: 3px;
+  --r-celda: 2px;
+  --r-chico: 4px;
+  --r-medio: 6px;
+  --r-grande: 8px;
+  --r-dialogo: 6px;
+  --r-pill: 6px;
+  --r-seg: 6px;
+  --desenfoque: none;
+  --pad-marco: 12px;
+  --linea: #111;
+  --sombra-btn: 3px 3px 0 var(--linea);
+  --sombra-btn-h: 5px 5px 0 var(--linea);
+  --sombra-btn-a: 0 0 0 var(--linea);
+  --btn-h-mov: translate(-2px, -2px);
+  --btn-a-mov: translate(3px, 3px);
+  --sombra-panel: 4px 4px 0 var(--linea);
+  --sombra-marco: 6px 6px 0 var(--linea);
+  --sombra-tablero: none;
+  --sombra-dialogo: 8px 8px 0 var(--linea);
+  --trama: radial-gradient(var(--trama-color, rgba(0, 0, 0, .14)) 1.2px, transparent 1.7px);
+}
+
+html[data-diseno^="comic-"] body { font-weight: 700; }
+html[data-diseno^="comic-"] :is(.marca, .marca__texto, .marca__logo, .pie) { color: var(--sobre-pagina); }
+html[data-diseno^="comic-"] .marca__texto { font: 400 1.35rem var(--fuente-titulo); letter-spacing: .06em; }
+html[data-diseno^="comic-"] :is(.juego__titulo, .celebracion h2) { font-family: var(--fuente-titulo); letter-spacing: .05em; }
+html[data-diseno^="comic-"] .juego__titulo { font-size: clamp(1.6rem, 5vw, 2.3rem); }
+html[data-diseno^="comic-"] .celebracion h2 { font-size: 2.2rem; }
+
+/* Botones con contorno y sombra dura */
+html[data-diseno^="comic-"] :is(.btn, .volver) {
+  border: 2.5px solid var(--linea);
+  font-weight: 700;
+  box-shadow: var(--sombra-btn);
+  transition: transform .1s, box-shadow .1s;
+}
+html[data-diseno^="comic-"] .btn--primario { background: var(--acento); color: var(--sobre-acento); }
+html[data-diseno^="comic-"] .btn--primario,
+html[data-diseno^="comic-"] .btn--primario:hover { font-family: var(--fuente-titulo); font-weight: 400; font-size: 1.15rem; letter-spacing: .06em; }
+html[data-diseno^="comic-"] :is(.panel, .eleccion, .seg, .modos, .dato) { border: 2.5px solid var(--linea); box-shadow: var(--sombra-panel); }
+html[data-diseno^="comic-"] .dato__valor { font-family: var(--fuente-titulo); font-size: 1.6rem; letter-spacing: .04em; }
+html[data-diseno^="comic-"] dialog { border: 3px solid var(--linea); }
+
+/* La vista del juego: una viñeta grande */
+html[data-diseno^="comic-"] #vista-juego:not([hidden]) {
+  display: block;
+  position: relative;
+  padding: clamp(14px, 3vw, 28px);
+  border: 4px solid var(--linea);
+  border-radius: 4px;
+  background: var(--trama) 0 0 / 8px 8px, var(--vista-fondo, #fff);
+  box-shadow: 8px 8px 0 var(--linea);
+}
+@media (max-width: 520px) {
+  html[data-diseno^="comic-"] #vista-juego:not([hidden]) { padding: 14px 8px; box-shadow: 5px 5px 0 var(--linea); }
+  html[data-diseno^="comic-"] body[data-vista="juego"] main { width: calc(100% - 18px); padding-top: 12px; }
+}
+@keyframes comic-pum { 0% { transform: scale(.94) rotate(-1deg); opacity: 0; } 60% { transform: scale(1.01) rotate(.3deg); opacity: 1; } 100% { transform: none; } }
+html[data-diseno^="comic-"][data-efectos="completos"] #vista-juego:not([hidden]) { animation: comic-pum .35s ease-out both; }
+
+html[data-diseno^="comic-"] #area-juego :is([class*="__marco"], .d48__tablero, .mem__tablero, .kl__mesa, .cx__tablero, .sm__tablero, .wd__grilla) {
+  border: 3px solid var(--linea);
+  border-radius: 4px;
+  background-color: var(--marco-fondo, #fff);
+  box-shadow: var(--sombra-marco);
+}
+html[data-diseno^="comic-"] #area-juego .d48__tablero { background-color: var(--d48-fondo); }
+
+/* Onomatopeyas: estallidos con texto (las capas .md__e del menú) */
+
+html[data-diseno^="comic-"] :is(.md__e1, .md__e2) {
+  display: grid;
+  place-items: center;
+  width: 170px;
+  height: 130px;
+  background: var(--estallido, #ffd23f);
+  clip-path: polygon(50% 0, 58% 22%, 78% 6%, 74% 30%, 100% 26%, 82% 46%, 100% 62%, 76% 66%, 86% 92%, 62% 76%, 50% 100%, 40% 76%, 14% 94%, 24% 66%, 0 64%, 18% 46%, 2% 24%, 28% 28%, 22% 4%, 42% 22%);
+  filter: drop-shadow(4px 4px 0 var(--linea));
+}
+html[data-diseno^="comic-"] :is(.md__e1, .md__e2)::after {
+  content: var(--onomato, "¡WOW!");
+  font: 400 2rem/1 var(--fuente-titulo);
+  letter-spacing: .04em;
+  color: var(--onomato-color, #e0452f);
+  -webkit-text-stroke: 1.5px var(--linea);
+  transform: rotate(-8deg);
+}
+@keyframes comic-late { 0%, 100% { scale: 1; } 50% { scale: 1.08; } }
+html[data-diseno^="comic-"][data-efectos="completos"] :is(.md__e1, .md__e2) { animation: comic-late 1.6s ease-in-out infinite; }
+html[data-diseno^="comic-"][data-efectos="completos"] .md__e2 { animation-delay: .8s; }
+html[data-diseno^="comic-"] :is(.md__e3, .md__e4) { background-repeat: no-repeat; background-size: contain; background-position: center bottom; }
+@media (max-width: 1100px) { html[data-diseno^="comic-"] .md__e { opacity: .35; } }
+@media (max-width: 700px) { html[data-diseno^="comic-"] .md__e { display: none; } }
+
+/* ---------- Menú: una viñeta por juego ---------- */
+html[data-diseno^="comic-"] .md__lista { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 22px 18px; }
+html[data-diseno^="comic-"] .md-pieza {
+  padding: 30px 10px 10px;
+  border: 3px solid var(--linea);
+  border-radius: 3px;
+  background: var(--trama) 0 0 / 7px 7px, var(--pieza-fondo, #fff);
+  color: var(--pieza-texto, #111);
+  box-shadow: 5px 5px 0 var(--linea);
+  transition: transform .12s, box-shadow .12s;
+}
+html[data-diseno^="comic-"] .md__item:nth-child(3n + 1) .md-pieza { transform: rotate(-.8deg); }
+html[data-diseno^="comic-"] .md__item:nth-child(3n + 2) .md-pieza { transform: rotate(.6deg); }
+html[data-diseno^="comic-"] .md__item:nth-child(n) .md-pieza:hover { transform: translate(-3px, -3px) rotate(0); box-shadow: 9px 9px 0 var(--linea); }
+html[data-diseno^="comic-"] .md-pieza__tapa { position: absolute; top: -3px; left: -3px; width: auto; }
+html[data-diseno^="comic-"] .md-pieza__pantalla { margin: 0 0 8px; }
+html[data-diseno^="comic-"] .md-pieza__icono { color: var(--pieza-icono, #111); }
+html[data-diseno^="comic-"] .md-pieza__icono svg { stroke-width: 2.2; }
+html[data-diseno^="comic-"] .md-pieza__nombre { font: 400 1.25rem/1.05 var(--fuente-titulo); letter-spacing: .05em; }
+html[data-diseno^="comic-"] .md-pieza__base { margin-top: auto; padding-top: 8px; }
+html[data-diseno^="comic-"] .md-pieza__estado {
+  display: inline-block;
+  padding: 2px 10px;
+  border: 2px solid var(--linea);
+  border-radius: 12px;
+  background: #fff;
+  color: #111;
+  font-size: .8rem;
+}
+html[data-diseno^="comic-"] .md-pieza--curso .md-pieza__estado { background: var(--acento); color: var(--sobre-acento); }
+html[data-diseno^="comic-"] .md-pieza--pronto { filter: grayscale(1); opacity: .6; }
+@media (max-width: 520px) {
+  html[data-diseno^="comic-"] .md__lista { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
+  html[data-diseno^="comic-"] .md-pieza__nombre { font-size: 1.1rem; }
+}
+html[data-diseno^="comic-"][data-efectos="bajos"] .md-pieza { transition: none; }

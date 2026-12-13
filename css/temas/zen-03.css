@@ -1,0 +1,119 @@
+/* ==========================================================
+   Pasatiempos · temas/zen-03.css
+   5.03 Tinta sumi-e y acuarela
+   Papel washi claro con manchas de tinta y salpicaduras, sello rojo (hanko),
+   letras serif negras y un ensō (círculo de pincel) detrás de cada juego del menú.
+   ========================================================== */
+
+html[data-diseno="zen-03"] {
+  color-scheme: light;
+  --hoja: #f2efe8;
+  --pagina-color: #f2efe8;
+  --pagina-img: var(--tx-washi);
+  --pagina-tam: 300px 300px;
+  --tarjeta: #fffefa;
+
+  --superficie: #fffefa;
+  --superficie-2: #f1eee6;
+  --tinta: #1c1c1a;
+  --tinta-suave: #6a6862;
+  --acento: #1c1c1a;            /* tinta */
+  --sobre-acento: #fffefa;
+  --lila: #b8322e;              /* rojo del sello */
+  --borde: #d9d5cb;
+  --contorno: #2a2a28;
+  --velo: rgba(20, 20, 18, .45);
+  --btn-h-fondo: #f4f1ea;
+  --btn-p-borde: #1c1c1a;
+  --btn-p-h-fondo: #3a3a36;
+  --btn-p-h-texto: #fffefa;
+  --sel: #ecebe6;
+  --sel-fondo: #1c1c1a;
+  --sel-texto: #fffefa;
+  --tecla-a-fondo: #1c1c1a;
+  --tecla-a-texto: #fffefa;
+  --celeb-titulo: #1c1c1a;
+
+  --acierto-f: #e6e4dc;
+  --acierto-b: #1c1c1a;
+  --acierto-t: #1c1c1a;
+  --error-fondo: #f4dcd8;
+  --error-texto: #9a2a26;
+  --marcador: #e9e4d6;
+  --sobre-marcador: #1c1c1a;
+  --igual: #f3f1eb;
+  --par: #efede6;
+  --bandera: #b8322e;
+  --oculta-bg: #dcd8ce;
+  --n1: #2a4a6a; --n2: #3a5a3a; --n3: #9a2a26; --n4: #2a2a5a; --n5: #6a3a1a; --n6: #2a5a5a; --n7: #1c1c1a; --n8: #6a6862;
+  --d48-fondo: #d9d5cb;
+  --d48-hueco: rgba(255, 255, 255, .55);
+  --t2: #fffefa; --t4: #f1eee6; --t8: #d9d5cb; --t16: #bdb8ac; --t32: #9a958a; --t64: #77736a;
+  --t128: #55524b; --t256: #3a3834; --t512: #26251f; --t1024: #b8322e; --t2048: #8a1e1a; --tmax: #000;
+  --tx1: #1c1c1a; --tx2: #1c1c1a; --tx3: #fffefa; --tx4: #fffefa;
+  --nono-lleno: #1c1c1a;
+  --pal-1: #b8322e; --pal-2: #3a5a7a; --pal-3: #4a6a4a; --pal-4: #c9a04a; --pal-5: #5a4a6a;
+  --pal-6: #3a6a6a; --pal-7: #b86a3a; --pal-8: #a86a6a; --pal-9: #2a2a28;
+  --sopa-h0: 30;
+  --sopa-s: 6%;
+  --sopa-l: 84%;
+  --confeti: #1c1c1a, #b8322e, #8a8780, #d9d5cb, #1c1c1a;
+}
+
+/* Manchas de tinta fijas en las esquinas de la página */
+html[data-diseno="zen-03"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("../../img/temas/zen-tinta.svg") right -120px top -60px / min(60vw, 720px) auto no-repeat, url("../../img/temas/zen-tinta.svg") left -260px bottom -180px / min(70vw, 820px) auto no-repeat;
+  opacity: .8;
+}
+/* La tinta se expande al entrar */
+@keyframes z03-tinta { from { opacity: 0; transform: scale(.92); } to { opacity: .8; transform: none; } }
+html[data-diseno="zen-03"][data-efectos="completos"] body::before { animation: z03-tinta 1.6s ease-out both; }
+
+/* Sello rojo en la esquina de la tarjeta del juego */
+html[data-diseno="zen-03"] #vista-juego:not([hidden])::after {
+  content: "";
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  width: 42px;
+  height: 42px;
+  background: url("../../img/temas/zen-hanko.svg") center / contain no-repeat;
+  opacity: .9;
+  pointer-events: none;
+}
+/* Al ganar, el sello se estampa */
+@keyframes z03-sello { 0% { transform: scale(2.4) rotate(-10deg); opacity: 0; } 60% { transform: scale(.92) rotate(2deg); opacity: 1; } 100% { transform: none; } }
+html[data-diseno="zen-03"] .celebracion::before {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 6px;
+  background: url("../../img/temas/zen-hanko.svg") center / contain no-repeat;
+}
+html[data-diseno="zen-03"][data-efectos="completos"] dialog[open] .celebracion::before { animation: z03-sello .5s cubic-bezier(.2, .8, .3, 1.2) .15s both; }
+
+/* Palabra encontrada: trazo de pincel en lugar de resaltado de color */
+html[data-diseno="zen-03"] .sl__celda { font-family: var(--fuente-titulo); }
+
+/* ---------- Menú: ensō detrás del ícono ---------- */
+html[data-diseno="zen-03"] .md-pieza__pantalla { width: 86px; height: 86px; margin-inline: auto; background: url("../../img/temas/zen-enso.svg") center / contain no-repeat; }
+html[data-diseno="zen-03"] .md-pieza__icono { width: 40px; height: 40px; }
+html[data-diseno="zen-03"] .md__item:nth-child(3n+2) .md-pieza__pantalla { transform: rotate(120deg); }
+html[data-diseno="zen-03"] .md__item:nth-child(3n+2) .md-pieza__icono { transform: rotate(-120deg); }
+html[data-diseno="zen-03"] .md__item:nth-child(3n) .md-pieza__pantalla { transform: rotate(230deg); }
+html[data-diseno="zen-03"] .md__item:nth-child(3n) .md-pieza__icono { transform: rotate(-230deg); }
+html[data-diseno="zen-03"] .md-pieza--curso::after {
+  content: "";
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  width: 22px;
+  height: 22px;
+  background: url("../../img/temas/zen-hanko.svg") center / contain no-repeat;
+}

@@ -1,0 +1,20 @@
+/* ==========================================================
+   Pasatiempos · fuentes.css
+   Todas las tipografías se sirven desde este mismo sitio (carpeta /fonts).
+   No se piden a Google ni a ningún otro servidor: carga más rápido y no comparte datos de las visitas.
+   Licencia: SIL Open Font License (libres para usar en la web).
+   ========================================================== */
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("../fonts/source-sans-3-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fraunces";
+  src: url("../fonts/fraunces-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}

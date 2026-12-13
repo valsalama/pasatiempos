@@ -1,0 +1,129 @@
+/* ==========================================================
+   Pasatiempos · temas/galaxia-04.css
+   8.04 Observatorio astronómico
+   Carta celeste azul noche con constelaciones en dorado, un astrolabio
+   de latón que gira despacio, marcos con doble filete y letra Cinzel.
+   ========================================================== */
+
+@font-face { font-family: "Cinzel"; font-style: normal; font-weight: 400 900; font-display: swap; src: url("../../fonts/cinzel-latin.woff2") format("woff2"); }
+
+html[data-diseno="galaxia-04"] {
+  color-scheme: dark;
+  --hoja: #0f1a2e;
+  --pagina-color: #0c1526;
+  --pagina-img: url("../../img/temas/galaxia-constelaciones.svg"), radial-gradient(ellipse 80% 60% at 50% 40%, #16253f, #0a1220);
+  --pagina-tam: 500px 500px, 100% 100%;
+  --sobre-pagina: #efe6cc;
+  --sobre-pagina-suave: #c8b98a;
+  --estrellas-op: .7;
+
+  --fuente-titulo: "Cinzel", Georgia, serif;
+  --w-titulo: 700;
+  --ls-titulo: .08em;
+
+  --superficie: #13203a;
+  --superficie-2: #1a2a4a;
+  --tinta: #ece4cf;
+  --tinta-suave: #b9ae8e;
+  --acento: #c8a85a;
+  --sobre-acento: #0f1a2e;
+  --lila: #e0c878;
+  --borde: #3b4a66;
+  --contorno: #c8a85a;
+  --velo: rgba(6, 10, 20, .75);
+  --barra: rgba(10, 18, 34, .8);
+  --barra-linea: rgba(200, 168, 90, .5);
+  --btn-h-fondo: #1f3052;
+  --btn-h-texto: #f3e6bf;
+  --btn-p-borde: #8a6a2a;
+  --btn-p-h-fondo: #dcbd6c;
+  --btn-p-h-texto: #0f1a2e;
+  --sel: #22365c;
+  --sel-fondo: #c8a85a;
+  --sel-texto: #0f1a2e;
+  --tecla-a-fondo: #c8a85a;
+  --tecla-a-texto: #0f1a2e;
+  --celeb-titulo: #e0c878;
+  --sombra-btn: 0 0 0 1px rgba(200, 168, 90, .5), 0 6px 14px -8px rgba(0, 0, 0, .8);
+  --sombra-btn-h: 0 0 0 1px #c8a85a, 0 8px 18px -8px rgba(0, 0, 0, .9);
+  --sombra-panel: 0 0 0 1px rgba(200, 168, 90, .3);
+  --sombra-dialogo: 0 0 0 1px #c8a85a, 0 0 0 5px #0f1a2e, 0 0 0 6px rgba(200, 168, 90, .5), 0 40px 80px -30px #000;
+  --sombra-marco: 0 0 0 4px #0f1a2e, 0 0 0 5px rgba(200, 168, 90, .55), 0 20px 40px -20px #000;
+  --marco-color: #c8a85a;
+  --marco-fondo: rgba(10, 18, 34, .85);
+  --vista-fondo: rgba(14, 24, 44, .88);
+  --vista-borde: #c8a85a;
+  --vista-radio: 6px;
+  --vista-blur: none;
+  --vista-sombra: 0 0 0 6px #0c1526, 0 0 0 7px rgba(200, 168, 90, .5), 0 40px 80px -30px #000;
+  --r-celda: 2px;
+  --r-chico: 4px;
+  --r-medio: 6px;
+  --r-grande: 8px;
+  --r-pill: 4px;
+  --r-seg: 4px;
+
+  --acierto-f: #1e3a3a; --acierto-b: #7fc8b0; --acierto-t: #d9f5ea;
+  --error-fondo: #4a1f1f; --error-texto: #f2b0a0;
+  --marcador: #e0c878; --sobre-marcador: #0f1a2e;
+  --igual: #17253f; --par: #142138;
+  --bandera: #e0c878;
+  --oculta-bg: #2a3a5a;
+  --oculta-sombra: inset 0 1px 0 rgba(255, 255, 255, .08);
+  --n1: #8fc4ff; --n2: #9fe0b0; --n3: #f2a08a; --n4: #c9b0ff; --n5: #e0c878; --n6: #7fd8d0; --n7: #fff; --n8: #b9ae8e;
+  --d48-fondo: #0a1220;
+  --d48-hueco: rgba(200, 168, 90, .1);
+  --t2: #ece4cf; --t4: #ddd0aa; --t8: #e0c878; --t16: #c8a85a; --t32: #a8863a; --t64: #8a6a2a;
+  --t128: #8fc4ff; --t256: #5f9ae0; --t512: #3a6fb8; --t1024: #c9b0ff; --t2048: #f2a08a; --tmax: #fff;
+  --tx1: #0f1a2e; --tx2: #0f1a2e; --tx3: #0f1a2e; --tx4: #fff;
+  --horca: #c8a85a; --soga: #ddd0aa;
+  --nono-lleno: #c8a85a;
+  --bloque-bg: #0a1220; --bloque-borde: #c8a85a;
+  --sticker: #e0c878;
+  --vida-bg: #c8a85a;
+  --pal-1: #f2a08a; --pal-2: #8fc4ff; --pal-3: #9fe0b0; --pal-4: #e0c878; --pal-5: #c9b0ff;
+  --pal-6: #7fd8d0; --pal-7: #e8b070; --pal-8: #e89ab0; --pal-9: #ece4cf;
+  --sopa-h0: 215; --sopa-s: 35%; --sopa-l: 28%;
+  --ic-bg-l: 22%; --ic-fg-l: 80%;
+  --confeti: #c8a85a, #e0c878, #ece4cf, #8fc4ff, #f2a08a;
+  --pieza-texto: #ece4cf;
+  --pieza-radio: 4px;
+}
+
+html[data-diseno="galaxia-04"] :is(.juego__titulo) { color: #e8d9a8; letter-spacing: .1em; }
+html[data-diseno="galaxia-04"] .marca__texto { font: 700 1rem var(--fuente-titulo); letter-spacing: .14em; }
+html[data-diseno="galaxia-04"] :is(.btn, .volver) { border: 1px solid rgba(200, 168, 90, .7); background: #15233f; color: #efe6cc; font-family: var(--fuente-titulo); font-weight: 600; letter-spacing: .06em; font-size: .86rem; }
+html[data-diseno="galaxia-04"] .btn--primario { background: linear-gradient(180deg, #e0c878, #b8954a); color: #0f1a2e; border-color: #8a6a2a; }
+html[data-diseno="galaxia-04"] :is(.panel, .eleccion, .seg, .modos, .dato) { background: rgba(16, 28, 50, .85); border: 1px solid rgba(200, 168, 90, .5); }
+html[data-diseno="galaxia-04"] .dato__etq { font-family: var(--fuente-titulo); color: #c8a85a; }
+html[data-diseno="galaxia-04"] .celebracion h2 { font-family: var(--fuente-titulo); color: #e0c878; }
+
+/* Astrolabio de latón que gira despacio detrás del título */
+html[data-diseno="galaxia-04"] .md__e1 {
+  left: 50%; top: 4px;
+  width: 300px; height: 300px;
+  margin-left: -150px;
+  background-image: url("../../img/temas/galaxia-astrolabio.svg");
+  opacity: .28;
+}
+@keyframes g04-gira { to { rotate: 360deg; } }
+html[data-diseno="galaxia-04"][data-efectos="completos"] .md__e1 { animation: g04-gira 120s linear infinite; }
+@media (max-width: 1100px) { html[data-diseno="galaxia-04"] .md__e1 { opacity: .2; } }
+@media (max-width: 700px) { html[data-diseno="galaxia-04"] .md__e1 { display: block; opacity: .16; width: 240px; height: 240px; margin-left: -120px; } }
+
+/* Piezas: fichas de catálogo estelar con doble filete dorado */
+html[data-diseno="galaxia-04"] .md-pieza {
+  background: rgba(14, 24, 44, .9);
+  border: 1px solid #c8a85a;
+  box-shadow: 0 0 0 3px #0c1526, 0 0 0 4px rgba(200, 168, 90, .45), 0 18px 30px -18px #000;
+}
+html[data-diseno="galaxia-04"] .md-pieza:hover { box-shadow: 0 0 0 3px #0c1526, 0 0 0 4px #c8a85a, 0 0 30px -6px rgba(224, 200, 120, .55); }
+html[data-diseno="galaxia-04"] .md-pieza__pantalla {
+  width: 72px; height: 72px; margin: 10px auto 10px;
+  border-radius: 50%;
+  border: 1px solid rgba(200, 168, 90, .6);
+  box-shadow: inset 0 0 0 4px #0e1a30, inset 0 0 0 5px rgba(200, 168, 90, .35);
+}
+html[data-diseno="galaxia-04"] .md-pieza__icono { width: 40px; height: 40px; color: #e0c878; }
+html[data-diseno="galaxia-04"] .md-pieza__nombre { font: 600 .88rem/1.3 var(--fuente-titulo); letter-spacing: .04em; }
+html[data-diseno="galaxia-04"] .md-pieza__estado { color: #c8a85a; }

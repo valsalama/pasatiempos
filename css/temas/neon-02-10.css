@@ -1,0 +1,79 @@
+/* ==========================================================
+   Pasatiempos · temas/neon-02-10.css
+   6.02 Arcade Neo-Tokyo + 6.10 Megalópolis nocturna
+   Ciudad de noche con edificios iluminados y carteles verticales,
+   lluvia que cae, calle mojada que refleja el neón.
+   ========================================================== */
+
+html[data-diseno="neon-02-10"] {
+  --neon1: #ff4f9a;
+  --neon2: #4fd8ff;
+  --hoja: #090d1f;
+  --pagina-color: #090d1f;
+  --pagina-img:
+    linear-gradient(180deg, #05071a 0%, #12183d 55%, #2a1846 70%, #0b0f24 70.2%, #06081a 100%);
+  --pagina-tam: 100% 100%;
+
+  --superficie: #101633;
+  --superficie-2: #182046;
+  --tinta: #eef3ff;
+  --tinta-suave: #a9b6e0;
+  --acento: #ff4f9a;
+  --lila: #4fd8ff;
+  --borde: #2c3670;
+  --contorno: #4fd8ff;
+  --btn-h-fondo: #1f2a5c;
+  --btn-h-texto: #fff;
+  --btn-p-h-fondo: #ff7db5;
+  --btn-p-h-texto: #07060f;
+  --sel: #1e2a5e;
+  --sel-fondo: #4fd8ff;
+  --sel-texto: #07060f;
+  --tecla-a-fondo: #ff4f9a;
+  --tecla-a-texto: #07060f;
+  --celeb-titulo: #4fd8ff;
+  --marco-fondo: rgba(5, 7, 26, .9);
+
+  --acierto-f: #10405a; --acierto-b: #4fd8ff; --acierto-t: #d8f6ff;
+  --error-fondo: #4f1030; --error-texto: #ff9ac4;
+  --marcador: #ffd84f; --sobre-marcador: #090d1f;
+  --igual: #161e44; --par: #121a3c;
+  --bandera: #ff4f9a;
+  --oculta-bg: #2a3570;
+  --n1: #4fd8ff; --n2: #6fff9a; --n3: #ff4f9a; --n4: #b07bff; --n5: #ffb347; --n6: #4ff0d8; --n7: #fff; --n8: #a9b6e0;
+  --d48-fondo: #05071a;
+  --d48-hueco: rgba(79, 216, 255, .08);
+  --t2: #eef3ff; --t4: #cfd9ff; --t8: #4fd8ff; --t16: #4f9aff; --t32: #b07bff; --t64: #d45cff;
+  --t128: #ff4f9a; --t256: #ff5f5f; --t512: #ff9a4f; --t1024: #ffd84f; --t2048: #6fff9a; --tmax: #fff;
+  --tx1: #090d1f; --tx2: #090d1f; --tx3: #fff; --tx4: #090d1f;
+  --horca: #4fd8ff; --soga: #ff4f9a;
+  --nono-lleno: #4fd8ff;
+  --bloque-bg: #05071a; --bloque-borde: #4fd8ff;
+  --sticker: #4fd8ff;
+  --vida-bg: #ff4f9a;
+  --pal-1: #ff4f9a; --pal-2: #4fd8ff; --pal-3: #6fff9a; --pal-4: #ffd84f; --pal-5: #b07bff;
+  --pal-6: #4ff0d8; --pal-7: #ff9a4f; --pal-8: #ff5f5f; --pal-9: #eef3ff;
+  --sopa-h0: 220; --sopa-s: 60%; --sopa-l: 30%;
+  --ic-bg-l: 22%; --ic-fg-l: 82%;
+  --confeti: #ff4f9a, #4fd8ff, #ffd84f, #6fff9a, #b07bff;
+}
+
+/* Ciudad al fondo y lluvia por delante (fijas, detrás del contenido) */
+html[data-diseno="neon-02-10"] body::before,
+html[data-diseno="neon-02-10"] body::after { content: ""; position: fixed; z-index: -1; pointer-events: none; left: 0; right: 0; }
+html[data-diseno="neon-02-10"] body::before {
+  top: calc(70vh - min(30vw, 420px)); height: min(30vw, 420px);
+  background: url("../../img/temas/neon-ciudad.svg") center bottom / auto 100% repeat-x;
+  opacity: .9;
+}
+html[data-diseno="neon-02-10"] body::after {
+  top: 0; bottom: 0;
+  background:
+    linear-gradient(180deg, transparent 70%, rgba(255, 79, 154, .12) 72%, rgba(79, 216, 255, .1) 80%, transparent 100%),
+    repeating-linear-gradient(104deg, transparent 0 22px, rgba(180, 210, 255, .16) 22px 23px, transparent 23px 61px),
+    repeating-linear-gradient(98deg, transparent 0 37px, rgba(180, 210, 255, .1) 37px 38px, transparent 38px 83px);
+  background-size: 100% 100%, 300px 220px, 360px 300px;
+}
+@keyframes n0210-lluvia { from { background-position: 0 0, 0 0, 0 0; } to { background-position: 0 0, -60px 220px, -40px 300px; } }
+html[data-diseno="neon-02-10"][data-efectos="completos"] body::after { animation: n0210-lluvia .7s linear infinite; }
+

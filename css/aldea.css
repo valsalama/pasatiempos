@@ -1,0 +1,143 @@
+/* ==========================================================
+   Pasatiempos · aldea.css
+   Menú principal: la aldea ocupa toda la pantalla (sin recuadro).
+   Cada juego es una plataforma; el camino de piedras las une en orden.
+   ========================================================== */
+
+/* En el menú, la página entera es el prado de la aldea */
+body[data-vista="menu"] main {
+  width: 100%;
+  max-width: none;
+  padding: 8px 0 24px;
+}
+body[data-vista="menu"] {
+  background-color: #c3cf9a;
+  background-image:
+    radial-gradient(120% 60% at 50% 0%, rgba(255, 250, 232, .55), transparent 70%),
+    radial-gradient(rgba(255, 255, 255, .2) 1px, transparent 1.6px),
+    radial-gradient(rgba(70, 90, 40, .13) 1px, transparent 1.6px);
+  background-size: auto, 22px 22px, 31px 31px;
+}
+html[data-tema="oscuro"] body[data-vista="menu"] {
+  background-color: #1c2a2a;
+  background-image:
+    radial-gradient(120% 60% at 50% 0%, rgba(120, 150, 200, .18), transparent 70%),
+    radial-gradient(rgba(255, 240, 190, .08) 1px, transparent 1.6px),
+    radial-gradient(rgba(0, 0, 0, .2) 1px, transparent 1.6px);
+}
+body[data-vista="menu"] .barra { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; position: relative; }
+
+.aldea { width: 100%; }
+
+/* ---------- Mapa ---------- */
+.al__mapa {
+  position: relative;
+  width: min(100% - 8px, 1500px);
+  height: var(--alto, 1200px);
+  margin: 0 auto;
+}
+.al__defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+.al__camino { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.al__camino-borde { fill: none; stroke: rgba(120, 100, 70, .28); stroke-width: 22; stroke-linecap: round; stroke-linejoin: round; }
+.al__camino-lajas { fill: none; stroke: #e4d9bf; stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 10 9; }
+html[data-tema="oscuro"] .al__camino-borde { stroke: rgba(0, 0, 0, .3); }
+html[data-tema="oscuro"] .al__camino-lajas { stroke: #6d6a5c; }
+
+.al__lista { margin: 0; padding: 0; list-style: none; }
+.al__item {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+}
+
+/* La plataforma es un link; solo el dibujo y el cartel reciben el toque (no las esquinas vacías) */
+.al-plat {
+  position: relative;
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  pointer-events: none;
+  outline: none;
+  transition: transform .3s cubic-bezier(.3, 1.4, .5, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+.al-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.al-svg .al-base > *, .al-cartel { pointer-events: auto; cursor: pointer; }
+.al-sombra { fill: rgba(60, 70, 35, .16); }
+html[data-tema="oscuro"] .al-sombra { fill: rgba(0, 0, 0, .35); }
+
+.al-plat:hover, .al-plat:focus-visible { transform: translateY(-6px); }
+.al-plat:active { transform: translateY(-2px); }
+
+/* Cartel con el nombre del juego: de madera clara, sobre el frente de la plataforma */
+.al-cartel {
+  position: absolute;
+  left: 50%;
+  top: 77%;
+  z-index: 3;
+  transform: translate(-50%, -50%);
+  display: grid;
+  justify-items: center;
+  max-width: 82%;
+  padding: 4px 10px 5px;
+  border-radius: 7px;
+  background: #fbf5e6;
+  color: #2e2a24;
+  text-align: center;
+  box-shadow: 0 1px 0 #d8c9a6, 0 2px 0 #b9a47c, 0 8px 14px -8px rgba(40, 32, 18, .55);
+  transition: background-color .2s ease, box-shadow .2s ease;
+}
+.al-cartel__nombre { font: 600 clamp(.76rem, calc(var(--w, 160px) * .074), 1rem)/1.12 var(--fuente-titulo); letter-spacing: -.005em; }
+.al-cartel__estado { margin-top: 2px; font-size: .7rem; font-weight: 600; color: #2f5d46; letter-spacing: .02em; }
+.al-plat:hover .al-cartel { background: #fffaf0; }
+.al-plat:focus-visible .al-cartel { box-shadow: 0 0 0 3px #b5562f, 0 8px 14px -8px rgba(40, 32, 18, .55); }
+
+html[data-tema="oscuro"] .al-cartel { background: #f3e6c4; box-shadow: 0 1px 0 #c9b483, 0 2px 0 #8f7a4f, 0 0 18px -2px rgba(255, 200, 110, .35); }
+
+/* ---------- Día y noche ---------- */
+.al-luces { opacity: 0; transition: opacity .6s ease; pointer-events: none; }
+.al-farol { opacity: .45; filter: blur(3px); }
+html[data-tema="oscuro"] .al-base { filter: brightness(.6) saturate(.72) hue-rotate(-8deg); }
+html[data-tema="oscuro"] .al-luces { opacity: 1; }
+html[data-tema="oscuro"] .al-ventana { filter: drop-shadow(0 0 3px rgba(255, 196, 92, .9)); }
+
+/* Luciérnagas: solo de noche */
+.al__luciernagas { position: absolute; inset: 0; pointer-events: none; display: none; }
+html[data-tema="oscuro"] .al__luciernagas { display: block; }
+.al__luciernagas span {
+  position: absolute;
+  left: var(--lx);
+  top: var(--ly);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #ffe9a3;
+  box-shadow: 0 0 8px 2px rgba(255, 220, 120, .7);
+  animation: al-luciernaga 7s ease-in-out infinite;
+  animation-delay: calc(var(--ld) * -1);
+}
+@keyframes al-luciernaga {
+  0%, 100% { transform: translate(0, 0); opacity: .2; }
+  30% { opacity: 1; }
+  50% { transform: translate(14px, -18px); opacity: .5; }
+  75% { transform: translate(-10px, -6px); opacity: 1; }
+}
+
+/* Copas de los árboles con un vaivén muy leve */
+.al-copa { transform-box: fill-box; transform-origin: 50% 100%; animation: al-viento 6s ease-in-out infinite alternate; }
+@keyframes al-viento { from { transform: rotate(-1.2deg); } to { transform: rotate(1.2deg); } }
+
+/* ---------- Efectos livianos y movimiento reducido ---------- */
+html[data-efectos="bajos"] .aldea *, html[data-efectos="bajos"] .aldea *::before { animation: none !important; transition: none !important; }
+html[data-efectos="bajos"] .al-humo, html[data-efectos="bajos"] .al__luciernagas { display: none; }
+html[data-efectos="bajos"][data-tema="oscuro"] .al-ventana { filter: none; }
+@media (prefers-reduced-motion: reduce) {
+  .aldea *, .aldea *::before { animation: none !important; transition: none !important; }
+  .al-humo { display: none; }
+}
+
+@media (forced-colors: active) {
+  .al-cartel { border: 2px solid CanvasText; }
+}

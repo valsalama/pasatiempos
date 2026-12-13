@@ -1,0 +1,92 @@
+/* ==========================================================
+   Pasatiempos · temas/galaxia.css
+   Base común de la familia Galaxia cósmica (8.02, 8.03 y 8.04).
+   Cielo de estrellas que titilan, paneles como ventanas de una nave y
+   letra Exo 2. Cada diseño pone sus colores, su cielo y sus dibujos
+   (img/temas/galaxia-*.svg, hechos para este sitio).
+   ========================================================== */
+
+@font-face { font-family: "Exo 2"; font-style: normal; font-weight: 300 800; font-display: swap; src: url("../../fonts/exo-2-latin.woff2") format("woff2"); }
+
+html[data-diseno^="galaxia-"] {
+  --fuente: "Exo 2", "Segoe UI", system-ui, sans-serif;
+  --fuente-titulo: "Exo 2", "Segoe UI", system-ui, sans-serif;
+  --w-titulo: 700;
+  --w-neg: 600;
+  --w-fuerte: 600;
+  --w-celda: 600;
+  --ls-titulo: .03em;
+  --ls-etq: .12em;
+  --r-celda: 4px;
+  --r-chico: 8px;
+  --r-medio: 12px;
+  --r-grande: 16px;
+  --r-dialogo: 18px;
+  --r-pill: 999px;
+  --r-seg: 999px;
+  --pad-marco: 14px;
+  --estrellas: url("../../img/temas/galaxia-estrellas.svg");
+}
+
+html[data-diseno^="galaxia-"] :is(.marca, .marca__texto, .marca__logo, .pie) { color: var(--sobre-pagina); }
+html[data-diseno^="galaxia-"] .marca__texto { font-weight: 700; letter-spacing: .08em; }
+
+/* Estrellas fijas que titilan, detrás de todo */
+html[data-diseno^="galaxia-"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--estrellas) 0 0 / 500px 500px, var(--estrellas) 230px 170px / 340px 340px;
+  opacity: var(--estrellas-op, .9);
+}
+@keyframes gx-titila { 0%, 100% { opacity: var(--estrellas-op, .9); } 50% { opacity: calc(var(--estrellas-op, .9) * .55); } }
+html[data-diseno^="galaxia-"][data-efectos="completos"] body::before { animation: gx-titila 5s ease-in-out infinite; }
+
+/* La vista del juego: la ventana de la nave */
+html[data-diseno^="galaxia-"] #vista-juego:not([hidden]) {
+  display: block;
+  position: relative;
+  padding: clamp(14px, 3vw, 30px);
+  border: var(--vista-grosor, 1px) solid var(--vista-borde);
+  border-radius: var(--vista-radio, 20px);
+  background: var(--vista-fondo);
+  backdrop-filter: var(--vista-blur, blur(10px));
+  box-shadow: var(--vista-sombra, 0 30px 60px -30px rgba(0, 0, 0, .8));
+}
+@media (max-width: 520px) {
+  html[data-diseno^="galaxia-"] #vista-juego:not([hidden]) { padding: 14px 8px; }
+  html[data-diseno^="galaxia-"] body[data-vista="juego"] main { width: calc(100% - 14px); padding-top: 12px; }
+}
+@keyframes gx-entra { from { opacity: 0; transform: scale(.98); } to { opacity: 1; transform: none; } }
+html[data-diseno^="galaxia-"][data-efectos="completos"] #vista-juego:not([hidden]) { animation: gx-entra .5s ease-out both; }
+
+html[data-diseno^="galaxia-"] #area-juego :is([class*="__marco"], .d48__tablero, .mem__tablero, .kl__mesa, .cx__tablero, .sm__tablero, .wd__grilla) {
+  border: var(--marco-grosor, 1px) solid var(--marco-color);
+  border-radius: 14px;
+  background-color: var(--marco-fondo);
+  box-shadow: var(--sombra-marco);
+}
+html[data-diseno^="galaxia-"] #area-juego .d48__tablero { background-color: var(--d48-fondo); }
+
+/* ---------- Menú ---------- */
+html[data-diseno^="galaxia-"] .md__lista { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 24px 20px; }
+html[data-diseno^="galaxia-"] .md-pieza {
+  padding: 16px 12px 12px;
+  border-radius: var(--pieza-radio, 16px);
+  color: var(--pieza-texto, var(--tinta));
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+html[data-diseno^="galaxia-"] .md-pieza:hover { transform: translateY(-5px); }
+html[data-diseno^="galaxia-"] .md-pieza__tapa { position: absolute; top: 9px; left: 12px; width: auto; }
+html[data-diseno^="galaxia-"] .md-pieza__pantalla { margin: 8px 0 10px; }
+html[data-diseno^="galaxia-"] .md-pieza__nombre { font-size: .98rem; }
+html[data-diseno^="galaxia-"] .md-pieza__base { margin-top: auto; padding-top: 8px; }
+html[data-diseno^="galaxia-"] .md-pieza__estado { font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; font-weight: 600; opacity: .85; }
+html[data-diseno^="galaxia-"] .md-pieza--pronto { opacity: .6; }
+html[data-diseno^="galaxia-"] .md__e { background-repeat: no-repeat; background-size: contain; background-position: center; }
+@media (max-width: 1100px) { html[data-diseno^="galaxia-"] .md__e { opacity: .35; } }
+@media (max-width: 700px) { html[data-diseno^="galaxia-"] .md__e { display: none; } }
+@media (max-width: 520px) { html[data-diseno^="galaxia-"] .md__lista { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; } }
+html[data-diseno^="galaxia-"][data-efectos="bajos"] :is(.md-pieza, #vista-juego) { backdrop-filter: none; transition: none; }

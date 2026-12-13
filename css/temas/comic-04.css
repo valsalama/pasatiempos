@@ -1,0 +1,115 @@
+/* ==========================================================
+   Pasatiempos · temas/comic-04.css
+   10.04 Animación retro de los años 30
+   Blanco, negro y sepia, grano de película que titila, borde de cinta de cine
+   y dos personajes propios de dibujo animado: un dado y un despertador
+   con guantes y brazos de manguera (no copian a ningún personaje existente).
+   ========================================================== */
+
+html[data-diseno="comic-04"] {
+  color-scheme: light;
+  --linea: #1a1a1a;
+  --hoja: #efe6cf;
+  --pagina-color: #d9ccae;
+  --pagina-img: radial-gradient(ellipse 75% 70% at 50% 45%, transparent 55%, rgba(40, 28, 10, .45)), url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='a'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='9' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.2  0 0 0 0 0.16  0 0 0 0 0.1  0 0 0 0.4 -0.1'/></filter><rect width='100%' height='100%' filter='url(%23a)'/></svg>");
+  --pagina-tam: 100% 100%, 240px 240px;
+  --sobre-pagina: #1a1a1a;
+  --sobre-pagina-suave: #4a4030;
+  --trama-color: rgba(26, 26, 26, .08);
+
+  --superficie: #f6efdc;
+  --superficie-2: #e9dfc4;
+  --tinta: #1a1a1a;
+  --tinta-suave: #5a4f3a;
+  --acento: #1a1a1a;
+  --sobre-acento: #f6efdc;
+  --lila: #c23a2b;
+  --borde: #1a1a1a;
+  --contorno: #1a1a1a;
+  --velo: rgba(30, 22, 10, .6);
+  --barra: #1a1a1a;
+  --barra-linea: #1a1a1a;
+  --btn-h-fondo: #fff8e6;
+  --btn-h-texto: #1a1a1a;
+  --btn-p-borde: #1a1a1a;
+  --btn-p-h-fondo: #c23a2b;
+  --btn-p-h-texto: #fff;
+  --sel: #e5d6ae;
+  --sel-fondo: #1a1a1a;
+  --sel-texto: #f6efdc;
+  --tecla-a-fondo: #1a1a1a;
+  --tecla-a-texto: #f6efdc;
+  --celeb-titulo: #c23a2b;
+  --vista-fondo: #f6efdc;
+  --marco-fondo: #fbf6e8;
+
+  --acierto-f: #d8d0b4; --acierto-b: #1a1a1a; --acierto-t: #1a1a1a;
+  --error-fondo: #f0c9bf; --error-texto: #8a1f14;
+  --marcador: #e8cf7a; --sobre-marcador: #1a1a1a;
+  --igual: #f0e7cf; --par: #e9dfc4;
+  --bandera: #c23a2b;
+  --oculta-bg: #b9ad8f;
+  --n1: #1a1a1a; --n2: #4a4030; --n3: #c23a2b; --n4: #1a1a1a; --n5: #7a4a1a; --n6: #3a5a5a; --n7: #1a1a1a; --n8: #5a4f3a;
+  --d48-fondo: #5a4f3a;
+  --d48-hueco: rgba(246, 239, 220, .2);
+  --t2: #fbf6e8; --t4: #efe3c4; --t8: #dcc99a; --t16: #c8b07a; --t32: #a8905a; --t64: #8a7040;
+  --t128: #c23a2b; --t256: #9a2a1f; --t512: #5a4f3a; --t1024: #3a3328; --t2048: #1a1a1a; --tmax: #000;
+  --tx1: #1a1a1a; --tx2: #1a1a1a; --tx3: #fbf6e8; --tx4: #fbf6e8;
+  --horca: #1a1a1a; --soga: #7a4a1a;
+  --nono-lleno: #1a1a1a;
+  --bloque-bg: #1a1a1a; --bloque-borde: #1a1a1a;
+  --sticker: #c23a2b;
+  --vida-bg: #c23a2b;
+  --pal-1: #c23a2b; --pal-2: #3a5a7a; --pal-3: #5a7a3a; --pal-4: #d8b04a; --pal-5: #7a5a8a;
+  --pal-6: #3a7a72; --pal-7: #b8703a; --pal-8: #b87a8a; --pal-9: #1a1a1a;
+  --sopa-h0: 40; --sopa-s: 35%; --sopa-l: 80%;
+  --confeti: #1a1a1a, #c23a2b, #f6efdc, #8a7040, #d8b04a;
+  --pieza-fondo: #fbf6e8;
+  --estallido: #f6efdc;
+  --onomato-color: #1a1a1a;
+}
+
+html[data-diseno="comic-04"] .barra { border-bottom: 0; }
+html[data-diseno="comic-04"] :is(.marca, .marca__texto, .marca__logo) { color: #f6efdc; }
+html[data-diseno="comic-04"] .barra .btn-icono { background: transparent; border-color: transparent; color: #f6efdc; box-shadow: none; }
+html[data-diseno="comic-04"] .barra .btn-icono:hover { border-color: #f6efdc; }
+/* Perforaciones de cinta de cine debajo de la barra */
+html[data-diseno="comic-04"] .barra::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -12px;
+  height: 12px;
+  background: radial-gradient(circle at 50% 50%, #d9ccae 0 3px, transparent 3.5px) 0 0 / 18px 12px, #1a1a1a;
+  -webkit-mask: none;
+  pointer-events: none;
+}
+html[data-diseno="comic-04"] .barra { position: relative; }
+html[data-diseno="comic-04"] .juego__titulo { color: #1a1a1a; }
+
+/* Grano y parpadeo de proyector sobre toda la página */
+html[data-diseno="comic-04"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, transparent 49.7%, rgba(30, 20, 10, .12) 49.8% 50%, transparent 50.1%) 0 0 / 230px 100%,
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='a'><feTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='1' seed='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .5 -.2'/></filter><rect width='100%' height='100%' filter='url(%23a)'/></svg>");
+  opacity: .18;
+}
+@keyframes c04-proyector { 0%, 100% { opacity: .18; background-position: 0 0, 0 0; } 25% { opacity: .24; background-position: 40px 0, -30px 20px; } 50% { opacity: .15; background-position: -60px 0, 20px -40px; } 75% { opacity: .22; background-position: 90px 0, -10px 30px; } }
+html[data-diseno="comic-04"][data-efectos="completos"] body::after { animation: c04-proyector .5s steps(4) infinite; }
+
+/* Personajes propios: el dado (izquierda) y el despertador (derecha), bailando */
+html[data-diseno="comic-04"] .md__e3 { left: 1vw; bottom: 2vh; width: clamp(120px, 13vw, 200px); aspect-ratio: 220 / 260; background-image: url("../../img/temas/comic-dadito.svg"); }
+html[data-diseno="comic-04"] .md__e4 { right: 1vw; bottom: 2vh; width: clamp(110px, 12vw, 180px); aspect-ratio: 200 / 240; background-image: url("../../img/temas/comic-reloj.svg"); }
+@keyframes c04-baila { 0%, 100% { transform: rotate(-4deg) translateY(0); } 25% { transform: rotate(0) translateY(-10px) scaleY(1.04); } 50% { transform: rotate(4deg) translateY(0); } 75% { transform: rotate(0) translateY(-10px) scaleY(1.04); } }
+html[data-diseno="comic-04"][data-efectos="completos"] :is(.md__e3, .md__e4) { animation: c04-baila 1.2s steps(6) infinite; transform-origin: 50% 100%; }
+html[data-diseno="comic-04"][data-efectos="completos"] .md__e4 { animation-delay: .3s; }
+html[data-diseno="comic-04"] .md__e1 { --onomato: "¡HOLA!"; left: 2vw; top: 18vh; }
+html[data-diseno="comic-04"] .md__e2 { --onomato: "¡JA JA!"; right: 2vw; top: 22vh; }
+
+/* Piezas: fotogramas con borde redondeado de pantalla vieja */
+html[data-diseno="comic-04"] .md-pieza { border-radius: 14px / 18px; }
+html[data-diseno="comic-04"] .md-pieza--curso .md-pieza__estado { background: #c23a2b; color: #fff; }

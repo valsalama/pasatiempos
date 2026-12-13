@@ -1,0 +1,138 @@
+/* ==========================================================
+   Pasatiempos · temas/rustico-02.css
+   1.02 Fieltro de taberna y latón
+   Mesa de fieltro verde, bordes de caoba con esquinas de latón remachadas,
+   fichas tipo póker y pestañas de fieltro con borde dorado.
+   ========================================================== */
+
+html[data-diseno="rustico-02"] {
+  color-scheme: light;
+  --laton-ai: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23fbe6a4'/><stop offset='.45' stop-color='%23c99a3e'/><stop offset='1' stop-color='%236e4b17'/></linearGradient></defs><g transform='rotate(0 20 20)'><path d='M0 0H38L30 8H8V30L0 38Z' fill='url(%23g)' stroke='%234a3010' stroke-width='1'/><circle cx='5.5' cy='5.5' r='2.6' fill='%23fff1c2' stroke='%235a3c12' stroke-width='.8'/><circle cx='24' cy='4' r='1.5' fill='%235a3c12'/><circle cx='4' cy='24' r='1.5' fill='%235a3c12'/></g></svg>");
+  --laton-ad: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23fbe6a4'/><stop offset='.45' stop-color='%23c99a3e'/><stop offset='1' stop-color='%236e4b17'/></linearGradient></defs><g transform='rotate(90 20 20)'><path d='M0 0H38L30 8H8V30L0 38Z' fill='url(%23g)' stroke='%234a3010' stroke-width='1'/><circle cx='5.5' cy='5.5' r='2.6' fill='%23fff1c2' stroke='%235a3c12' stroke-width='.8'/><circle cx='24' cy='4' r='1.5' fill='%235a3c12'/><circle cx='4' cy='24' r='1.5' fill='%235a3c12'/></g></svg>");
+  --laton-bd: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23fbe6a4'/><stop offset='.45' stop-color='%23c99a3e'/><stop offset='1' stop-color='%236e4b17'/></linearGradient></defs><g transform='rotate(180 20 20)'><path d='M0 0H38L30 8H8V30L0 38Z' fill='url(%23g)' stroke='%234a3010' stroke-width='1'/><circle cx='5.5' cy='5.5' r='2.6' fill='%23fff1c2' stroke='%235a3c12' stroke-width='.8'/><circle cx='24' cy='4' r='1.5' fill='%235a3c12'/><circle cx='4' cy='24' r='1.5' fill='%235a3c12'/></g></svg>");
+  --laton-bi: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23fbe6a4'/><stop offset='.45' stop-color='%23c99a3e'/><stop offset='1' stop-color='%236e4b17'/></linearGradient></defs><g transform='rotate(270 20 20)'><path d='M0 0H38L30 8H8V30L0 38Z' fill='url(%23g)' stroke='%234a3010' stroke-width='1'/><circle cx='5.5' cy='5.5' r='2.6' fill='%23fff1c2' stroke='%235a3c12' stroke-width='.8'/><circle cx='24' cy='4' r='1.5' fill='%235a3c12'/><circle cx='4' cy='24' r='1.5' fill='%235a3c12'/></g></svg>");
+  --caoba: linear-gradient(180deg, #7a2f1f, #4e1a10);
+  --hoja: #24482f;
+  --pagina-color: #2a5236;
+  --pagina-img:
+    radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(0, 0, 0, .45) 100%),
+    var(--tx-grano),
+    var(--tx-grano-claro);
+  --pagina-tam: 100% 100%, 180px 180px, 180px 180px;
+  --sobre-pagina: #f4e7c4;
+  --sobre-pagina-suave: #cfdcbc;
+
+  --vista-borde: #c99a3e;
+  --vista-grosor: 6px;
+  --vista-estilo: double;
+  --vista-fondo: #efe2bf;
+  --vista-img: var(--tx-grano);
+  --superficie: #f2e6c6;        /* marfil de las cartas */
+  --superficie-2: #e2d0a2;
+  --tinta: #23180f;
+  --tinta-suave: #5a4630;
+  --acento: #7d2618;            /* rojo de taberna */
+  --sobre-acento: #fbefd0;
+  --lila: #e7b84a;
+  --borde: #c7a75e;
+  --contorno: #5a2a1a;
+  --velo: rgba(8, 20, 12, .7);
+  --barra: #4e1a10;
+  --barra-linea: #c99a3e;
+  --panel-img: var(--tx-grano);
+  --btn-img: linear-gradient(180deg, #f7ecd0, #e6d3a4);
+  --btn-canto: #8a6420;
+  --btn-p-img: linear-gradient(180deg, #96331f, #651d10);
+  --btn-h-fondo: #fbf2db;
+  --btn-p-borde: #c99a3e;
+  --btn-p-h-fondo: #8f2c1b;
+  --btn-p-h-texto: #fff3d6;
+  --sel: #d7e4c4;
+  --sel-fondo: #8f2c1b;
+  --sel-texto: #f7efd2;
+  --tecla-a-fondo: #2f5a3c;
+  --tecla-a-texto: #f7efd2;
+
+  --marco-color: transparent;
+  --marco-grosor: 13px;
+  --marco-fondo: #2f5a3c;
+  --marco-capas: var(--laton-ai), var(--laton-ad), var(--laton-bd), var(--laton-bi), var(--tx-grano), var(--tx-grano-claro), radial-gradient(circle at 50% 40%, #3a6e49, #24482f), var(--tx-veta), var(--caoba);
+  --marco-rep: no-repeat, no-repeat, no-repeat, no-repeat, repeat, repeat, no-repeat, repeat, no-repeat;
+  --marco-pos: left top, right top, right bottom, left bottom, 0 0, 0 0, 0 0, 0 0, 0 0;
+  --marco-tam: 34px 34px, 34px 34px, 34px 34px, 34px 34px, 180px 180px, 180px 180px, 100% 100%, 520px 260px, 100% 100%;
+  --marco-origen: border-box, border-box, border-box, border-box, padding-box, padding-box, padding-box, border-box, border-box;
+  --marco-clip: border-box, border-box, border-box, border-box, padding-box, padding-box, padding-box, border-box, border-box;
+
+  --acierto-f: #cfe3b8;
+  --acierto-b: #3f7a45;
+  --acierto-t: #173b1c;
+  --error-fondo: #f0c3b3;
+  --error-texto: #7d2618;
+  --marcador: #e9c36a;
+  --sobre-marcador: #23180f;
+  --igual: #e7dcb9;
+  --par: #e9dcb6;
+  --oculta-bg: #3f7a50;
+  --oculta-sombra: inset 1px 1px 0 rgba(255, 255, 255, .25), inset -2px -2px 0 rgba(0, 0, 0, .3);
+  --d48-fondo: #24482f;
+  --d48-hueco: rgba(255, 255, 255, .08);
+  --t2: #f4ead0; --t4: #e9d6a6; --t8: #d9a94b; --t16: #d07a33; --t32: #b8402a; --t64: #8f2416;
+  --t128: #2f7a4a; --t256: #2a5f8f; --t512: #4b3a7a; --t1024: #23180f; --t2048: #c99a3e; --tmax: #111;
+  --tx1: #23180f;
+  --pal-1: #b8402a; --pal-2: #2a5f8f; --pal-3: #3f8a4f; --pal-4: #d9a94b; --pal-5: #6b4a8f;
+  --pal-6: #2f7f7a; --pal-7: #d07a33; --pal-8: #b8607a; --pal-9: #23180f;
+  --sopa-h0: 100;
+  --sopa-s: 30%;
+  --sopa-l: 76%;
+  --confeti: #c99a3e, #f4ead0, #b8402a, #2a5f8f, #23180f;
+}
+
+/* Pestañas y botones: fieltro con borde de latón */
+html[data-diseno="rustico-02"] :is(.btn, .volver, .btn-icono) { border-color: #a8782a; }
+html[data-diseno="rustico-02"] .seg,
+html[data-diseno="rustico-02"] .modos { background-color: #24482f; background-image: var(--tx-grano); border-color: #c99a3e; }
+html[data-diseno="rustico-02"] :is(.seg, .modos) :is(button:not([aria-pressed="true"]), .modos__op:not(.activo)) { color: #f2e6c6; }
+html[data-diseno="rustico-02"] .dato { border-color: #c99a3e; }
+
+/* Fichas de 2048 y del reversi como fichas de póker */
+html[data-diseno="rustico-02"] .d48__ficha {
+  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .5), inset 0 0 0 6px rgba(0, 0, 0, .12), 0 3px 0 rgba(0, 0, 0, .35);
+  font-family: "Alegreya SC", var(--fuente);
+}
+html[data-diseno="rustico-02"][data-efectos="completos"] .d48__ficha { animation: rus-cae .3s ease-out both; }
+
+/* Brillo que recorre el latón de la barra */
+@keyframes r02-brillo { from { background-position: -200px 0, 0 0; } to { background-position: calc(100% + 200px) 0, 0 0; } }
+html[data-diseno="rustico-02"] .barra {
+  background-image: linear-gradient(100deg, transparent 40%, rgba(255, 225, 150, .18) 50%, transparent 60%), var(--tx-veta);
+  background-size: 200px 100%, 520px 260px;
+  background-repeat: no-repeat, repeat;
+}
+html[data-diseno="rustico-02"][data-efectos="completos"] .barra { animation: r02-brillo 6s linear infinite; }
+
+/* ---------- Menú: mesitas de fieltro con esquinas de latón ---------- */
+html[data-diseno="rustico-02"] .md-pieza {
+  color: #f4e7c4;
+  border: 10px solid transparent;
+  padding: 12px 8px 0;
+  background-image: var(--laton-ai), var(--laton-ad), var(--laton-bd), var(--laton-bi), var(--tx-grano), var(--tx-grano-claro), radial-gradient(circle at 50% 35%, #3f7a50, #23452e), var(--tx-veta), var(--caoba);
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat, repeat, no-repeat, repeat, no-repeat;
+  background-position: left top, right top, right bottom, left bottom, 0 0, 0 0, 0 0, 0 0, 0 0;
+  background-size: 28px 28px, 28px 28px, 28px 28px, 28px 28px, 180px 180px, 180px 180px, 100% 100%, 520px 260px, 100% 100%;
+  background-origin: border-box, border-box, border-box, border-box, padding-box, padding-box, padding-box, border-box, border-box;
+  background-clip: border-box, border-box, border-box, border-box, padding-box, padding-box, padding-box, border-box, border-box;
+  box-shadow: inset 0 0 14px rgba(0, 0, 0, .55), 0 10px 18px -8px rgba(0, 0, 0, .75);
+}
+html[data-diseno="rustico-02"] .md-pieza__tapa { top: -2px; }
+html[data-diseno="rustico-02"] .md-pieza__icono { color: #f4e7c4; filter: drop-shadow(0 2px 0 rgba(0, 0, 0, .45)); }
+html[data-diseno="rustico-02"] .md-pieza__nombre { color: #f8eccb; text-shadow: 0 2px 0 rgba(0, 0, 0, .5); }
+html[data-diseno="rustico-02"] .md-pieza__base {
+  margin: 10px -8px 0;
+  width: calc(100% + 16px);
+  padding: 5px 4px 6px;
+  background: linear-gradient(180deg, #f4d98a, #c99a3e 55%, #8a6420);
+  color: #3a2508;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6);
+}
+html[data-diseno="rustico-02"] .md-pieza__estado { color: #3a2508; font-style: normal; font-weight: 700; }
+html[data-diseno="rustico-02"] .md-pieza:hover { transform: translateY(-4px); }

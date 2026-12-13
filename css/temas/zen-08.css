@@ -1,0 +1,101 @@
+/* ==========================================================
+   Pasatiempos · temas/zen-08.css
+   5.08 Silencio botánico
+   Fondo verde salvia, ramas de trazo fino a los costados que crecen al entrar,
+   tarjeta crema y casillas verdes translúcidas.
+   ========================================================== */
+
+html[data-diseno="zen-08"] {
+  color-scheme: light;
+  --hoja: #dfe7dc;
+  --pagina-color: #dfe7dc;
+  --pagina-img: radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, .5), transparent 60%);
+  --pagina-tam: 100% 100%;
+  --tarjeta: #f8f7f1;
+
+  --superficie: #fbfaf5;
+  --superficie-2: #e9eee5;
+  --tinta: #2f3b2e;
+  --tinta-suave: #66765f;
+  --acento: #6f8f6c;            /* salvia */
+  --sobre-acento: #fbfaf5;
+  --lila: #3c4a3b;
+  --borde: #ccd7c8;
+  --contorno: #8aa086;
+  --velo: rgba(40, 55, 40, .4);
+  --btn-h-fondo: #eef3ea;
+  --btn-p-h-fondo: #5c7b59;
+  --btn-p-h-texto: #fbfaf5;
+  --sel: #e1ead9;
+  --sel-fondo: #6f8f6c;
+  --sel-texto: #fbfaf5;
+  --tecla-a-fondo: #6f8f6c;
+  --tecla-a-texto: #fbfaf5;
+  --celeb-titulo: #3c4a3b;
+
+  --acierto-f: #dbe7d4;
+  --acierto-b: #6f8f6c;
+  --acierto-t: #2a3a28;
+  --error-fondo: #f1ddd6;
+  --error-texto: #8a3a2a;
+  --marcador: #e6ecd2;
+  --sobre-marcador: #2f3b2e;
+  --igual: #eef2ea;
+  --par: #e8eee3;
+  --oculta-bg: #cfdcc9;
+  --n1: #3f6a8a; --n2: #4f7a4a; --n3: #a8503a; --n4: #4a4f8a; --n5: #7a5a2a; --n6: #3f7a72; --n7: #2f3b2e; --n8: #66765f;
+  --d48-fondo: #c9d6c3;
+  --d48-hueco: rgba(255, 255, 250, .5);
+  --t2: #fbfaf5; --t4: #edf1e4; --t8: #dbe5cf; --t16: #c3d4b6; --t32: #a9c09b; --t64: #8fab82;
+  --t128: #77966c; --t256: #5f7f58; --t512: #4a6646; --t1024: #3c4a3b; --t2048: #2a3628; --tmax: #1a2219;
+  --tx1: #2f3b2e; --tx2: #2f3b2e; --tx3: #fbfaf5; --tx4: #fbfaf5;
+  --bloque-bg: #8fab82;
+  --bloque-borde: #8fab82;
+  --nono-lleno: #6f8f6c;
+  --pal-1: #c0755a; --pal-2: #6a8aa8; --pal-3: #6f8f6c; --pal-4: #d6b45a; --pal-5: #9a82a8;
+  --pal-6: #5f9a92; --pal-7: #d0926a; --pal-8: #c58e9a; --pal-9: #5a5a48;
+  --sopa-h0: 100;
+  --sopa-s: 22%;
+  --sopa-l: 84%;
+  --confeti: #6f8f6c, #cfdccb, #f8f7f1, #a9c09b, #3c4a3b;
+}
+
+/* Ramas a los costados, fijas; crecen (se dibujan de abajo hacia arriba) al entrar */
+html[data-diseno="zen-08"] body::before,
+html[data-diseno="zen-08"] body::after {
+  content: "";
+  position: fixed;
+  bottom: -10px;
+  z-index: -1;
+  width: clamp(90px, 13vw, 200px);
+  aspect-ratio: 160 / 400;
+  background: url("../../img/temas/zen-rama.svg") center bottom / contain no-repeat;
+  pointer-events: none;
+  opacity: .9;
+}
+html[data-diseno="zen-08"] body::before { left: 1vw; }
+html[data-diseno="zen-08"] body::after { right: 1vw; transform: scaleX(-1); }
+@keyframes z08-crece { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes z08-mece { 0%, 100% { rotate: -1deg; } 50% { rotate: 1deg; } }
+html[data-diseno="zen-08"][data-efectos="completos"] body::before { animation: z08-crece 2.2s ease-out both, z08-mece 8s ease-in-out 2.2s infinite; transform-origin: 50% 100%; }
+html[data-diseno="zen-08"][data-efectos="completos"] body::after { animation: z08-crece 2.6s ease-out .3s both, z08-mece 9s ease-in-out 2.9s infinite; transform-origin: 50% 100%; }
+@media (max-width: 700px) { html[data-diseno="zen-08"] body::before, html[data-diseno="zen-08"] body::after { opacity: .35; } }
+
+/* Casillas negras del crucigrama en verde, como en la hoja */
+html[data-diseno="zen-08"] .md-pieza__icono { color: #4f6a4c; }
+html[data-diseno="zen-08"] .md-pieza__pantalla {
+  width: 76px; height: 76px; margin-inline: auto; border-radius: 50%;
+  background: radial-gradient(circle, #e7eee2 0 60%, transparent 61%);
+}
+html[data-diseno="zen-08"] .md-pieza__tapa::after {
+  content: "";
+  position: absolute;
+  right: 14px;
+  top: -2px;
+  width: 22px;
+  height: 12px;
+  border-radius: 0 100% 0 100%;
+  border: 1.2px solid #8aa086;
+  background: rgba(207, 220, 203, .5);
+  transform: rotate(-20deg);
+}

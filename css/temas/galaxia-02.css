@@ -1,0 +1,107 @@
+/* ==========================================================
+   Pasatiempos · temas/galaxia-02.css
+   8.02 Nebulosa profunda
+   Nubes de gas violeta y rosa que se mueven muy lento, estrellas que titilan
+   y tarjetas de vidrio con borde luminoso.
+   ========================================================== */
+
+html[data-diseno="galaxia-02"] {
+  color-scheme: dark;
+  --hoja: #0a0820;
+  --pagina-color: #080618;
+  --pagina-img: radial-gradient(ellipse 70% 50% at 25% 30%, rgba(139, 92, 246, .35), transparent 70%), radial-gradient(ellipse 60% 50% at 80% 70%, rgba(244, 114, 182, .28), transparent 70%), linear-gradient(180deg, #0a0820, #120a2e);
+  --pagina-tam: 100% 100%;
+  --sobre-pagina: #f5f0ff;
+  --sobre-pagina-suave: #c7b8f0;
+
+  --superficie: #17123a;
+  --superficie-2: #211a4d;
+  --tinta: #f2eeff;
+  --tinta-suave: #b9addf;
+  --acento: #a78bfa;
+  --sobre-acento: #120a2e;
+  --lila: #f472b6;
+  --borde: #3b3070;
+  --contorno: #a78bfa;
+  --velo: rgba(6, 4, 18, .75);
+  --barra: rgba(10, 8, 32, .55);
+  --barra-linea: rgba(167, 139, 250, .35);
+  --desenfoque: blur(10px);
+  --btn-h-fondo: #2a2160;
+  --btn-h-texto: #fff;
+  --btn-p-h-fondo: #c4b5fd;
+  --btn-p-h-texto: #120a2e;
+  --sel: #2e2468;
+  --sel-fondo: #a78bfa;
+  --sel-texto: #120a2e;
+  --tecla-a-fondo: #a78bfa;
+  --tecla-a-texto: #120a2e;
+  --celeb-titulo: #f9a8d4;
+  --sombra-btn: 0 0 0 1px rgba(167, 139, 250, .35), 0 8px 20px -10px rgba(139, 92, 246, .8);
+  --sombra-btn-h: 0 0 0 1px rgba(167, 139, 250, .6), 0 10px 26px -8px rgba(139, 92, 246, .9);
+  --sombra-panel: 0 0 0 1px rgba(167, 139, 250, .25), 0 20px 40px -24px rgba(0, 0, 0, .8);
+  --sombra-dialogo: 0 0 0 1px rgba(167, 139, 250, .4), 0 40px 80px -30px rgba(0, 0, 0, .9);
+  --sombra-marco: 0 0 0 1px rgba(167, 139, 250, .25), 0 0 40px -10px rgba(139, 92, 246, .7);
+  --marco-color: rgba(167, 139, 250, .6);
+  --marco-fondo: rgba(12, 8, 34, .75);
+  --vista-fondo: rgba(18, 12, 46, .72);
+  --vista-borde: rgba(167, 139, 250, .45);
+  --vista-sombra: 0 0 60px -20px rgba(139, 92, 246, .8), inset 0 1px 0 rgba(255, 255, 255, .1);
+
+  --acierto-f: #1d3f4f; --acierto-b: #67e8f9; --acierto-t: #d9fbff;
+  --error-fondo: #4a1438; --error-texto: #fbb6d6;
+  --marcador: #fde68a; --sobre-marcador: #120a2e;
+  --igual: #1d1745; --par: #19143d;
+  --bandera: #f472b6;
+  --oculta-bg: #3b3070;
+  --oculta-sombra: inset 0 1px 0 rgba(255, 255, 255, .15);
+  --n1: #67e8f9; --n2: #86efac; --n3: #f472b6; --n4: #a78bfa; --n5: #fdba74; --n6: #5eead4; --n7: #fff; --n8: #b9addf;
+  --d48-fondo: #120a2e;
+  --d48-hueco: rgba(167, 139, 250, .1);
+  --t2: #f2eeff; --t4: #ddd3ff; --t8: #c4b5fd; --t16: #a78bfa; --t32: #8b5cf6; --t64: #7c3aed;
+  --t128: #f472b6; --t256: #ec4899; --t512: #67e8f9; --t1024: #22d3ee; --t2048: #fde68a; --tmax: #fff;
+  --tx1: #120a2e; --tx2: #120a2e; --tx3: #fff; --tx4: #fff;
+  --horca: #a78bfa; --soga: #f472b6;
+  --nono-lleno: #a78bfa;
+  --bloque-bg: #0c0822; --bloque-borde: #a78bfa;
+  --sticker: #f9a8d4;
+  --vida-bg: #f472b6;
+  --pal-1: #f472b6; --pal-2: #67e8f9; --pal-3: #86efac; --pal-4: #fde68a; --pal-5: #a78bfa;
+  --pal-6: #5eead4; --pal-7: #fdba74; --pal-8: #fb7185; --pal-9: #f2eeff;
+  --sopa-h0: 260; --sopa-s: 55%; --sopa-l: 32%;
+  --ic-bg-l: 24%; --ic-fg-l: 84%;
+  --confeti: #a78bfa, #f472b6, #67e8f9, #fde68a, #f2eeff;
+  --pieza-texto: #f2eeff;
+}
+
+/* Nebulosa: dos capas de gas que derivan en sentidos opuestos */
+html[data-diseno="galaxia-02"] body::after {
+  content: "";
+  position: fixed;
+  inset: -10%;
+  z-index: -2;
+  pointer-events: none;
+  background: url("../../img/temas/galaxia-nebulosa.svg") center / cover no-repeat;
+  opacity: .8;
+  mix-blend-mode: screen;
+}
+@keyframes g02-deriva { from { transform: translate(0, 0) scale(1); } to { transform: translate(-3%, 2%) scale(1.06); } }
+html[data-diseno="galaxia-02"][data-efectos="completos"] body::after { animation: g02-deriva 40s ease-in-out infinite alternate; }
+
+html[data-diseno="galaxia-02"] :is(.btn, .volver) { background: rgba(30, 22, 72, .7); border-color: rgba(167, 139, 250, .45); color: #f2eeff; }
+html[data-diseno="galaxia-02"] .btn--primario { background: linear-gradient(135deg, #a78bfa, #f472b6); border-color: transparent; color: #120a2e; }
+html[data-diseno="galaxia-02"] :is(.panel, .eleccion, .seg, .modos, .dato) { background: rgba(24, 18, 60, .65); border-color: rgba(167, 139, 250, .35); }
+html[data-diseno="galaxia-02"] :is(.juego__titulo) { color: #fff; text-shadow: 0 0 18px rgba(167, 139, 250, .8); }
+
+/* Piezas: cartas de vidrio con un brillo de estrella */
+html[data-diseno="galaxia-02"] .md-pieza {
+  background: linear-gradient(160deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, .03) 45%, rgba(139, 92, 246, .12));
+  border: 1px solid rgba(196, 181, 253, .4);
+  backdrop-filter: blur(8px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), 0 16px 34px -18px rgba(139, 92, 246, .9);
+}
+html[data-diseno="galaxia-02"] .md-pieza:hover { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 0 0 34px -6px rgba(244, 114, 182, .8); }
+html[data-diseno="galaxia-02"] .md-pieza__icono { color: #fff; filter: drop-shadow(0 0 6px #c4b5fd) drop-shadow(0 0 14px #a78bfa); }
+html[data-diseno="galaxia-02"] .md__item:nth-child(3n + 2) .md-pieza__icono { filter: drop-shadow(0 0 6px #f9a8d4) drop-shadow(0 0 14px #f472b6); }
+html[data-diseno="galaxia-02"] .md__item:nth-child(3n) .md-pieza__icono { filter: drop-shadow(0 0 6px #a5f3fc) drop-shadow(0 0 14px #22d3ee); }
+html[data-diseno="galaxia-02"] .md-pieza__estado { color: #c4b5fd; }

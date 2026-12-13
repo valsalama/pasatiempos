@@ -1,0 +1,123 @@
+/* ==========================================================
+   Pasatiempos · temas/cozy-01-06.css
+   3.01 Café mañanero y prensa + 3.06 Pastelería y cafetería
+   Mesa de madera con aros de taza, toldo a rayas arriba, cada juego sobre una hoja de diario,
+   tableros con borde de mantel a cuadros, pizarra con tiza para el puntaje,
+   una taza humeante y postres en el menú.
+   ========================================================== */
+
+html[data-diseno="cozy-01-06"] {
+  color-scheme: light;
+  --aros: radial-gradient(circle at 18% 22%, transparent 46px, rgba(110, 65, 30, .22) 47px 50px, transparent 52px),
+          radial-gradient(circle at 82% 70%, transparent 52px, rgba(110, 65, 30, .18) 53px 56px, transparent 58px),
+          radial-gradient(circle at 60% 12%, transparent 34px, rgba(110, 65, 30, .14) 35px 37px, transparent 39px);
+  --cuadros: linear-gradient(90deg, rgba(196, 98, 62, .5) 50%, transparent 50%), linear-gradient(rgba(196, 98, 62, .5) 50%, #fbf3e4 50%);
+  --hoja: #8a5a38;
+  --pagina-color: #8d5c39;
+  --pagina-img: var(--aros), var(--tx-veta), linear-gradient(180deg, #9a6842, #7a4c2e);
+  --pagina-tam: 100% 100%, 520px 260px, 100% 100%;
+  --sobre-pagina: #fff4e2;
+  --sobre-pagina-suave: #f3dcc0;
+
+  --vista-fondo: #f6f0e3;
+  --vista-img: repeating-linear-gradient(180deg, transparent 0 11px, rgba(70, 55, 40, .1) 11px 13px), repeating-linear-gradient(180deg, transparent 0 11px, rgba(70, 55, 40, .1) 11px 13px), var(--tx-papel), var(--tx-manchas);
+  --vista-tam: 9% 100%, 9% 100%, 220px 220px, 700px 700px;
+  --vista-rep: no-repeat, no-repeat, repeat, repeat;
+  --vista-pos: left 14px top 120px, right 14px top 120px, 0 0, 0 0;
+  --vista-radio: 3px;
+
+  --superficie: #fffaf0;
+  --superficie-2: #f1e6d1;
+  --tinta: #2b2118;
+  --tinta-suave: #6b5a48;
+  --acento: #b5562f;            /* terracota del toldo */
+  --sobre-acento: #fff8ec;
+  --lila: #c9752f;
+  --borde: #d9c8a9;
+  --contorno: #6b4a32;
+  --velo: rgba(40, 25, 12, .55);
+  --barra: #fbf3e4;
+  --barra-linea: transparent;
+  --btn-h-fondo: #fff3df;
+  --btn-p-h-fondo: #9c4524;
+  --btn-p-h-texto: #fff8ec;
+  --sel: #f6dcc6;
+  --sel-fondo: #b5562f;
+  --sel-texto: #fff8ec;
+  --tecla-a-fondo: #b5562f;
+  --tecla-a-texto: #fff8ec;
+
+  --marco-grosor: 12px;
+  --marco-color: transparent;
+  --marco-fondo: #fffaf0;
+  --marco-capas: var(--tx-papel), linear-gradient(var(--marco-fondo), var(--marco-fondo)), var(--cuadros);
+  --marco-tam: 220px 220px, 100% 100%, 16px 16px;
+  --marco-origen: padding-box, padding-box, border-box;
+  --marco-clip: padding-box, padding-box, border-box;
+  --marco-sombra: 0 0 0 1px rgba(107, 74, 50, .5), 0 16px 30px -16px rgba(60, 35, 15, .6);
+
+  --acierto-f: #dfe8c8;
+  --acierto-b: #7d9a4a;
+  --acierto-t: #2f3f12;
+  --error-fondo: #f6d2c2;
+  --error-texto: #8a3216;
+  --marcador: #f2cf7a;
+  --sobre-marcador: #2b2118;
+  --igual: #f3e8d2;
+  --par: #f0e3c9;
+  --oculta-bg: #e3d0ae;
+  --d48-fondo: #b8916a;
+  --d48-hueco: rgba(255, 246, 228, .32);
+  --t2: #fff6e6; --t4: #f6e2c0; --t8: #efc38f; --t16: #e7a06a; --t32: #d97c4f; --t64: #c45a36;
+  --t128: #f2cf7a; --t256: #e7b84f; --t512: #d79a2f; --t1024: #8a5a38; --t2048: #6b3f26; --tmax: #2b2118;
+  --tx1: #2b2118;
+  --pal-1: #c4623e; --pal-2: #4f7a9a; --pal-3: #6f9a52; --pal-4: #e3b04a; --pal-5: #8a6a9a;
+  --pal-6: #3f8a84; --pal-7: #e08a4a; --pal-8: #d77a8a; --pal-9: #6b4a32;
+  --sopa-h0: 25;
+  --sopa-s: 55%;
+  --sopa-l: 84%;
+  --confeti: #b5562f, #f2cf7a, #f7d9de, #6f9a52, #fff6e6;
+  --pieza-fondo: #fffaf0;
+}
+
+/* Toldo a rayas con borde festoneado */
+html[data-diseno="cozy-01-06"] .barra {
+  padding-bottom: 22px;
+  background: repeating-linear-gradient(90deg, #fbf3e4 0 34px, #c4623e 34px 68px);
+  -webkit-mask: radial-gradient(17px 14px at 17px 0, #000 98%, transparent) 0 100% / 34px 14px repeat-x, linear-gradient(#000, #000) 0 0 / 100% calc(100% - 13px) no-repeat;
+  mask: radial-gradient(17px 14px at 17px 0, #000 98%, transparent) 0 100% / 34px 14px repeat-x, linear-gradient(#000, #000) 0 0 / 100% calc(100% - 13px) no-repeat;
+  filter: drop-shadow(0 6px 6px rgba(0, 0, 0, .25));
+}
+html[data-diseno="cozy-01-06"] body[data-vista] .barra { background: repeating-linear-gradient(90deg, #fbf3e4 0 34px, #c4623e 34px 68px); }
+html[data-diseno="cozy-01-06"] .marca { padding: 4px 12px; border-radius: 999px; background: #fbf3e4; color: #6b3f26; }
+html[data-diseno="cozy-01-06"] :is(.marca__texto, .marca__logo) { color: #6b3f26; }
+@keyframes c16-toldo { 0%, 100% { transform: none; } 50% { transform: translateY(2px) skewX(-.4deg); } }
+html[data-diseno="cozy-01-06"][data-efectos="completos"] .barra { animation: c16-toldo 5s ease-in-out infinite; transform-origin: top; }
+
+/* Título de diario */
+html[data-diseno="cozy-01-06"] .juego__titulo { font-style: normal; font-weight: 800; letter-spacing: -.01em; border-bottom: 3px double #2b2118; padding-bottom: 2px; }
+
+/* Pizarra con tiza para los datos del juego */
+html[data-diseno="cozy-01-06"] .dato {
+  border: 5px solid #8a5a38;
+  border-radius: 4px;
+  background: #2f3a33 radial-gradient(rgba(255, 255, 255, .06) 1px, transparent 1.4px) 0 0 / 6px 6px;
+  color: #f3efe4;
+  box-shadow: 0 6px 12px -6px rgba(0, 0, 0, .5);
+}
+html[data-diseno="cozy-01-06"] .dato__etq { color: #d9d3c4; }
+html[data-diseno="cozy-01-06"] .dato__valor { font-family: "Caveat", var(--fuente); font-size: 1.6rem; line-height: 1; color: #fff; }
+
+/* Botones como etiquetas de papel con hilo */
+html[data-diseno="cozy-01-06"] .btn { background: #fffaf0; border-color: #b08a66; }
+html[data-diseno="cozy-01-06"] .btn--primario { background: #b5562f; border-color: #8a3a1c; color: #fff8ec; }
+
+/* Celdas como casillas de crucigrama de diario: lápiz al escribir */
+html[data-diseno="cozy-01-06"] :is(.cru__letra, .wd__celda, .sdk__celda, .cr__celda) { font-family: "Caveat", var(--fuente); font-weight: 700; font-size: 1.35em; }
+
+/* ---------- Menú ---------- */
+html[data-diseno="cozy-01-06"] .md-pieza__tapa { background: var(--cuadros); background-size: 12px 12px; box-shadow: inset 0 -1px 0 rgba(107, 74, 50, .4); }
+html[data-diseno="cozy-01-06"] .md__e1 { left: 1vw; bottom: 3vh; width: clamp(150px, 15vw, 230px); aspect-ratio: 220 / 150; background-image: url("../../img/temas/cozy-taza.svg"); }
+html[data-diseno="cozy-01-06"] .md__e2 { left: calc(1vw + clamp(150px, 15vw, 230px) * .3); bottom: calc(3vh + clamp(150px, 15vw, 230px) * .42); width: clamp(60px, 6vw, 92px); aspect-ratio: 1; background-image: url("../../img/temas/cozy-vapor.svg"); }
+html[data-diseno="cozy-01-06"] .md__e3 { right: 1vw; bottom: 3vh; width: clamp(150px, 16vw, 240px); aspect-ratio: 240 / 160; background-image: url("../../img/temas/cozy-postres.svg"); }
+html[data-diseno="cozy-01-06"][data-efectos="completos"] .md__e2 { animation: cozy-vapor 3.2s ease-in-out infinite; }

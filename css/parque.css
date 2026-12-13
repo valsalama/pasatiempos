@@ -1,0 +1,297 @@
+/* ==========================================================
+   Pasatiempos · parque.css
+   Menú principal como parque de juegos isométrico (hoja 4, diseño 07).
+   Estilo "plastilina": formas blandas, sombras en capas, colores pastel.
+   La fuente Fredoka está en css/fuentes.css (alojada en /fonts).
+   ========================================================== */
+
+.parque {
+  --pq-tinta: #3a2f55;
+  --pq-tinta-suave: #6b6188;
+  --pq-papel: #fffaf3;
+  --pq-papel-2: #ffffff;
+  --pq-cielo-1: #e7f4fb;
+  --pq-cielo-2: #cfe6f3;
+  --pq-brillo: rgba(255, 255, 255, .75);
+  --pq-acento: #9a6ae0;
+  --pq-sombra: 58, 47, 85;
+  --pq-fuente: "Fredoka", "Baloo 2", "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  display: grid;
+  gap: 18px;
+  font-family: var(--pq-fuente);
+  color: var(--pq-tinta);
+}
+
+html[data-tema="oscuro"] .parque {
+  --pq-tinta: #f4effd;
+  --pq-tinta-suave: #c5bde0;
+  --pq-papel: #2c2f4d;
+  --pq-papel-2: #373b5e;
+  --pq-cielo-1: #2a3560;
+  --pq-cielo-2: #1b2242;
+  --pq-brillo: rgba(160, 180, 255, .14);
+  --pq-sombra: 8, 6, 20;
+}
+
+@media (min-width: 820px) {
+  .parque { grid-template-columns: minmax(0, 1.7fr) minmax(290px, 1fr); align-items: start; gap: 24px; }
+}
+
+/* ---------- Escena ---------- */
+.parque__escena {
+  position: relative;
+  aspect-ratio: 420 / 404;
+  border-radius: 32px;
+  background:
+    radial-gradient(120% 90% at 30% 10%, var(--pq-brillo), transparent 60%),
+    linear-gradient(180deg, var(--pq-cielo-1), var(--pq-cielo-2));
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, .7),
+    inset 0 -8px 18px rgba(var(--pq-sombra), .06),
+    0 18px 40px -18px rgba(var(--pq-sombra), .35);
+  overflow: hidden;
+  /* En pantallas angostas el parque ocupa todo el ancho */
+  margin-inline: -8px;
+}
+@media (min-width: 560px) { .parque__escena { margin-inline: 0; } }
+
+.parque__lienzo, .parque__svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* Nubes */
+.pq-nube { fill: #fff; opacity: .85; animation: pq-nube 38s ease-in-out infinite alternate; }
+.pq-nube--b { animation-duration: 46s; animation-delay: -12s; }
+.pq-nube--c { animation-duration: 52s; animation-delay: -20s; opacity: .6; }
+html[data-tema="oscuro"] .pq-nube { fill: #dfe6ff; opacity: .16; }
+@keyframes pq-nube { from { transform: translateX(-14px); } to { transform: translateX(18px); } }
+
+/* Sombras */
+.pq-sombra-isla { fill: rgba(var(--pq-sombra), .2); filter: url(#pq-difuso); }
+.pq-sombra-obj { fill: rgba(var(--pq-sombra), .16); }
+
+/* Zonas: se levantan al pasar, saltan al tocar */
+.pq-zona { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.pq-zona__mueve { transition: transform .28s cubic-bezier(.34, 1.56, .64, 1), filter .2s ease; }
+.pq-zona--sobre .pq-zona__mueve { transform: translateY(-5px); filter: brightness(1.06) saturate(1.08); }
+.pq-zona--activa .pq-zona__mueve { transform: translateY(-9px); filter: brightness(1.08) saturate(1.12); }
+.pq-zona--salta .pq-zona__mueve { animation: pq-salto .6s cubic-bezier(.3, 1.4, .5, 1); }
+@keyframes pq-salto {
+  0% { transform: translateY(-9px); }
+  30% { transform: translateY(-20px); }
+  55% { transform: translateY(-4px); }
+  75% { transform: translateY(-10px); }
+  100% { transform: translateY(-9px); }
+}
+.pq-chicos { pointer-events: none; }
+.pq-chico__cuerpo { animation: pq-paso .5s ease-in-out infinite alternate; }
+@keyframes pq-paso { from { transform: translateY(0); } to { transform: translateY(-1.6px); } }
+.pq-copa { transform-box: fill-box; transform-origin: 50% 100%; animation: pq-viento 5s ease-in-out infinite alternate; }
+@keyframes pq-viento { from { transform: rotate(-1.5deg); } to { transform: rotate(1.5deg); } }
+
+/* ---------- Carteles (botones de cada zona) ---------- */
+.parque__carteles { position: absolute; inset: 0; pointer-events: none; }
+
+.cartel {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  display: grid;
+  justify-items: center;
+  gap: 0;
+  min-height: 36px;
+  padding: 5px 14px 6px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--pq-papel-2);
+  color: var(--pq-tinta);
+  font: 600 .95rem/1.1 var(--pq-fuente);
+  cursor: pointer;
+  box-shadow:
+    inset 0 -3px 0 rgba(var(--pq-sombra), .1),
+    inset 0 2px 0 rgba(255, 255, 255, .9),
+    0 6px 12px -4px rgba(var(--pq-sombra), .35);
+  transition: transform .22s cubic-bezier(.34, 1.56, .64, 1), box-shadow .2s ease, background-color .2s ease;
+  white-space: nowrap;
+}
+.cartel__tema { font-weight: 500; font-size: .72rem; color: var(--pq-tinta-suave); }
+.cartel--sobre, .cartel:hover { transform: translate(-50%, -60%) scale(1.05); }
+.cartel:active { transform: translate(-50%, -45%) scale(.97); box-shadow: inset 0 2px 4px rgba(var(--pq-sombra), .2), 0 2px 4px -2px rgba(var(--pq-sombra), .3); }
+.cartel[aria-pressed="true"] { background: var(--pq-tinta); color: var(--pq-papel-2); }
+.cartel[aria-pressed="true"] .cartel__tema { color: inherit; opacity: .8; }
+.cartel:focus-visible { outline: 3px solid #ff8a3d; outline-offset: 3px; }
+
+@media (max-width: 559px) {
+  .cartel { min-height: 30px; padding: 4px 10px; font-size: .8rem; }
+  .cartel__tema { display: none; }
+}
+@media (max-width: 359px) {
+  .cartel { font-size: .72rem; padding: 3px 8px; min-height: 26px; }
+}
+
+/* ---------- Panel con los juegos de la zona ---------- */
+.parque__panel {
+  --pq-zona: var(--pq-acento);
+  scroll-margin-top: 84px;
+  padding: 20px 18px 22px;
+  border-radius: 30px;
+  background: var(--pq-papel);
+  box-shadow:
+    inset 0 3px 0 rgba(255, 255, 255, .65),
+    inset 0 -6px 0 rgba(var(--pq-sombra), .06),
+    0 16px 36px -18px rgba(var(--pq-sombra), .4);
+}
+@media (min-width: 820px) { .parque__panel { position: sticky; top: 88px; } }
+
+.parque__panel[data-zona="caballitos"] { --pq-zona: #e5577d; }
+.parque__panel[data-zona="tobogan"] { --pq-zona: #df4848; }
+.parque__panel[data-zona="casita"] { --pq-zona: #8a5ad6; }
+.parque__panel[data-zona="fuente"] { --pq-zona: #c98a0f; }
+.parque__panel[data-zona="hamacas"] { --pq-zona: #2f7fd8; }
+.parque__panel[data-zona="trepador"] { --pq-zona: #2f9a45; }
+.parque__panel[data-zona="arenero"] { --pq-zona: #d9771a; }
+html[data-tema="oscuro"] .parque__panel { --pq-zona: #c7a6ff; }
+html[data-tema="oscuro"] .parque__panel[data-zona="caballitos"] { --pq-zona: #ff9bb8; }
+html[data-tema="oscuro"] .parque__panel[data-zona="tobogan"] { --pq-zona: #ff8f86; }
+html[data-tema="oscuro"] .parque__panel[data-zona="fuente"] { --pq-zona: #ffd36b; }
+html[data-tema="oscuro"] .parque__panel[data-zona="hamacas"] { --pq-zona: #8cc2ff; }
+html[data-tema="oscuro"] .parque__panel[data-zona="trepador"] { --pq-zona: #8fe09b; }
+html[data-tema="oscuro"] .parque__panel[data-zona="arenero"] { --pq-zona: #ffb36b; }
+
+.parque__panel-cab { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.parque__panel-tema { margin: 0 0 2px; font-weight: 600; font-size: .85rem; letter-spacing: .02em; color: var(--pq-zona); }
+.parque__panel-titulo { font: 700 1.6rem/1.1 var(--pq-fuente); letter-spacing: 0; color: var(--pq-tinta); }
+.parque__panel-titulo:focus { outline: none; }
+.parque__panel-desc { margin: 8px 0 16px; color: var(--pq-tinta-suave); font-size: 1rem; line-height: 1.4; }
+
+.parque__todas {
+  flex: none;
+  min-height: 40px;
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--pq-papel-2);
+  color: var(--pq-tinta);
+  font: 500 .9rem var(--pq-fuente);
+  cursor: pointer;
+  box-shadow: inset 0 -3px 0 rgba(var(--pq-sombra), .1), 0 4px 10px -6px rgba(var(--pq-sombra), .4);
+}
+.parque__todas:active { transform: translateY(1px); box-shadow: inset 0 2px 3px rgba(var(--pq-sombra), .18); }
+
+.parque__juegos, .parque__resumen { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 480px) and (max-width: 819px) { .parque__juegos { grid-template-columns: 1fr 1fr; } }
+
+.pq-juego {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 8px 14px 8px 8px;
+  border-radius: 22px;
+  background: var(--pq-papel-2);
+  color: var(--pq-tinta);
+  text-decoration: none;
+  box-shadow:
+    inset 0 -4px 0 rgba(var(--pq-sombra), .08),
+    inset 0 2px 0 rgba(255, 255, 255, .9),
+    0 8px 16px -10px rgba(var(--pq-sombra), .45);
+  transition: transform .2s cubic-bezier(.34, 1.56, .64, 1), box-shadow .2s ease;
+  animation: pq-entra .45s cubic-bezier(.3, 1.3, .5, 1) both;
+  animation-delay: calc(var(--i, 0) * 55ms);
+}
+html[data-tema="oscuro"] .pq-juego { box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .2), inset 0 1px 0 rgba(255, 255, 255, .08), 0 8px 16px -10px rgba(0, 0, 0, .6); }
+.pq-juego:hover { transform: translateY(-3px); }
+.pq-juego:active { transform: translateY(2px); box-shadow: inset 0 3px 6px rgba(var(--pq-sombra), .16); }
+.pq-juego:focus-visible { outline: 3px solid var(--pq-zona); outline-offset: 3px; }
+@keyframes pq-entra { from { opacity: 0; transform: translateY(10px) scale(.96); } to { opacity: 1; transform: none; } }
+
+.pq-juego__icono {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 15px;
+  background: color-mix(in srgb, var(--pq-zona) 16%, var(--pq-papel-2));
+  color: var(--pq-zona);
+  box-shadow: inset 0 -3px 0 color-mix(in srgb, var(--pq-zona) 22%, transparent), inset 0 2px 0 rgba(255, 255, 255, .6);
+}
+.pq-juego__icono svg { width: 26px; height: 26px; }
+.pq-juego__nombre { flex: 1; font-weight: 600; font-size: 1.05rem; line-height: 1.15; }
+.pq-juego__chip {
+  flex: none;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--pq-zona);
+  color: #fff;
+  font-size: .75rem;
+  font-weight: 600;
+}
+html[data-tema="oscuro"] .pq-juego__chip { color: #1b1830; }
+.pq-juego__chip--pronto { background: transparent; color: var(--pq-tinta-suave); box-shadow: inset 0 0 0 1.5px currentColor; }
+
+.pq-azar {
+  width: 100%;
+  margin-top: 14px;
+  min-height: 52px;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--pq-zona);
+  color: #fff;
+  font: 600 1.05rem var(--pq-fuente);
+  cursor: pointer;
+  box-shadow: inset 0 -5px 0 rgba(0, 0, 0, .16), inset 0 2px 0 rgba(255, 255, 255, .35), 0 10px 18px -10px rgba(var(--pq-sombra), .6);
+  transition: transform .2s cubic-bezier(.34, 1.56, .64, 1);
+}
+html[data-tema="oscuro"] .pq-azar { color: #1b1830; }
+.pq-azar:hover { transform: translateY(-2px); }
+.pq-azar:active { transform: translateY(2px); box-shadow: inset 0 3px 6px rgba(0, 0, 0, .2); }
+.pq-azar:focus-visible { outline: 3px solid var(--pq-tinta); outline-offset: 3px; }
+
+/* Lista de zonas (cuando no hay ninguna elegida) */
+.parque__resumen-op {
+  display: flex;
+  width: 100%;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 18px;
+  background: var(--pq-papel-2);
+  color: var(--pq-tinta);
+  font: 600 1rem var(--pq-fuente);
+  text-align: left;
+  cursor: pointer;
+  box-shadow: inset 0 -3px 0 rgba(var(--pq-sombra), .08), 0 6px 12px -9px rgba(var(--pq-sombra), .45);
+  transition: transform .2s cubic-bezier(.34, 1.56, .64, 1);
+}
+.parque__resumen-op:hover { transform: translateX(3px); }
+.parque__resumen-op:focus-visible { outline: 3px solid var(--pq-acento); outline-offset: 2px; }
+.parque__resumen-tema { font-weight: 500; font-size: .85rem; color: var(--pq-tinta-suave); }
+
+/* ---------- Selector Parque / Lista arriba del menú ---------- */
+.menu-vista { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin: 0 0 16px; }
+.menu-vista__titulo { margin: 0; font: 700 clamp(1.4rem, 4.5vw, 1.9rem)/1.1 var(--pq-fuente, "Fredoka", system-ui, sans-serif); }
+
+/* ---------- Efectos bajos y movimiento reducido ---------- */
+html[data-efectos="bajos"] .parque *,
+html[data-efectos="bajos"] .parque *::before,
+html[data-efectos="bajos"] .parque *::after {
+  animation: none !important;
+  transition: none !important;
+}
+html[data-efectos="bajos"] .pq-sombra-isla { filter: none; fill: rgba(var(--pq-sombra), .1); }
+html[data-efectos="bajos"] .pq-zona--sobre .pq-zona__mueve,
+html[data-efectos="bajos"] .pq-zona--activa .pq-zona__mueve { filter: none; }
+html[data-efectos="bajos"] .pq-chicos { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .parque *, .parque *::before, .parque *::after { animation: none !important; transition: none !important; }
+}
+
+@media (forced-colors: active) {
+  .cartel, .pq-juego, .parque__todas, .parque__resumen-op, .pq-azar { border: 2px solid CanvasText; }
+}

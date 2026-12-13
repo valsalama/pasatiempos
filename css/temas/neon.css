@@ -1,0 +1,152 @@
+/* ==========================================================
+   Pasatiempos · temas/neon.css
+   Base común de la familia Neón cyberpunk (6.03, 6.07 y la combinación 6.02 + 6.10).
+   Noche, vidrio oscuro y tubos de neón: bordes que brillan, letras de tablero
+   electrónico (Orbitron) y texto técnico (Rajdhani). Permanent Marker para el grafiti.
+   Cada diseño define --neon1 (principal) y --neon2 (secundario).
+   ========================================================== */
+
+@font-face { font-family: "Orbitron"; font-style: normal; font-weight: 400 900; font-display: swap; src: url("../../fonts/orbitron-latin.woff2") format("woff2"); }
+@font-face { font-family: "Rajdhani"; font-style: normal; font-weight: 500; font-display: swap; src: url("../../fonts/rajdhani-500-latin.woff2") format("woff2"); }
+@font-face { font-family: "Rajdhani"; font-style: normal; font-weight: 600 700; font-display: swap; src: url("../../fonts/rajdhani-700-latin.woff2") format("woff2"); }
+@font-face { font-family: "Permanent Marker"; font-style: normal; font-weight: 400; font-display: swap; src: url("../../fonts/permanent-marker-latin.woff2") format("woff2"); }
+
+html[data-diseno^="neon-"] {
+  color-scheme: dark;
+  --fuente: "Rajdhani", "Segoe UI", system-ui, sans-serif;
+  --fuente-titulo: "Orbitron", "Segoe UI", system-ui, sans-serif;
+  --w-titulo: 700;
+  --w-neg: 700;
+  --w-fuerte: 700;
+  --w-celda: 700;
+  --w-dada: 700;
+  --ls-titulo: .06em;
+  --ls-etq: .14em;
+  --g: 1.5px;
+  --g-fuerte: 2px;
+  --r-celda: 3px;
+  --r-chico: 6px;
+  --r-medio: 10px;
+  --r-grande: 14px;
+  --r-dialogo: 16px;
+  --r-pill: 8px;
+  --r-seg: 8px;
+  --desenfoque: blur(8px);
+  --pad-marco: 14px;
+  --sombra-btn: 0 0 10px color-mix(in srgb, var(--neon1) 45%, transparent);
+  --sombra-btn-h: 0 0 18px color-mix(in srgb, var(--neon1) 70%, transparent);
+  --sombra-btn-a: 0 0 4px var(--neon1);
+  --btn-h-mov: none;
+  --btn-a-mov: scale(.97);
+  --sombra-panel: 0 0 0 1px color-mix(in srgb, var(--neon2) 40%, transparent), 0 0 22px -6px color-mix(in srgb, var(--neon2) 60%, transparent);
+  --sombra-marco: 0 0 0 1px var(--neon1), 0 0 26px -4px var(--neon1), inset 0 0 20px -8px var(--neon1);
+  --sombra-tablero: none;
+  --sombra-dialogo: 0 0 0 1px var(--neon1), 0 0 40px -6px var(--neon1);
+  --barra: rgba(5, 6, 16, .7);
+  --barra-linea: var(--neon1);
+  --velo: rgba(2, 3, 10, .78);
+  --sobre-acento: #07060f;
+  --sobre-pagina: #f4f6ff;
+  --sobre-pagina-suave: #b9c2e6;
+  --oculta-sombra: inset 0 0 0 1px rgba(255, 255, 255, .12);
+}
+
+html[data-diseno^="neon-"] body { letter-spacing: .01em; }
+html[data-diseno^="neon-"] :is(.marca, .marca__texto, .marca__logo, .pie) { color: var(--sobre-pagina); }
+html[data-diseno^="neon-"] :is(.juego__titulo) {
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: 0 0 4px #fff, 0 0 12px var(--neon1), 0 0 28px var(--neon1);
+}
+html[data-diseno^="neon-"] .juego__titulo { font-size: clamp(1.1rem, 3.8vw, 1.7rem); }
+html[data-diseno^="neon-"] .marca__texto { font: 700 .95rem var(--fuente-titulo); letter-spacing: .12em; text-transform: uppercase; }
+html[data-diseno^="neon-"] .barra { border-bottom: 1px solid var(--barra-linea); box-shadow: 0 0 16px -2px var(--barra-linea); backdrop-filter: blur(6px); }
+
+/* Botones: tubo de neón sobre vidrio oscuro */
+html[data-diseno^="neon-"] :is(.btn, .volver) {
+  border: 1.5px solid var(--neon1);
+  background: rgba(8, 8, 20, .6);
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  font-size: .92rem;
+  text-shadow: 0 0 6px var(--neon1);
+  box-shadow: var(--sombra-btn), inset 0 0 10px -4px var(--neon1);
+  transition: box-shadow .2s, background-color .2s;
+}
+html[data-diseno^="neon-"] :is(.btn, .volver):hover { background: color-mix(in srgb, var(--neon1) 16%, #080814); box-shadow: var(--sombra-btn-h), inset 0 0 14px -4px var(--neon1); }
+html[data-diseno^="neon-"] .btn--primario { background: var(--neon1); color: #07060f; text-shadow: none; }
+html[data-diseno^="neon-"] .btn--primario:hover { background: color-mix(in srgb, var(--neon1) 80%, #fff); color: #07060f; }
+html[data-diseno^="neon-"] .btn-icono { border-color: transparent; background: transparent; }
+html[data-diseno^="neon-"] .btn-icono:hover { border-color: var(--neon1); box-shadow: var(--sombra-btn); }
+
+/* Paneles y datos: vidrio con borde fino */
+html[data-diseno^="neon-"] :is(.panel, .eleccion, .seg, .modos) { background: rgba(10, 10, 26, .72); border: 1px solid color-mix(in srgb, var(--neon2) 55%, transparent); box-shadow: var(--sombra-panel); }
+html[data-diseno^="neon-"] .dato { background: rgba(10, 10, 26, .72); border: 1px solid var(--neon2); box-shadow: 0 0 12px -4px var(--neon2); border-radius: 8px; }
+html[data-diseno^="neon-"] .dato__etq { font-family: var(--fuente-titulo); font-size: .6rem; color: var(--neon2); }
+html[data-diseno^="neon-"] .dato__valor { font-family: var(--fuente-titulo); color: #fff; text-shadow: 0 0 8px var(--neon2); }
+html[data-diseno^="neon-"] dialog { background: rgba(10, 10, 26, .94); border: 1px solid var(--neon1); }
+html[data-diseno^="neon-"] :is(.wd__celda, .cru__letra, .sdk__celda, .es__letra, .d48__ficha) { font-family: var(--fuente-titulo); }
+
+/* La vista del juego: un panel de vidrio oscuro */
+html[data-diseno^="neon-"] #vista-juego:not([hidden]) {
+  display: block;
+  position: relative;
+  padding: clamp(14px, 3vw, 30px);
+  border: 1px solid color-mix(in srgb, var(--neon2) 65%, transparent);
+  border-radius: 18px;
+  background: rgba(6, 6, 18, .8);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 0 34px -10px var(--neon2), inset 0 0 40px -20px var(--neon2);
+}
+@media (max-width: 520px) {
+  html[data-diseno^="neon-"] #vista-juego:not([hidden]) { padding: 14px 8px; border-radius: 14px; }
+  html[data-diseno^="neon-"] body[data-vista="juego"] main { width: calc(100% - 14px); padding-top: 12px; }
+}
+
+html[data-diseno^="neon-"] #area-juego :is([class*="__marco"], .d48__tablero, .mem__tablero, .kl__mesa, .cx__tablero, .sm__tablero, .wd__grilla) {
+  border: 1.5px solid var(--neon1);
+  border-radius: 12px;
+  background-color: var(--marco-fondo, rgba(4, 4, 14, .85));
+  box-shadow: var(--sombra-marco);
+}
+html[data-diseno^="neon-"] #area-juego .d48__tablero { background-color: var(--d48-fondo); }
+
+/* Al ganar: el título titila como un tubo que prende */
+@keyframes neon-prende { 0%, 18%, 22%, 25%, 53%, 57%, 100% { opacity: 1; } 20%, 24%, 55% { opacity: .25; } }
+html[data-diseno^="neon-"] .celebracion h2 { font-family: var(--fuente-titulo); text-transform: uppercase; color: #fff; text-shadow: 0 0 6px #fff, 0 0 18px var(--neon1), 0 0 36px var(--neon1); }
+html[data-diseno^="neon-"][data-efectos="completos"] dialog[open] .celebracion h2 { animation: neon-prende 1.6s linear 1; }
+
+/* ---------- Menú: un cartel de neón por juego ---------- */
+html[data-diseno^="neon-"] .md__lista { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 24px 20px; }
+html[data-diseno^="neon-"] .md__item:nth-child(odd) { --tubo: var(--neon1); }
+html[data-diseno^="neon-"] .md__item:nth-child(even) { --tubo: var(--neon2); }
+html[data-diseno^="neon-"] .md-pieza {
+  padding: 16px 12px 12px;
+  border: 1.5px solid var(--tubo);
+  border-radius: 14px;
+  background: rgba(8, 8, 22, .78);
+  backdrop-filter: blur(4px);
+  color: #fff;
+  box-shadow: 0 0 14px -4px var(--tubo), inset 0 0 18px -10px var(--tubo);
+  transition: box-shadow .25s, transform .25s;
+}
+html[data-diseno^="neon-"] .md-pieza:hover { transform: translateY(-4px); box-shadow: 0 0 26px -2px var(--tubo), inset 0 0 26px -8px var(--tubo); }
+html[data-diseno^="neon-"] .md-pieza__tapa { position: absolute; top: 8px; left: 10px; width: auto; }
+html[data-diseno^="neon-"] .md-pieza__pantalla { margin: 8px 0 10px; }
+html[data-diseno^="neon-"] .md-pieza__icono { color: var(--tubo); filter: drop-shadow(0 0 4px var(--tubo)) drop-shadow(0 0 10px var(--tubo)); }
+html[data-diseno^="neon-"] .md-pieza__nombre { font: 700 .78rem/1.35 var(--fuente-titulo); letter-spacing: .06em; text-transform: uppercase; }
+html[data-diseno^="neon-"] .md-pieza__base { margin-top: auto; padding-top: 8px; }
+html[data-diseno^="neon-"] .md-pieza__estado { font: 700 .8rem var(--fuente); letter-spacing: .2em; text-transform: uppercase; color: var(--tubo); }
+html[data-diseno^="neon-"] .md-pieza--pronto { filter: saturate(.2) brightness(.7); }
+@keyframes neon-parpadeo { 0%, 92%, 100% { opacity: 1; } 94% { opacity: .4; } 96% { opacity: .9; } 97% { opacity: .5; } }
+html[data-diseno^="neon-"][data-efectos="completos"] .md-pieza--curso .md-pieza__estado { animation: neon-parpadeo 3s linear infinite; }
+@media (max-width: 520px) {
+  html[data-diseno^="neon-"] .md__lista { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
+  html[data-diseno^="neon-"] .md-pieza__nombre { font-size: .68rem; }
+  html[data-diseno^="neon-"] :is(.btn, .volver) { font-size: .82rem; letter-spacing: .04em; }
+}
+html[data-diseno^="neon-"][data-efectos="bajos"] :is(.md-pieza, .barra, #vista-juego) { backdrop-filter: none; transition: none; }
+@media (max-width: 1100px) { html[data-diseno^="neon-"] .md__e { opacity: .4; } }
+@media (max-width: 700px) { html[data-diseno^="neon-"] .md__e { display: none; } }

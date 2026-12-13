@@ -1,0 +1,123 @@
+/* ==========================================================
+   Pasatiempos · temas/comic-05.css
+   10.05 Novela gráfica noir
+   Noche en blanco y negro con un solo color, el rojo. Sombra de persiana,
+   lluvia, la silueta de un detective y letras de máquina de escribir.
+   ========================================================== */
+
+@font-face { font-family: "Special Elite"; font-style: normal; font-weight: 400; font-display: swap; src: url("../../fonts/special-elite-latin.woff2") format("woff2"); }
+
+html[data-diseno="comic-05"] {
+  color-scheme: light;
+  --linea: #0b0b0b;
+  --hoja: #111;
+  --pagina-color: #121212;
+  --pagina-img: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, .07) 30% 70%, transparent 70%), repeating-linear-gradient(180deg, rgba(255, 255, 255, .06) 0 26px, transparent 26px 46px), radial-gradient(ellipse 60% 60% at 70% 30%, #2a2a2a, #0b0b0b);
+  --pagina-tam: 100% 100%;
+  --sobre-pagina: #f1f1f1;
+  --sobre-pagina-suave: #bdbdbd;
+  --trama-color: rgba(0, 0, 0, .1);
+  --fuente: "Special Elite", "Courier New", monospace;
+  --w-neg: 400;
+  --w-fuerte: 400;
+  --w-item: 400;
+
+  --superficie: #f4f4f1;
+  --superficie-2: #e2e2dd;
+  --tinta: #111;
+  --tinta-suave: #4a4a4a;
+  --acento: #d1252b;
+  --sobre-acento: #fff;
+  --lila: #d1252b;
+  --borde: #111;
+  --contorno: #111;
+  --velo: rgba(0, 0, 0, .75);
+  --barra: #0b0b0b;
+  --barra-linea: #d1252b;
+  --btn-h-fondo: #fff;
+  --btn-h-texto: #111;
+  --btn-p-borde: #0b0b0b;
+  --btn-p-h-fondo: #ef3a40;
+  --btn-p-h-texto: #fff;
+  --sel: #e9d6d6;
+  --sel-fondo: #111;
+  --sel-texto: #fff;
+  --tecla-a-fondo: #d1252b;
+  --tecla-a-texto: #fff;
+  --celeb-titulo: #d1252b;
+  --vista-fondo: #f4f4f1;
+  --marco-fondo: #fbfbf8;
+  --sombra-btn: 3px 3px 0 #d1252b;
+  --sombra-btn-h: 5px 5px 0 #d1252b;
+  --sombra-marco: 6px 6px 0 #0b0b0b;
+
+  --acierto-f: #dcdcd6; --acierto-b: #111; --acierto-t: #111;
+  --error-fondo: #f6d0d0; --error-texto: #9a1418;
+  --marcador: #f1c6c6; --sobre-marcador: #111;
+  --igual: #ececE8; --par: #e2e2dd;
+  --bandera: #d1252b;
+  --oculta-bg: #9a9a96;
+  --n1: #111; --n2: #4a4a4a; --n3: #d1252b; --n4: #111; --n5: #7a1418; --n6: #333; --n7: #111; --n8: #4a4a4a;
+  --d48-fondo: #2a2a2a;
+  --d48-hueco: rgba(255, 255, 255, .08);
+  --t2: #f4f4f1; --t4: #dededa; --t8: #bdbdb8; --t16: #9a9a96; --t32: #7a7a76; --t64: #5a5a56;
+  --t128: #f1c6c6; --t256: #e48a8c; --t512: #d1252b; --t1024: #9a1418; --t2048: #111; --tmax: #000;
+  --tx1: #111; --tx2: #111; --tx3: #111; --tx4: #fff;
+  --horca: #111; --soga: #4a4a4a;
+  --nono-lleno: #111;
+  --bloque-bg: #111; --bloque-borde: #111;
+  --sticker: #d1252b;
+  --vida-bg: #d1252b;
+  --pal-1: #d1252b; --pal-2: #3a4a6a; --pal-3: #4a6a4a; --pal-4: #c8a040; --pal-5: #6a4a7a;
+  --pal-6: #3a6a6a; --pal-7: #a8603a; --pal-8: #a86a7a; --pal-9: #111;
+  --sopa-h0: 0; --sopa-s: 0%; --sopa-l: 82%;
+  --confeti: #d1252b, #111, #f4f4f1, #7a7a76, #d1252b;
+  --pieza-fondo: #f4f4f1;
+  --estallido: #f4f4f1;
+  --onomato-color: #d1252b;
+}
+
+html[data-diseno="comic-05"] .barra { border-bottom: 3px solid #d1252b; }
+html[data-diseno="comic-05"] .barra .btn-icono { background: transparent; border-color: transparent; color: #f1f1f1; box-shadow: none; }
+html[data-diseno="comic-05"] .barra .btn-icono:hover { border-color: #d1252b; }
+html[data-diseno="comic-05"] .juego__titulo { color: #111; text-shadow: 3px 3px 0 #d1252b; }
+html[data-diseno="comic-05"] :is(.btn, .volver) { letter-spacing: .02em; }
+html[data-diseno="comic-05"] .btn--primario { box-shadow: 3px 3px 0 #0b0b0b; }
+
+/* Lluvia fina cayendo en diagonal */
+html[data-diseno="comic-05"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(105deg, transparent 0 30px, rgba(255, 255, 255, .12) 30px 31px, transparent 31px 70px),
+    repeating-linear-gradient(100deg, transparent 0 45px, rgba(255, 255, 255, .07) 45px 46px, transparent 46px 95px);
+  background-size: 280px 240px, 340px 300px;
+}
+@keyframes c05-lluvia { to { background-position: -64px 240px, -52px 300px; } }
+html[data-diseno="comic-05"][data-efectos="completos"] body::after { animation: c05-lluvia .8s linear infinite; }
+
+/* El detective, de pie bajo la luz del farol */
+html[data-diseno="comic-05"] .md__e3 {
+  right: 2vw; bottom: 0;
+  width: clamp(120px, 12vw, 190px); aspect-ratio: 220 / 420;
+  background-image: url("../../img/temas/comic-detective.svg");
+  filter: drop-shadow(0 0 30px rgba(255, 255, 255, .15));
+}
+html[data-diseno="comic-05"] .md__e4 {
+  right: calc(2vw + 40px); top: 0; bottom: 0;
+  width: clamp(160px, 18vw, 280px);
+  background: linear-gradient(180deg, rgba(255, 250, 220, .16), rgba(255, 250, 220, .02) 85%);
+  clip-path: polygon(45% 0, 55% 0, 100% 100%, 0 100%);
+}
+html[data-diseno="comic-05"] .md__e1 { --onomato: "¡BANG!"; left: 2vw; top: 20vh; }
+html[data-diseno="comic-05"] .md__e2 { display: none; }
+
+/* Piezas: viñetas blancas con el título en rojo cuando están en curso */
+html[data-diseno="comic-05"] .md-pieza { box-shadow: 5px 5px 0 #d1252b; }
+html[data-diseno="comic-05"] .md__item:nth-child(n) .md-pieza:hover { box-shadow: 9px 9px 0 #d1252b; }
+html[data-diseno="comic-05"] .md-pieza__nombre { color: #111; }
+html[data-diseno="comic-05"] .md-pieza__estado { font-family: var(--fuente); }
+html[data-diseno="comic-05"] .md__item:nth-child(4n + 1) .md-pieza__icono { color: #d1252b; }

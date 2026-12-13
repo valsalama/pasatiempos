@@ -1,0 +1,62 @@
+/* ==========================================================
+   Pasatiempos · menu-diseno.css
+   Estructura del menú cuando hay un diseño puesto (js/menu-diseno.js).
+   Acá solo va la grilla y lo accesible; el aspecto de cada pieza lo pone cada diseño
+   en css/temas/<familia>.css y css/temas/<id>.css.
+   ========================================================== */
+
+.md { position: relative; padding: 8px 0 24px; }
+.md__escena { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.md__e { position: absolute; display: block; }
+.md__dado { display: none; }
+
+.md__lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 22px 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.md__item { display: flex; min-width: 0; }
+
+.md-pieza {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  min-height: 100%;
+  color: inherit;
+  text-decoration: none;
+  text-align: center;
+}
+.md-pieza:focus-visible { outline: 3px solid var(--lila); outline-offset: 4px; }
+.md-pieza__tapa, .md-pieza__pantalla, .md-pieza__base { display: block; width: 100%; }
+.md-pieza__pantalla { display: grid; place-items: center; }
+.md-pieza__icono { display: grid; place-items: center; width: 56px; height: 56px; }
+.md-pieza__icono svg { width: 100%; height: 100%; }
+.md-pieza__nombre { display: block; font-weight: var(--w-neg); line-height: 1.15; overflow-wrap: anywhere; }
+
+@media (max-width: 520px) {
+  .md__lista { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
+  .md-pieza__icono { width: 46px; height: 46px; }
+}
+
+/* El menú con diseño ocupa el ancho normal (la aldea usa pantalla completa) */
+html[data-diseno] body[data-vista="menu"] main { width: min(100% - 32px, var(--ancho)); max-width: none; }
+
+/* ---------- Fondo de página de los diseños ----------
+   Cada diseño define --pagina-color, --pagina-img y --pagina-tam.
+   Va acá (y no en cada tema) para ganarle al prado de la aldea con el mismo peso. */
+html[data-diseno] body,
+html[data-diseno] body[data-vista] {
+  background-color: var(--pagina-color, var(--hoja));
+  background-image: var(--pagina-img, none);
+  background-size: var(--pagina-tam, auto);
+  background-attachment: fixed;
+}
+html[data-diseno] body[data-vista] .barra { background: var(--barra); }
+
+/* Con diseño, la grilla del Wordle también lleva marco */
+html[data-diseno] #area-juego .wd__grilla { padding: 10px; }

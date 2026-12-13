@@ -1,0 +1,114 @@
+/* ==========================================================
+   Pasatiempos · temas/cozy.css
+   Base común de la familia Café y prensa cozy (combinaciones 3.01+3.06, 3.02+3.09 y 3.04+3.10).
+   Papeles con grano, esquinas suaves, letras de imprenta (Playfair Display y Lora)
+   y notas a mano (Caveat). Ilustraciones propias en img/temas/cozy-*.svg.
+   ========================================================== */
+
+@font-face { font-family: "Playfair Display"; font-style: normal; font-weight: 400 800; font-display: swap; src: url("../../fonts/playfair-display-latin.woff2") format("woff2"); }
+@font-face { font-family: "Lora"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../../fonts/lora-latin.woff2") format("woff2"); }
+@font-face { font-family: "Caveat"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../../fonts/caveat-latin.woff2") format("woff2"); }
+
+html[data-diseno^="cozy-"] {
+  --tx-papel: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='a'><feTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' seed='4' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.45  0 0 0 0 0.35  0 0 0 0 0.22  0 0 0 0.32 -0.1'/></filter><rect width='100%' height='100%' filter='url(%23a)'/></svg>");
+  --tx-manchas: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='700' height='700'><filter id='a'><feTurbulence type='fractalNoise' baseFrequency='0.008' numOctaves='4' seed='19' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.6  0 0 0 0 0.45  0 0 0 0 0.25  0 0 0 0.7 -0.32'/></filter><rect width='100%' height='100%' filter='url(%23a)'/></svg>");
+  --tx-veta: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='520' height='260'><filter id='a'><feTurbulence type='fractalNoise' baseFrequency='0.004 0.2' numOctaves='4' seed='12' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.18  0 0 0 0 0.1  0 0 0 0 0.05  0 0 0 1.3 -0.5'/></filter><rect width='100%' height='100%' filter='url(%23a)'/></svg>");
+  --tx-lino: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='a'><feTurbulence type='fractalNoise' baseFrequency='0.9 0.05' numOctaves='2' seed='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.4  0 0 0 0 0.36  0 0 0 0 0.3  0 0 0 0.35 -0.1'/></filter><rect width='100%' height='100%' filter='url(%23a)'/></svg>"), url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='a'><feTurbulence type='fractalNoise' baseFrequency='0.05 0.9' numOctaves='2' seed='5' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.4  0 0 0 0 0.36  0 0 0 0 0.3  0 0 0 0.3 -0.1'/></filter><rect width='100%' height='100%' filter='url(%23a)'/></svg>");
+
+  --fuente: "Lora", Georgia, "Times New Roman", serif;
+  --fuente-titulo: "Playfair Display", Georgia, serif;
+  --w-titulo: 700;
+  --ls-titulo: 0;
+  --r-celda: 4px;
+  --r-chico: 6px;
+  --r-medio: 10px;
+  --r-grande: 14px;
+  --r-dialogo: 16px;
+  --r-pill: 999px;
+  --r-seg: 999px;
+  --desenfoque: none;
+  --pad-marco: 14px;
+  --sombra-btn: 0 2px 0 rgba(90, 60, 30, .25), 0 4px 10px -4px rgba(90, 60, 30, .3);
+  --sombra-btn-h: 0 3px 0 rgba(90, 60, 30, .28), 0 8px 14px -6px rgba(90, 60, 30, .35);
+  --sombra-panel: 0 14px 30px -18px rgba(70, 45, 20, .55);
+  --sombra-marco: 0 14px 30px -16px rgba(70, 45, 20, .55);
+  --sombra-tablero: 0 14px 30px -16px rgba(70, 45, 20, .55);
+  --sombra-dialogo: 0 30px 60px -24px rgba(50, 30, 10, .6);
+}
+
+html[data-diseno^="cozy-"] :is(.marca, .marca__texto, .marca__logo, .pie) { color: var(--sobre-pagina); }
+html[data-diseno^="cozy-"] .marca__texto { font: italic 700 1.25rem var(--fuente-titulo); }
+html[data-diseno^="cozy-"] :is(.btn, .volver) { font-family: var(--fuente); font-weight: 600; }
+html[data-diseno^="cozy-"] :is(.dato__etq, .sd__leyenda) { font-family: "Caveat", var(--fuente); font-size: 1rem; letter-spacing: .02em; text-transform: none; }
+html[data-diseno^="cozy-"] .celebracion h2 { font-style: italic; }
+html[data-diseno^="cozy-"] .juego__titulo { color: var(--tinta); font-style: italic; }
+
+/* La mesa: cada juego va sobre una hoja (diario, papel de acuarela o libro abierto) */
+html[data-diseno^="cozy-"] #vista-juego:not([hidden]) {
+  display: block;
+  position: relative;
+  padding: clamp(14px, 3vw, 32px);
+  border: var(--vista-grosor, 0) solid var(--vista-borde, transparent);
+  border-radius: var(--vista-radio, 6px);
+  background-color: var(--vista-fondo);
+  background-image: var(--vista-img, none);
+  background-size: var(--vista-tam, auto);
+  background-repeat: var(--vista-rep, repeat);
+  background-position: var(--vista-pos, 0 0);
+  box-shadow: var(--vista-sombra, 0 24px 50px -20px rgba(40, 25, 10, .65));
+}
+@media (max-width: 520px) {
+  html[data-diseno^="cozy-"] #vista-juego:not([hidden]) { padding: 14px 10px; }
+  html[data-diseno^="cozy-"] body[data-vista="juego"] main { width: calc(100% - 14px); padding-top: 14px; }
+}
+@keyframes cozy-entra { from { opacity: 0; transform: translateY(14px) rotate(-.6deg); } to { opacity: 1; transform: none; } }
+html[data-diseno^="cozy-"][data-efectos="completos"] #vista-juego:not([hidden]) { animation: cozy-entra .45s ease-out both; }
+
+/* Tableros */
+html[data-diseno^="cozy-"] #area-juego :is([class*="__marco"], .d48__tablero, .mem__tablero, .kl__mesa, .cx__tablero, .sm__tablero, .wd__grilla) {
+  border: var(--marco-grosor, 2px) var(--marco-estilo, solid) var(--marco-color);
+  border-radius: var(--r-grande);
+  background-color: var(--marco-fondo);
+  background-image: var(--marco-capas, linear-gradient(var(--marco-fondo), var(--marco-fondo)));
+  background-size: var(--marco-tam, auto);
+  background-origin: var(--marco-origen, padding-box);
+  background-clip: var(--marco-clip, border-box);
+  box-shadow: var(--marco-sombra, var(--sombra-marco));
+}
+
+/* El 2048 conserva su fondo de huecos */
+html[data-diseno^="cozy-"] #area-juego .d48__tablero { --marco-fondo: var(--d48-fondo); }
+
+/* Escena del menú: ilustraciones fijas a los costados (solo en pantallas anchas) */
+html[data-diseno^="cozy-"] .md__e { background-repeat: no-repeat; background-size: contain; background-position: center bottom; }
+@media (max-width: 1100px) { html[data-diseno^="cozy-"] .md__e { opacity: .35; } }
+@media (max-width: 700px) { html[data-diseno^="cozy-"] .md__e { display: none; } }
+
+/* Vapor que sube (taza) y flores que se mecen */
+@keyframes cozy-vapor { 0% { opacity: 0; transform: translateY(10px) scaleY(.9); } 40% { opacity: .8; } 100% { opacity: 0; transform: translateY(-26px) scaleY(1.1); } }
+@keyframes cozy-mece { 0%, 100% { transform: rotate(-1.6deg); } 50% { transform: rotate(1.6deg); } }
+
+/* ---------- Menú: tarjetas de papel ---------- */
+html[data-diseno^="cozy-"] .md__lista { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 26px 20px; max-width: 980px; margin-inline: auto; }
+html[data-diseno^="cozy-"] .md-pieza {
+  padding: 22px 12px 12px;
+  color: var(--tinta);
+  border-radius: var(--r-medio);
+  background-color: var(--pieza-fondo, #fbf5e8);
+  background-image: var(--tx-papel);
+  box-shadow: 0 2px 0 rgba(90, 60, 30, .12), 0 14px 24px -14px rgba(50, 30, 10, .6);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+html[data-diseno^="cozy-"] .md__item:nth-child(odd) .md-pieza { transform: rotate(-.8deg); }
+html[data-diseno^="cozy-"] .md__item:nth-child(even) .md-pieza { transform: rotate(.7deg); }
+html[data-diseno^="cozy-"] .md__item:nth-child(n) .md-pieza:hover { transform: translateY(-5px) rotate(0); box-shadow: 0 2px 0 rgba(90, 60, 30, .12), 0 22px 30px -14px rgba(50, 30, 10, .6); }
+html[data-diseno^="cozy-"] .md-pieza__tapa { position: absolute; top: 0; left: 0; right: 0; height: 12px; border-radius: var(--r-medio) var(--r-medio) 0 0; }
+html[data-diseno^="cozy-"] .md-pieza__pantalla { margin: 4px 0 10px; }
+html[data-diseno^="cozy-"] .md-pieza__icono { color: var(--acento); }
+html[data-diseno^="cozy-"] .md-pieza__nombre { font: italic 700 1.02rem/1.2 var(--fuente-titulo); }
+html[data-diseno^="cozy-"] .md-pieza__base { margin-top: auto; padding-top: 6px; }
+html[data-diseno^="cozy-"] .md-pieza__estado { font: 600 1.1rem "Caveat", var(--fuente); color: var(--tinta-suave); }
+html[data-diseno^="cozy-"] .md-pieza--curso .md-pieza__estado { color: var(--lila); }
+html[data-diseno^="cozy-"] .md-pieza--pronto { opacity: .7; }
+@media (max-width: 520px) { html[data-diseno^="cozy-"] .md__lista { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; } }
+html[data-diseno^="cozy-"][data-efectos="bajos"] .md-pieza { transition: none; }

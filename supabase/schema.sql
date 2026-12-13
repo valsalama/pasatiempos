@@ -223,3 +223,28 @@ grant execute on function public.enviar_resultado(text, integer) to authenticate
 grant execute on function public.borrar_mi_cuenta()              to authenticated;
 grant execute on function public.ranking_dia(text, date)         to anon, authenticated;
 grant execute on function public.ranking_rachas()                to anon, authenticated;
+
+-- ---------- Fase 3: diseño elegido (igual que actualizar-fase-3.sql) ----------
+alter table public.perfiles add column if not exists diseno text;
+alter table public.perfiles drop constraint if exists perfiles_diseno_formato;
+alter table public.perfiles add constraint perfiles_diseno_formato
+  check (diseno is null or diseno ~ '^[a-z0-9-]{3,30}$');
+
+create or replace function public.guardar_diseno(p_diseno text)
+returns void
+language plpgsql security definer
+set search_path = ''
+as $$
+declare
+  uid uuid := auth.uid();
+begin
+  if uid is null then raise exception 'Tenés que iniciar sesión' using errcode = '28000'; end if;
+  if p_diseno is null or p_diseno !~ '^[a-z0-9-]{3,30}$' then
+    raise exception 'Diseño no válido' using errcode = '22023';
+  end if;
+  update public.perfiles set diseno = p_diseno where id = uid;
+  if not found then raise exception 'Primero elegí un apodo' using errcode = '22023'; end if;
+end $$;
+
+revoke all on function public.guardar_diseno(text) from public, anon, authenticated;
+grant execute on function public.guardar_diseno(text) to authenticated;

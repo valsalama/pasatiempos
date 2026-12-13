@@ -1,0 +1,142 @@
+/* ==========================================================
+   Pasatiempos · temas/rustico-03.css
+   1.03 Cuero repujado y pergamino
+   Cartera de cuero marrón con costuras, pergamino envejecido al centro,
+   botones de cuero cosidos y tinta oscura.
+   ========================================================== */
+
+html[data-diseno="rustico-03"] {
+  color-scheme: light;
+  --tx-cuero: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='a'><feTurbulence type='turbulence' baseFrequency='0.045' numOctaves='3' seed='5' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.1  0 0 0 0 0.05  0 0 0 0 0.02  0 0 0 -1.6 0.75'/></filter><rect width='100%' height='100%' filter='url(%23a)'/></svg>");
+  --costura: repeating-linear-gradient(90deg, rgba(240, 214, 160, .85) 0 7px, transparent 7px 12px);
+  --hoja: #5a3219;
+  --pagina-color: #6b3c1e;
+  --pagina-img:
+    radial-gradient(130% 100% at 50% 30%, transparent 50%, rgba(25, 10, 2, .6) 100%),
+    var(--tx-cuero),
+    var(--tx-grano),
+    linear-gradient(160deg, #7c4725, #4e2a13);
+  --pagina-tam: 100% 100%, 300px 300px, 180px 180px, 100% 100%;
+  --sobre-pagina: #f6e5c0;
+  --sobre-pagina-suave: #e0c79b;
+
+  --vista-borde: #6e3d1d;
+  --vista-fondo: #efdcb2;
+  --vista-img: var(--tx-manchas), var(--tx-grano), linear-gradient(180deg, #f3e4c1, #e5cd9b);
+  --vista-tam: 600px 600px, 180px 180px, 100% 100%;
+  --superficie: #f1e2bd;        /* pergamino */
+  --superficie-2: #e3cd9c;
+  --tinta: #2e1d10;
+  --tinta-suave: #5f4429;
+  --acento: #7a3b16;
+  --sobre-acento: #fbeed0;
+  --lila: #c0651f;
+  --borde: #c3a370;
+  --contorno: #5c3218;
+  --velo: rgba(25, 12, 4, .66);
+  --barra: #4a2611;
+  --barra-linea: #2e170a;
+  --panel-img: var(--tx-manchas), var(--tx-grano);
+  --btn-img: var(--tx-cuero), linear-gradient(180deg, #a3643a, #7a4421);
+  --btn-canto: #3d200d;
+  --btn-p-img: var(--tx-cuero), linear-gradient(180deg, #5e2f13, #3c1d0a);
+  --btn-h-fondo: #a96d42;
+  --btn-h-texto: #fff1d4;
+  --btn-p-borde: #2e170a;
+  --btn-p-h-fondo: #6a3616;
+  --btn-p-h-texto: #fff1d4;
+  --sel: #ecd6a6;
+  --sel-fondo: #5e2f13;
+  --sel-texto: #fbeed0;
+  --tecla-a-fondo: #7a3b16;
+  --tecla-a-texto: #fbeed0;
+
+  --marco-color: #6e3d1d;
+  --marco-grosor: 14px;
+  --marco-estilo: solid;
+  --marco-fondo: #efdcb2;
+  --marco-capas: var(--tx-manchas), var(--tx-grano), linear-gradient(180deg, #f3e4c1, #e7d09f);
+  --marco-rep: repeat, repeat, no-repeat;
+  --marco-pos: 0 0, 0 0, 0 0;
+  --marco-tam: 600px 600px, 180px 180px, 100% 100%;
+
+  --acierto-f: #d7dfae;
+  --acierto-b: #6a7a33;
+  --acierto-t: #2b3410;
+  --error-fondo: #ecc0a2;
+  --error-texto: #7a2a10;
+  --marcador: #e7c47a;
+  --sobre-marcador: #2e1d10;
+  --igual: #ead8ae;
+  --par: #e6d1a3;
+  --oculta-bg: #b99566;
+  --d48-fondo: #9a6b3f;
+  --d48-hueco: rgba(255, 240, 210, .2);
+  --t2: #f4e7c8; --t4: #ead5a5; --t8: #dcb276; --t16: #c98f52; --t32: #b06c37; --t64: #8f4f25;
+  --t128: #7d6a3a; --t256: #62542c; --t512: #4c3f20; --t1024: #3a2a14; --t2048: #7a3b16; --tmax: #1f130a;
+  --tx1: #2e1d10;
+  /* Flow y Sort Liquid: colores apagados, como tinta sobre pergamino */
+  --pal-1: #9a4a2a; --pal-2: #4a6a85; --pal-3: #5f7a3c; --pal-4: #c4953c; --pal-5: #765a7c;
+  --pal-6: #3f7a72; --pal-7: #b8733a; --pal-8: #a3606b; --pal-9: #4b3420;
+  --sopa-h0: 35;
+  --sopa-s: 38%;
+  --sopa-l: 72%;
+  --confeti: #f1e2bd, #9a5b2e, #c4953c, #5c3218, #e7c47a;
+}
+
+/* Costuras: línea punteada clara por dentro del cuero */
+html[data-diseno="rustico-03"] :is(.btn, .volver, .btn-icono) {
+  color: #fbeed0;
+  border-color: #3d200d;
+  outline: 1.5px dashed rgba(246, 225, 180, .75);
+  outline-offset: -5px;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, .4);
+}
+html[data-diseno="rustico-03"] :is(.btn, .volver, .btn-icono):focus-visible { outline: 3px solid var(--lila); outline-offset: 2px; }
+html[data-diseno="rustico-03"] .btn--texto { color: var(--tinta); outline: 0; text-shadow: none; }
+html[data-diseno="rustico-03"] #area-juego :is([class*="__marco"], .d48__tablero, .mem__tablero, .kl__mesa, .cx__tablero, .sm__tablero, .wd__grilla) {
+  border-image: none;
+  outline: 2px dashed rgba(240, 214, 160, .8);
+  outline-offset: -8px;
+}
+/* El pergamino: tinta de pluma en los títulos */
+html[data-diseno="rustico-03"] :is(.panel, dialog, .eleccion) { border-color: #6e3d1d; }
+
+/* Palabras encontradas: trazo de pluma (sopa y spelling bee) */
+html[data-diseno="rustico-03"] .sl__palabra.hallada,
+html[data-diseno="rustico-03"] .sl__palabra[data-hallada] { text-decoration-color: #7a3b16; text-decoration-thickness: 2px; }
+
+/* ---------- Menú: etiquetas de cuero cosidas con un rótulo de pergamino ---------- */
+html[data-diseno="rustico-03"] .md-pieza {
+  color: #fbeed0;
+  padding: 22px 12px 12px;
+  border: 2px solid #3d200d;
+  border-radius: 10px;
+  background-color: #8a5029;
+  background-image: var(--tx-cuero), var(--tx-grano), linear-gradient(165deg, #a8693d, #6e3a19);
+  background-size: 300px 300px, 180px 180px, 100% 100%;
+  outline: 1.5px dashed rgba(246, 225, 180, .8);
+  outline-offset: -7px;
+  box-shadow: inset 0 0 16px rgba(30, 12, 3, .5), 0 10px 16px -8px rgba(0, 0, 0, .7);
+}
+html[data-diseno="rustico-03"] .md-pieza:focus-visible { outline: 3px solid var(--lila); outline-offset: 3px; }
+/* Correa con hebilla arriba */
+html[data-diseno="rustico-03"] .md-pieza__tapa {
+  top: -6px; left: 50%; width: 46px; height: 22px; transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent 0 14px, #d8b46a 14px 17px, transparent 17px 29px, #d8b46a 29px 32px, transparent 32px), linear-gradient(180deg, #5a3016, #3d200d);
+  border: 2px solid #d8b46a;
+  border-radius: 4px;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, .4);
+}
+html[data-diseno="rustico-03"] .md-pieza__icono { color: #fbeed0; filter: drop-shadow(0 1px 0 rgba(0, 0, 0, .55)) drop-shadow(0 -1px 0 rgba(255, 220, 170, .25)); }
+html[data-diseno="rustico-03"] .md-pieza__nombre {
+  width: 100%;
+  padding: 6px 6px;
+  color: #2e1d10;
+  background-color: #f1e2bd;
+  background-image: var(--tx-manchas);
+  background-size: 400px 400px;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, .35);
+  clip-path: polygon(0 6%, 4% 0, 30% 4%, 62% 0, 96% 3%, 100% 14%, 98% 62%, 100% 94%, 70% 100%, 38% 96%, 6% 100%, 0 88%, 2% 46%);
+}
+html[data-diseno="rustico-03"] .md-pieza__estado { color: #f6e1b4; }
