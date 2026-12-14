@@ -10,8 +10,9 @@ html[data-diseno="comic-09"] {
   --linea: #1a1a1a;
   --hoja: #f4e6c4;
   --pagina-color: #f4e6c4;
-  --pagina-img: radial-gradient(rgba(42, 111, 143, .28) 2px, transparent 2.6px), linear-gradient(115deg, #f4e6c4 0 52%, #f2b134 52% 53%, #f4e6c4 53%);
-  --pagina-tam: 14px 14px, 100% 100%;
+  /* Fondo: página de publicidad pop: puntos Ben-Day, rayos, estallidos y mascotas retro (img/temas/historieta-comic-09.webp) */
+  --pagina-img: radial-gradient(ellipse 110% 85% at 50% 45%, transparent 55%, rgba(0, 0, 0, .4)), url("../../img/temas/historieta-comic-09.webp");
+  --pagina-tam: 100% 100%, cover;
   --sobre-pagina: #1a1a1a;
   --sobre-pagina-suave: #3a3a3a;
   --trama-color: rgba(224, 69, 47, .12);
@@ -86,3 +87,14 @@ html[data-diseno="comic-09"] .md__item:nth-child(4n + 2) .md-pieza { --pieza-fon
 html[data-diseno="comic-09"] .md__item:nth-child(4n + 3) .md-pieza { --pieza-fondo: #fbd9a0; }
 html[data-diseno="comic-09"] .md__item:nth-child(4n + 4) .md-pieza { --pieza-fondo: #f6c6bc; }
 html[data-diseno="comic-09"] .md-pieza__nombre { color: #1a1a1a; }
+
+/* ---------- Ganaste ---------- */
+html[data-diseno="comic-09"] .ganaste__luz { background: radial-gradient(circle, #e0452f 1.6px, transparent 2px) 0 0 / 10px 10px, #fff8e8; }
+html[data-diseno="comic-09"] .ganaste__ilus { width: 190px; height: 190px; margin-left: -95px; top: 4px; background-image: url("../../img/ganaste/comic-09.svg"); animation: c09-pum .6s cubic-bezier(.3, 1.6, .5, 1) both, g-ilus-latir .9s ease-in-out .6s infinite; }
+html[data-diseno="comic-09"] .ganaste__p { top: 40%; left: 50%; border-radius: 50%; border: 2px solid #1a1a1a; animation: g-p-estallar var(--t) ease-out calc(var(--d) * .3) both; }
+html[data-diseno="comic-09"] .ganaste__palabra { color: #ffd23f; -webkit-text-stroke: 2px #1a1a1a; text-shadow: 4px 4px 0 #1a1a1a; transform: rotate(-4deg); }
+html[data-diseno="comic-09"] .ganaste__letra { animation: g-letra-sello .4s cubic-bezier(.3, 1.6, .5, 1) calc(.4s + var(--i) * 50ms) both; }
+@keyframes c09-pum { 0% { transform: scale(0) rotate(-40deg); } 100% { transform: none; } }
+
+/* La escena ya está dibujada en el fondo de historieta */
+html[data-diseno="comic-09"] .md__e { display: none; }

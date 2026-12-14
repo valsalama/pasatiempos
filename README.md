@@ -52,7 +52,9 @@ css/                Estilos base, estilos temáticos y estilos de los juegos
 css/temas/          Un archivo por familia (rustico.css, pixel.css, cozy.css, zen.css, neon.css, galaxia.css, comic.css) y uno por diseño (se cargan solo al elegirlo)
 js/temas/           Scripts de los diseños que los necesitan (pixel.js: sonidos)
 img/disenos/        Vistas previas de cada diseño para la ventana de elección
-img/temas/          Dibujos de los diseños en SVG (pixel, cozy, zen, neón, galaxia y cómic), hechos para este sitio
+img/temas/          Dibujos (SVG) y texturas/fondos (WebP) de los diseños, todos hechos para este sitio: maderas, cuero, lino, mimbre,
+                    acuarelas, aguadas de tinta, callejón y calle de neón, nebulosa, póster pulp y páginas de historieta
+img/ganaste/        Ilustración de la animación de "¡Ganaste!" de cada diseño
 fonts/              Tipografías (woff2, licencia OFL)
 js/                 Un archivo por juego, más almacenamiento, récords, tema y nube
 supabase/           Scripts SQL del ranking (schema.sql y actualizaciones)
@@ -67,6 +69,10 @@ python -m http.server 8000
 ```
 
 y abrí http://localhost:8000. Para el ranking en la nube hay que configurar tu propio proyecto de Supabase: ejecutar `supabase/schema.sql` y luego `supabase/actualizar-fase-2.sql` y `supabase/actualizar-fase-3.sql`, y completar `js/config-nube.js` con la URL y la clave pública (anon) de tu proyecto. Nunca subas la clave de servicio (service_role).
+
+## Animación de ganaste
+
+Al ganar, el diálogo muestra una escena animada (`crearGanaste` en `js/app.js`) en lugar del cartel de texto, y solo quedan los botones Nuevo juego y Cerrar. La base está en `css/styles.css` (bloque "Ganaste") y cada diseño la viste al final de su CSS (bloque `/* ---------- Ganaste ---------- */`) con su ilustración de `img/ganaste/<id>.svg`, sus partículas y su palabra. Con efectos bajos o movimiento reducido se muestra quieta.
 
 ## Cómo sumar un diseño
 

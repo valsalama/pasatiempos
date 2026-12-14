@@ -74,16 +74,14 @@ html[data-diseno="galaxia-02"] {
   --pieza-texto: #f2eeff;
 }
 
-/* Nebulosa: dos capas de gas que derivan en sentidos opuestos */
+/* Nebulosa profunda (img/temas/nebulosa-profunda.webp): gas violeta, azul y rosa con polvo oscuro y estrellas con destellos; deriva lenta */
 html[data-diseno="galaxia-02"] body::after {
   content: "";
   position: fixed;
   inset: -10%;
   z-index: -2;
   pointer-events: none;
-  background: url("../../img/temas/galaxia-nebulosa.svg") center / cover no-repeat;
-  opacity: .8;
-  mix-blend-mode: screen;
+  background: url("../../img/temas/nebulosa-profunda.webp") center / cover no-repeat;
 }
 @keyframes g02-deriva { from { transform: translate(0, 0) scale(1); } to { transform: translate(-3%, 2%) scale(1.06); } }
 html[data-diseno="galaxia-02"][data-efectos="completos"] body::after { animation: g02-deriva 40s ease-in-out infinite alternate; }
@@ -95,7 +93,7 @@ html[data-diseno="galaxia-02"] :is(.juego__titulo) { color: #fff; text-shadow: 0
 
 /* Piezas: cartas de vidrio con un brillo de estrella */
 html[data-diseno="galaxia-02"] .md-pieza {
-  background: linear-gradient(160deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, .03) 45%, rgba(139, 92, 246, .12));
+  background: linear-gradient(160deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .03) 45%, rgba(139, 92, 246, .12)), rgba(18, 10, 46, .42);
   border: 1px solid rgba(196, 181, 253, .4);
   backdrop-filter: blur(8px);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), 0 16px 34px -18px rgba(139, 92, 246, .9);
@@ -105,3 +103,14 @@ html[data-diseno="galaxia-02"] .md-pieza__icono { color: #fff; filter: drop-shad
 html[data-diseno="galaxia-02"] .md__item:nth-child(3n + 2) .md-pieza__icono { filter: drop-shadow(0 0 6px #f9a8d4) drop-shadow(0 0 14px #f472b6); }
 html[data-diseno="galaxia-02"] .md__item:nth-child(3n) .md-pieza__icono { filter: drop-shadow(0 0 6px #a5f3fc) drop-shadow(0 0 14px #22d3ee); }
 html[data-diseno="galaxia-02"] .md-pieza__estado { color: #c4b5fd; }
+html[data-diseno="galaxia-02"] .md-pieza__pantalla { background: radial-gradient(circle, rgba(196, 181, 253, .32), rgba(139, 92, 246, .1) 45%, transparent 68%); }
+html[data-diseno="galaxia-02"] .md__item:nth-child(3n+1) .md-pieza { rotate: -1.5deg; }
+html[data-diseno="galaxia-02"] .md__item:nth-child(3n) .md-pieza { rotate: 1.5deg; }
+
+/* ---------- Ganaste ---------- */
+html[data-diseno="galaxia-02"] .ganaste__luz { background: radial-gradient(ellipse at 35% 40%, rgba(167, 139, 250, .45), transparent 55%), radial-gradient(ellipse at 70% 60%, rgba(244, 114, 182, .35), transparent 55%), #0b0820; }
+html[data-diseno="galaxia-02"] .ganaste__ilus { background-image: url("../../img/ganaste/galaxia-02.svg"); animation: gx2-nova 1.2s cubic-bezier(.2, .8, .3, 1) both, g-girar 30s linear 1.2s infinite; }
+html[data-diseno="galaxia-02"] .ganaste__p { top: 40%; left: 50%; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 0 L12.5 7.5 L20 10 L12.5 12.5 L10 20 L7.5 12.5 L0 10 L7.5 7.5 Z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 0 L12.5 7.5 L20 10 L12.5 12.5 L10 20 L7.5 12.5 L0 10 L7.5 7.5 Z'/%3E%3C/svg%3E") center / contain no-repeat; animation: g-p-estallar var(--t) ease-out calc(.3s + var(--d) * .4) both; }
+html[data-diseno="galaxia-02"] .ganaste__palabra { color: #f2eeff; text-shadow: 0 0 12px #a78bfa, 0 0 30px #f472b6; }
+html[data-diseno="galaxia-02"] .ganaste__letra { animation: g-letra-aparecer .8s ease-out calc(.6s + var(--i) * 60ms) both; }
+@keyframes gx2-nova { 0% { transform: scale(0); opacity: 0; filter: brightness(3); } 60% { transform: scale(1.25); opacity: 1; } 100% { transform: none; opacity: 1; filter: none; } }

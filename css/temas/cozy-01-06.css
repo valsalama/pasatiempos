@@ -11,15 +11,15 @@ html[data-diseno="cozy-01-06"] {
   --aros: radial-gradient(circle at 18% 22%, transparent 46px, rgba(110, 65, 30, .22) 47px 50px, transparent 52px),
           radial-gradient(circle at 82% 70%, transparent 52px, rgba(110, 65, 30, .18) 53px 56px, transparent 58px),
           radial-gradient(circle at 60% 12%, transparent 34px, rgba(110, 65, 30, .14) 35px 37px, transparent 39px);
-  --cuadros: linear-gradient(90deg, rgba(196, 98, 62, .5) 50%, transparent 50%), linear-gradient(rgba(196, 98, 62, .5) 50%, #fbf3e4 50%);
-  --hoja: #8a5a38;
-  --pagina-color: #8d5c39;
-  --pagina-img: var(--aros), var(--tx-veta), linear-gradient(180deg, #9a6842, #7a4c2e);
-  --pagina-tam: 100% 100%, 520px 260px, 100% 100%;
-  --sobre-pagina: #fff4e2;
-  --sobre-pagina-suave: #f3dcc0;
+  --cuadros: linear-gradient(90deg, rgba(201, 150, 105, .45) 50%, transparent 50%), linear-gradient(rgba(201, 150, 105, .45) 50%, #f8efe1 50%);
+  --hoja: #f4e9d8;
+  --pagina-color: #f4e9d8;
+  --pagina-img: url("../../img/temas/cafe-aro.svg"), url("../../img/temas/cafe-aro.svg"), var(--tx-papel), var(--cuadros);
+  --pagina-tam: 190px 190px, 150px 150px, 220px 220px, 40px 40px, 40px 40px;
+  --sobre-pagina: #5a3e28;
+  --sobre-pagina-suave: #7a5a40;
 
-  --vista-fondo: #f6f0e3;
+  --vista-fondo: #f5efe3;
   --vista-img: repeating-linear-gradient(180deg, transparent 0 11px, rgba(70, 55, 40, .1) 11px 13px), repeating-linear-gradient(180deg, transparent 0 11px, rgba(70, 55, 40, .1) 11px 13px), var(--tx-papel), var(--tx-manchas);
   --vista-tam: 9% 100%, 9% 100%, 220px 220px, 700px 700px;
   --vista-rep: no-repeat, no-repeat, repeat, repeat;
@@ -30,7 +30,7 @@ html[data-diseno="cozy-01-06"] {
   --superficie-2: #f1e6d1;
   --tinta: #2b2118;
   --tinta-suave: #6b5a48;
-  --acento: #b5562f;            /* terracota del toldo */
+  --acento: #a8643c;            /* terracota apagada del toldo */
   --sobre-acento: #fff8ec;
   --lila: #c9752f;
   --borde: #d9c8a9;
@@ -39,12 +39,12 @@ html[data-diseno="cozy-01-06"] {
   --barra: #fbf3e4;
   --barra-linea: transparent;
   --btn-h-fondo: #fff3df;
-  --btn-p-h-fondo: #9c4524;
+  --btn-p-h-fondo: #8e5030;
   --btn-p-h-texto: #fff8ec;
   --sel: #f6dcc6;
-  --sel-fondo: #b5562f;
+  --sel-fondo: #a8643c;
   --sel-texto: #fff8ec;
-  --tecla-a-fondo: #b5562f;
+  --tecla-a-fondo: #a8643c;
   --tecla-a-texto: #fff8ec;
 
   --marco-grosor: 12px;
@@ -80,22 +80,45 @@ html[data-diseno="cozy-01-06"] {
   --pieza-fondo: #fffaf0;
 }
 
-/* Toldo a rayas con borde festoneado */
+/* La página es el mantel a cuadros beige con aros de taza */
+html[data-diseno="cozy-01-06"] body, html[data-diseno="cozy-01-06"] body[data-vista] { background-position: 8% 30%, 92% 78%, 0 0, 0 0, 0 0; background-repeat: no-repeat, no-repeat, repeat, repeat, repeat; }
+
+/* Toldo a rayas con borde festoneado (tonos de café con leche) */
 html[data-diseno="cozy-01-06"] .barra {
   padding-bottom: 22px;
-  background: repeating-linear-gradient(90deg, #fbf3e4 0 34px, #c4623e 34px 68px);
+  background: repeating-linear-gradient(90deg, #f6ead8 0 34px, #c98a5e 34px 68px);
   -webkit-mask: radial-gradient(17px 14px at 17px 0, #000 98%, transparent) 0 100% / 34px 14px repeat-x, linear-gradient(#000, #000) 0 0 / 100% calc(100% - 13px) no-repeat;
   mask: radial-gradient(17px 14px at 17px 0, #000 98%, transparent) 0 100% / 34px 14px repeat-x, linear-gradient(#000, #000) 0 0 / 100% calc(100% - 13px) no-repeat;
-  filter: drop-shadow(0 6px 6px rgba(0, 0, 0, .25));
+  filter: drop-shadow(0 6px 6px rgba(80, 50, 20, .25));
 }
-html[data-diseno="cozy-01-06"] body[data-vista] .barra { background: repeating-linear-gradient(90deg, #fbf3e4 0 34px, #c4623e 34px 68px); }
-html[data-diseno="cozy-01-06"] .marca { padding: 4px 12px; border-radius: 999px; background: #fbf3e4; color: #6b3f26; }
-html[data-diseno="cozy-01-06"] :is(.marca__texto, .marca__logo) { color: #6b3f26; }
-@keyframes c16-toldo { 0%, 100% { transform: none; } 50% { transform: translateY(2px) skewX(-.4deg); } }
+html[data-diseno="cozy-01-06"] body[data-vista] .barra { background: repeating-linear-gradient(90deg, #f6ead8 0 34px, #c98a5e 34px 68px); }
+html[data-diseno="cozy-01-06"] .marca { padding: 4px 12px; border-radius: 999px; background: #f6ead8; color: #6b4426; }
+html[data-diseno="cozy-01-06"] :is(.marca__texto, .marca__logo) { color: #6b4426; }
 html[data-diseno="cozy-01-06"][data-efectos="completos"] .barra { animation: c16-toldo 5s ease-in-out infinite; transform-origin: top; }
+@keyframes c16-toldo { 0%, 100% { background-position: 0 0; } 50% { background-position: 0 1px; } }
 
-/* Título de diario */
-html[data-diseno="cozy-01-06"] .juego__titulo { font-style: normal; font-weight: 800; letter-spacing: -.01em; border-bottom: 3px double #2b2118; padding-bottom: 2px; }
+/* Cada juego en una hoja de diario: hojas apiladas, cabecera con doble filete y aro de café */
+html[data-diseno="cozy-01-06"] #vista-juego:not([hidden]) {
+  border-radius: 2px;
+  background-color: #f5efe3;
+  background-image: url("../../img/temas/cafe-aro.svg"), linear-gradient(#2b2118, #2b2118), linear-gradient(#2b2118, #2b2118), var(--tx-papel), var(--tx-manchas);
+  background-size: 170px 170px, 100% 3px, 100% 1px, 220px 220px, 700px 700px;
+  background-position: right -40px top -50px, 0 0, 0 6px, 0 0, 0 0;
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat, repeat;
+  background-origin: padding-box, content-box, content-box, padding-box, padding-box;
+  box-shadow: 5px 5px 0 -1px #efe5d3, 5px 5px 0 0 #d9c8ad, 10px 10px 0 -1px #ebe0cc, 10px 10px 0 0 #d2bfa2, 0 28px 50px -22px rgba(60, 40, 20, .55);
+}
+html[data-diseno="cozy-01-06"] #vista-juego:not([hidden])::after {
+  content: "";
+  position: absolute;
+  right: -30px; bottom: -36px;
+  width: 150px; height: 125px;
+  background: url("../../img/temas/cozy-taza-acuarela.svg") center / contain no-repeat;
+  pointer-events: none;
+}
+@media (max-width: 900px) { html[data-diseno="cozy-01-06"] #vista-juego:not([hidden])::after { display: none; } }
+html[data-diseno="cozy-01-06"] .juego__cab { padding-top: 12px; border-bottom: 1px solid #2b2118; padding-bottom: 8px; margin-bottom: 18px; }
+html[data-diseno="cozy-01-06"] .juego__titulo { font-style: normal; font-weight: 800; letter-spacing: -.01em; }
 
 /* Pizarra con tiza para los datos del juego */
 html[data-diseno="cozy-01-06"] .dato {
@@ -108,16 +131,60 @@ html[data-diseno="cozy-01-06"] .dato {
 html[data-diseno="cozy-01-06"] .dato__etq { color: #d9d3c4; }
 html[data-diseno="cozy-01-06"] .dato__valor { font-family: "Caveat", var(--fuente); font-size: 1.6rem; line-height: 1; color: #fff; }
 
-/* Botones como etiquetas de papel con hilo */
-html[data-diseno="cozy-01-06"] .btn { background: #fffaf0; border-color: #b08a66; }
-html[data-diseno="cozy-01-06"] .btn--primario { background: #b5562f; border-color: #8a3a1c; color: #fff8ec; }
+/* Botones: cuadraditos de terracota y etiquetas de papel */
+html[data-diseno="cozy-01-06"] :is(.btn, .volver) { border-radius: 6px; background: #fbf6ec; border-color: #a8784f; }
+html[data-diseno="cozy-01-06"] .btn[aria-pressed="true"] { background: #a8643c; border-color: #7a4424; color: #fffaf0; }
+html[data-diseno="cozy-01-06"] .btn--primario { background: #a8643c; border-color: #7a4424; color: #fffaf0; }
+html[data-diseno="cozy-01-06"] :is(.seg, .modos) { border-radius: 6px; background: #efe4d0; }
+html[data-diseno="cozy-01-06"] :is(.seg button, .modos__op) { border-radius: 4px; }
 
-/* Celdas como casillas de crucigrama de diario: lápiz al escribir */
+/* Tableros como el crucigrama del diario: tinta negra y papel prensa */
+html[data-diseno="cozy-01-06"] {
+  --marco-grosor: 2px;
+  --marco-color: #2b2118;
+  --marco-fondo: #fbf7ef;
+  --marco-capas: var(--tx-papel), linear-gradient(#fbf7ef, #fbf7ef);
+  --marco-tam: 220px 220px, 100% 100%;
+  --marco-origen: padding-box;
+  --marco-clip: padding-box;
+  --marco-sombra: 3px 3px 0 #d9c8ad;
+  --bloque-bg: #2b2118;
+  --bloque-borde: #2b2118;
+  --bloque-op: 1;
+}
+html[data-diseno="cozy-01-06"] #area-juego :is([class*="__marco"], .d48__tablero, .mem__tablero, .kl__mesa, .cx__tablero, .sm__tablero, .wd__grilla) { border-radius: 2px; }
 html[data-diseno="cozy-01-06"] :is(.cru__letra, .wd__celda, .sdk__celda, .cr__celda) { font-family: "Caveat", var(--fuente); font-weight: 700; font-size: 1.35em; }
 
-/* ---------- Menú ---------- */
-html[data-diseno="cozy-01-06"] .md-pieza__tapa { background: var(--cuadros); background-size: 12px 12px; box-shadow: inset 0 -1px 0 rgba(107, 74, 50, .4); }
-html[data-diseno="cozy-01-06"] .md__e1 { left: 1vw; bottom: 3vh; width: clamp(150px, 15vw, 230px); aspect-ratio: 220 / 150; background-image: url("../../img/temas/cozy-taza.svg"); }
-html[data-diseno="cozy-01-06"] .md__e2 { left: calc(1vw + clamp(150px, 15vw, 230px) * .3); bottom: calc(3vh + clamp(150px, 15vw, 230px) * .42); width: clamp(60px, 6vw, 92px); aspect-ratio: 1; background-image: url("../../img/temas/cozy-vapor.svg"); }
-html[data-diseno="cozy-01-06"] .md__e3 { right: 1vw; bottom: 3vh; width: clamp(150px, 16vw, 240px); aspect-ratio: 240 / 160; background-image: url("../../img/temas/cozy-postres.svg"); }
-html[data-diseno="cozy-01-06"][data-efectos="completos"] .md__e2 { animation: cozy-vapor 3.2s ease-in-out infinite; }
+/* ---------- Menú: recortes de diario, alguno con pizarra, y café con postres a los costados ---------- */
+html[data-diseno="cozy-01-06"] .md-pieza {
+  padding: 18px 12px 12px;
+  border-radius: 2px;
+  background-color: #f7f1e4;
+  background-image: linear-gradient(#2b2118, #2b2118), linear-gradient(#2b2118, #2b2118), var(--tx-papel);
+  background-size: calc(100% - 20px) 2px, calc(100% - 20px) 1px, 220px 220px;
+  background-position: 10px 8px, 10px 12px, 0 0;
+  background-repeat: no-repeat, no-repeat, repeat;
+  box-shadow: 3px 3px 0 -1px #efe5d3, 3px 3px 0 0 #d9c8ad, 0 14px 22px -14px rgba(60, 40, 20, .6);
+}
+html[data-diseno="cozy-01-06"] .md-pieza__tapa { display: none; }
+html[data-diseno="cozy-01-06"] .md-pieza__icono { color: #2b2118; }
+html[data-diseno="cozy-01-06"] .md-pieza__nombre { font-style: normal; font-weight: 800; letter-spacing: -.01em; }
+html[data-diseno="cozy-01-06"] .md__item:nth-child(7n+3) .md-pieza {
+  color: #f3efe4;
+  border: 6px solid #8a5a38;
+  background: #2f3a33 radial-gradient(rgba(255, 255, 255, .06) 1px, transparent 1.4px) 0 0 / 6px 6px;
+}
+html[data-diseno="cozy-01-06"] .md__item:nth-child(7n+3) :is(.md-pieza__icono, .md-pieza__nombre) { color: #f6f2e8; }
+html[data-diseno="cozy-01-06"] .md__item:nth-child(7n+3) .md-pieza__nombre { font: 700 1.4rem/1 "Caveat", var(--fuente); }
+html[data-diseno="cozy-01-06"] .md__item:nth-child(7n+3) .md-pieza__estado { color: #f2cf7a; }
+html[data-diseno="cozy-01-06"] .md__item:nth-child(5n+1) .md-pieza { background-image: url("../../img/temas/cafe-aro.svg"), linear-gradient(#2b2118, #2b2118), linear-gradient(#2b2118, #2b2118), var(--tx-papel); background-size: 110px 110px, calc(100% - 20px) 2px, calc(100% - 20px) 1px, 220px 220px; background-position: right -40px bottom -46px, 10px 8px, 10px 12px, 0 0; background-repeat: no-repeat, no-repeat, no-repeat, repeat; }
+html[data-diseno="cozy-01-06"] .md__e1 { left: 1vw; bottom: 2vh; width: clamp(150px, 15vw, 230px); aspect-ratio: 240 / 200; background-image: url("../../img/temas/cozy-taza-acuarela.svg"); }
+html[data-diseno="cozy-01-06"] .md__e3 { right: 1vw; bottom: 2vh; width: clamp(150px, 16vw, 250px); aspect-ratio: 260 / 200; background-image: url("../../img/temas/cozy-postres-acuarela.svg"); }
+
+/* ---------- Ganaste ---------- */
+html[data-diseno="cozy-01-06"] .ganaste__luz { background: radial-gradient(circle at 50% 50%, #fff6e6 0 40%, #f3e1c8 80%); }
+html[data-diseno="cozy-01-06"] .ganaste__ilus { background-image: url("../../img/ganaste/cozy-01-06.svg"); animation: c16-taza .9s cubic-bezier(.2, .8, .3, 1.2) both; }
+html[data-diseno="cozy-01-06"] .ganaste__p { top: auto; bottom: 110px; left: calc(40% + var(--x) * .2); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 18 C2 12 0 8 2.5 4.5 C5 1.5 8.5 3 10 6 C11.5 3 15 1.5 17.5 4.5 C20 8 18 12 10 18 Z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 18 C2 12 0 8 2.5 4.5 C5 1.5 8.5 3 10 6 C11.5 3 15 1.5 17.5 4.5 C20 8 18 12 10 18 Z'/%3E%3C/svg%3E") center / contain no-repeat; animation: g-p-subir var(--t) ease-out calc(.6s + var(--d)) infinite; }
+html[data-diseno="cozy-01-06"] .ganaste__palabra { font-family: "Caveat", cursive; font-size: clamp(2.6rem, 11vw, 3.3rem); color: #7a3e22; }
+html[data-diseno="cozy-01-06"] .ganaste__letra { animation: g-letra-escribir .1s linear calc(.8s + var(--i) * 85ms) both; }
+@keyframes c16-taza { 0% { transform: translateX(-120%) rotate(-12deg); opacity: 0; } 70% { transform: translateX(6%) rotate(3deg); opacity: 1; } 100% { transform: none; opacity: 1; } }

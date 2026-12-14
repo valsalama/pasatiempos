@@ -10,13 +10,12 @@ html[data-diseno="rustico-03"] {
   --tx-cuero: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='a'><feTurbulence type='turbulence' baseFrequency='0.045' numOctaves='3' seed='5' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.1  0 0 0 0 0.05  0 0 0 0 0.02  0 0 0 -1.6 0.75'/></filter><rect width='100%' height='100%' filter='url(%23a)'/></svg>");
   --costura: repeating-linear-gradient(90deg, rgba(240, 214, 160, .85) 0 7px, transparent 7px 12px);
   --hoja: #5a3219;
-  --pagina-color: #6b3c1e;
-  --pagina-img:
-    radial-gradient(130% 100% at 50% 30%, transparent 50%, rgba(25, 10, 2, .6) 100%),
-    var(--tx-cuero),
-    var(--tx-grano),
-    linear-gradient(160deg, #7c4725, #4e2a13);
-  --pagina-tam: 100% 100%, 300px 300px, 180px 180px, 100% 100%;
+  --cuero: url("../../img/temas/cuero.webp");
+  --pergamino: url("../../img/temas/pergamino.webp");
+  --nogal: url("../../img/temas/madera-nogal.webp");
+  --pagina-color: #4a2c18;
+  --pagina-img: radial-gradient(130% 100% at 50% 30%, transparent 45%, rgba(15, 6, 2, .6) 100%), linear-gradient(rgba(60, 25, 5, .15), rgba(60, 25, 5, .15)), var(--nogal);
+  --pagina-tam: 100% 100%, 100% 100%, 1024px 512px;
   --sobre-pagina: #f6e5c0;
   --sobre-pagina-suave: #e0c79b;
 
@@ -36,29 +35,29 @@ html[data-diseno="rustico-03"] {
   --velo: rgba(25, 12, 4, .66);
   --barra: #4a2611;
   --barra-linea: #2e170a;
-  --panel-img: var(--tx-manchas), var(--tx-grano);
-  --btn-img: var(--tx-cuero), linear-gradient(180deg, #a3643a, #7a4421);
+  --panel-img: var(--pergamino);
+  --btn-img: linear-gradient(180deg, rgba(255, 220, 180, .16), rgba(0, 0, 0, .18)), var(--cuero);
   --btn-canto: #3d200d;
-  --btn-p-img: var(--tx-cuero), linear-gradient(180deg, #5e2f13, #3c1d0a);
+  --btn-p-img: linear-gradient(180deg, rgba(0, 0, 0, .25), rgba(0, 0, 0, .45)), var(--cuero);
   --btn-h-fondo: #a96d42;
   --btn-h-texto: #fff1d4;
   --btn-p-borde: #2e170a;
   --btn-p-h-fondo: #6a3616;
   --btn-p-h-texto: #fff1d4;
   --sel: #ecd6a6;
-  --sel-fondo: #5e2f13;
-  --sel-texto: #fbeed0;
+  --sel-fondo: #efdcb2;
+  --sel-texto: #2e1d10;
   --tecla-a-fondo: #7a3b16;
   --tecla-a-texto: #fbeed0;
 
-  --marco-color: #6e3d1d;
-  --marco-grosor: 14px;
+  --marco-color: #7a4421;
+  --marco-grosor: 3px;
   --marco-estilo: solid;
   --marco-fondo: #efdcb2;
-  --marco-capas: var(--tx-manchas), var(--tx-grano), linear-gradient(180deg, #f3e4c1, #e7d09f);
-  --marco-rep: repeat, repeat, no-repeat;
-  --marco-pos: 0 0, 0 0, 0 0;
-  --marco-tam: 600px 600px, 180px 180px, 100% 100%;
+  --marco-capas: linear-gradient(rgba(255, 245, 220, .25), rgba(255, 245, 220, .25)), var(--pergamino);
+  --marco-rep: no-repeat, repeat;
+  --marco-pos: 0 0, 0 0;
+  --marco-tam: 100% 100%, 1024px 1024px;
 
   --acierto-f: #d7dfae;
   --acierto-b: #6a7a33;
@@ -84,59 +83,186 @@ html[data-diseno="rustico-03"] {
   --confeti: #f1e2bd, #9a5b2e, #c4953c, #5c3218, #e7c47a;
 }
 
-/* Costuras: línea punteada clara por dentro del cuero */
-html[data-diseno="rustico-03"] :is(.btn, .volver, .btn-icono) {
+/* Costura: cuatro líneas punteadas adentro del borde (los botones y piezas de cuero) */
+html[data-diseno="rustico-03"] {
+  --costura-capas:
+    repeating-linear-gradient(90deg, rgba(240, 210, 160, .85) 0 6px, transparent 6px 10px),
+    repeating-linear-gradient(90deg, rgba(240, 210, 160, .85) 0 6px, transparent 6px 10px),
+    repeating-linear-gradient(180deg, rgba(240, 210, 160, .85) 0 6px, transparent 6px 10px),
+    repeating-linear-gradient(180deg, rgba(240, 210, 160, .85) 0 6px, transparent 6px 10px);
+  --costura-tam: calc(100% - 10px) 1.5px, calc(100% - 10px) 1.5px, 1.5px calc(100% - 10px), 1.5px calc(100% - 10px);
+  --costura-pos: 5px 4px, 5px calc(100% - 4px), 4px 5px, calc(100% - 4px) 5px;
+}
+
+html[data-diseno="rustico-03"] .barra {
+  background: linear-gradient(180deg, rgba(0, 0, 0, .3), rgba(0, 0, 0, .55)), var(--cuero) 0 0 / 512px 512px;
+  border-bottom: 3px solid #2a1508;
+}
+
+/* El juego: cartera de cuero cosida, esquineros con remaches, hebilla y pergamino de bordes rotos */
+html[data-diseno="rustico-03"] #vista-juego:not([hidden]) {
+  position: relative;
+  isolation: isolate;
+  border: 30px solid transparent;
+  border-radius: 14px;
+  background-color: #7a4421;
+  background-image:
+    url("../../img/temas/cuero-esquina-1.svg"), url("../../img/temas/cuero-esquina-2.svg"),
+    url("../../img/temas/cuero-esquina-3.svg"), url("../../img/temas/cuero-esquina-4.svg"),
+    linear-gradient(180deg, rgba(255, 210, 160, .14), rgba(0, 0, 0, .22)), var(--cuero);
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat;
+  background-position: left top, right top, right bottom, left bottom, 0 0, 0 0;
+  background-size: 66px 66px, 66px 66px, 66px 66px, 66px 66px, 100% 100%, 512px 512px;
+  background-origin: border-box;
+  outline: 2px dashed rgba(236, 204, 158, .75);
+  outline-offset: -14px;
+  box-shadow: inset 0 0 0 1px #2a1508, 0 0 0 1px #2a1508, 0 24px 40px -16px rgba(0, 0, 0, .85);
+}
+html[data-diseno="rustico-03"] #vista-juego:not([hidden])::before {
+  content: "";
+  position: absolute;
+  inset: -6px -4px;
+  z-index: -1;
+  background: linear-gradient(rgba(255, 245, 220, .12), rgba(120, 70, 20, .08)), var(--pergamino) 0 0 / 1024px 1024px;
+  -webkit-mask: url("../../img/temas/pergamino-borde.svg") 0 0 / 100% 100% no-repeat;
+  mask: url("../../img/temas/pergamino-borde.svg") 0 0 / 100% 100% no-repeat;
+  filter: drop-shadow(0 3px 4px rgba(40, 15, 2, .6));
+}
+html[data-diseno="rustico-03"] #vista-juego:not([hidden])::after {
+  content: "";
+  position: absolute;
+  right: -66px;
+  top: 220px;
+  width: 52px;
+  height: 78px;
+  background: url("../../img/temas/cuero-hebilla.svg") center / contain no-repeat;
+  pointer-events: none;
+}
+@media (max-width: 520px) {
+  html[data-diseno="rustico-03"] #vista-juego:not([hidden]) { border-width: 16px; outline-offset: -8px; background-size: 36px 36px, 36px 36px, 36px 36px, 36px 36px, 100% 100%, 512px 512px; }
+  html[data-diseno="rustico-03"] #vista-juego:not([hidden])::before { inset: -3px -2px; }
+  html[data-diseno="rustico-03"] #vista-juego:not([hidden])::after { display: none; }
+}
+
+/* Botones de cuero cosidos */
+html[data-diseno="rustico-03"] :is(.btn, .volver) {
   color: #fbeed0;
-  border-color: #3d200d;
-  outline: 1.5px dashed rgba(246, 225, 180, .75);
-  outline-offset: -5px;
-  text-shadow: 0 1px 0 rgba(0, 0, 0, .4);
+  border: 1.5px solid #3d200d;
+  border-radius: 8px;
+  background-image: var(--costura-capas), linear-gradient(180deg, rgba(255, 220, 180, .16), rgba(0, 0, 0, .18)), var(--cuero);
+  background-size: var(--costura-tam), 100% 100%, 512px 512px;
+  background-position: var(--costura-pos), 0 0, 0 0;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat;
+  background-color: #8a5230;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, .5);
 }
-html[data-diseno="rustico-03"] :is(.btn, .volver, .btn-icono):focus-visible { outline: 3px solid var(--lila); outline-offset: 2px; }
-html[data-diseno="rustico-03"] .btn--texto { color: var(--tinta); outline: 0; text-shadow: none; }
-html[data-diseno="rustico-03"] #area-juego :is([class*="__marco"], .d48__tablero, .mem__tablero, .kl__mesa, .cx__tablero, .sm__tablero, .wd__grilla) {
-  border-image: none;
-  outline: 2px dashed rgba(240, 214, 160, .8);
-  outline-offset: -8px;
+html[data-diseno="rustico-03"] .btn--primario {
+  background-image: var(--costura-capas), linear-gradient(180deg, rgba(0, 0, 0, .3), rgba(0, 0, 0, .5)), var(--cuero);
+  background-color: #4e2a14;
 }
-/* El pergamino: tinta de pluma en los títulos */
-html[data-diseno="rustico-03"] :is(.panel, dialog, .eleccion) { border-color: #6e3d1d; }
+html[data-diseno="rustico-03"] .btn--texto { background: transparent; color: var(--tinta); text-shadow: none; }
+html[data-diseno="rustico-03"] :is(.btn, .volver):hover { color: #fff3d6; filter: brightness(1.08); }
+html[data-diseno="rustico-03"] .btn-icono { color: #fbeed0; background-image: linear-gradient(180deg, rgba(255, 220, 180, .16), rgba(0, 0, 0, .18)), var(--cuero); background-size: 100% 100%, 512px 512px; border-color: #2a1508; }
 
-/* Palabras encontradas: trazo de pluma (sopa y spelling bee) */
-html[data-diseno="rustico-03"] .sl__palabra.hallada,
-html[data-diseno="rustico-03"] .sl__palabra[data-hallada] { text-decoration-color: #7a3b16; text-decoration-thickness: 2px; }
+/* Pestañas: tiras de cuero; la elegida es de pergamino, como en el modelo */
+html[data-diseno="rustico-03"] :is(.seg, .modos) {
+  background: linear-gradient(rgba(0, 0, 0, .3), rgba(0, 0, 0, .3)), var(--cuero) 0 0 / 512px 512px;
+  border: 1.5px solid #3d200d;
+}
+html[data-diseno="rustico-03"] :is(.seg button:not([aria-pressed="true"]), .modos__op:not(.activo)) { color: #f6e5c0; }
+html[data-diseno="rustico-03"] :is(.seg button[aria-pressed="true"], .modos__op.activo) {
+  background: linear-gradient(rgba(255, 245, 220, .2), rgba(255, 245, 220, .2)), var(--pergamino) 0 0 / 1024px 1024px;
+  background-color: #efdcb2;
+  color: #2e1d10;
+  box-shadow: inset 0 0 0 1px rgba(90, 50, 20, .4);
+}
+html[data-diseno="rustico-03"] .dato { background: var(--pergamino) 0 0 / 1024px 1024px; background-color: #efdcb2; border: 1.5px solid #7a4421; box-shadow: inset 0 0 8px rgba(120, 70, 20, .3); }
+html[data-diseno="rustico-03"] .juego__titulo { color: #3a210f; text-shadow: none; }
+html[data-diseno="rustico-03"] #area-juego .d48__tablero { --marco-capas: linear-gradient(rgba(0, 0, 0, .2), rgba(0, 0, 0, .2)), var(--cuero); --marco-tam: 100% 100%, 512px 512px; background-color: #6e3d1d; }
 
-/* ---------- Menú: etiquetas de cuero cosidas con un rótulo de pergamino ---------- */
+/* ---------- Menú: la misma cartera de cuero con botones cosidos sobre el pergamino ---------- */
+html[data-diseno="rustico-03"] .md {
+  position: relative;
+  isolation: isolate;
+  padding: 30px 26px 34px;
+  border: 30px solid transparent;
+  border-radius: 14px;
+  background-color: #7a4421;
+  background-image:
+    url("../../img/temas/cuero-esquina-1.svg"), url("../../img/temas/cuero-esquina-2.svg"),
+    url("../../img/temas/cuero-esquina-3.svg"), url("../../img/temas/cuero-esquina-4.svg"),
+    linear-gradient(180deg, rgba(255, 210, 160, .14), rgba(0, 0, 0, .22)), var(--cuero);
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat;
+  background-position: left top, right top, right bottom, left bottom, 0 0, 0 0;
+  background-size: 66px 66px, 66px 66px, 66px 66px, 66px 66px, 100% 100%, 512px 512px;
+  background-origin: border-box;
+  outline: 2px dashed rgba(236, 204, 158, .75);
+  outline-offset: -14px;
+  box-shadow: inset 0 0 0 1px #2a1508, 0 0 0 1px #2a1508, 0 24px 40px -16px rgba(0, 0, 0, .85);
+}
+html[data-diseno="rustico-03"] .md::before {
+  content: "";
+  position: absolute;
+  inset: -6px -4px;
+  z-index: -1;
+  background: linear-gradient(rgba(255, 245, 220, .12), rgba(120, 70, 20, .08)), var(--pergamino) 0 0 / 1024px 1024px;
+  -webkit-mask: url("../../img/temas/pergamino-borde.svg") 0 0 / 100% 100% no-repeat;
+  mask: url("../../img/temas/pergamino-borde.svg") 0 0 / 100% 100% no-repeat;
+  filter: drop-shadow(0 3px 4px rgba(40, 15, 2, .6));
+}
+html[data-diseno="rustico-03"] .md::after {
+  content: "";
+  position: absolute;
+  right: -66px;
+  top: 160px;
+  width: 52px;
+  height: 78px;
+  background: url("../../img/temas/cuero-hebilla.svg") center / contain no-repeat;
+}
+@media (max-width: 520px) {
+  html[data-diseno="rustico-03"] .md { padding: 16px 10px 20px; border-width: 16px; outline-offset: -8px; background-size: 36px 36px, 36px 36px, 36px 36px, 36px 36px, 100% 100%, 512px 512px; }
+  html[data-diseno="rustico-03"] .md::before { inset: -3px -2px; }
+  html[data-diseno="rustico-03"] .md::after { display: none; }
+}
 html[data-diseno="rustico-03"] .md-pieza {
   color: #fbeed0;
-  padding: 22px 12px 12px;
-  border: 2px solid #3d200d;
+  padding: 16px 10px 14px;
+  border: 1.5px solid #3d200d;
   border-radius: 10px;
-  background-color: #8a5029;
-  background-image: var(--tx-cuero), var(--tx-grano), linear-gradient(165deg, #a8693d, #6e3a19);
-  background-size: 300px 300px, 180px 180px, 100% 100%;
-  outline: 1.5px dashed rgba(246, 225, 180, .8);
-  outline-offset: -7px;
-  box-shadow: inset 0 0 16px rgba(30, 12, 3, .5), 0 10px 16px -8px rgba(0, 0, 0, .7);
+  background-image: var(--costura-capas), linear-gradient(180deg, rgba(255, 220, 180, .18), rgba(0, 0, 0, .22)), var(--cuero);
+  background-size: var(--costura-tam), 100% 100%, 512px 512px;
+  background-position: var(--costura-pos), 0 0, 0 0;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat;
+  background-color: #8a5230;
+  box-shadow: inset 0 1px 0 rgba(255, 220, 180, .3), 0 4px 0 #3d200d, 0 10px 14px -6px rgba(40, 15, 2, .7);
 }
-html[data-diseno="rustico-03"] .md-pieza:focus-visible { outline: 3px solid var(--lila); outline-offset: 3px; }
-/* Correa con hebilla arriba */
-html[data-diseno="rustico-03"] .md-pieza__tapa {
-  top: -6px; left: 50%; width: 46px; height: 22px; transform: translateX(-50%);
-  background: linear-gradient(90deg, transparent 0 14px, #d8b46a 14px 17px, transparent 17px 29px, #d8b46a 29px 32px, transparent 32px), linear-gradient(180deg, #5a3016, #3d200d);
-  border: 2px solid #d8b46a;
+html[data-diseno="rustico-03"] .md__item:nth-child(even) .md-pieza { background-position: var(--costura-pos), 0 0, -200px -140px; }
+html[data-diseno="rustico-03"] .md-pieza__icono {
+  width: 60px; height: 60px; padding: 9px;
+  border-radius: 50%;
+  color: #f6dcae;
+  background: radial-gradient(circle at 50% 45%, rgba(0, 0, 0, .28), rgba(0, 0, 0, .12) 70%);
+  box-shadow: inset 2px 3px 5px rgba(0, 0, 0, .5), inset -1px -2px 0 rgba(255, 220, 180, .25);
+}
+html[data-diseno="rustico-03"] .md-pieza__nombre { color: #fbeed0; text-shadow: 0 -1px 0 rgba(0, 0, 0, .55); }
+html[data-diseno="rustico-03"] .md-pieza__base--vacia { display: none; }
+html[data-diseno="rustico-03"] .md-pieza__estado {
+  display: inline-block;
+  padding: 3px 10px;
   border-radius: 4px;
-  box-shadow: 0 2px 0 rgba(0, 0, 0, .4);
-}
-html[data-diseno="rustico-03"] .md-pieza__icono { color: #fbeed0; filter: drop-shadow(0 1px 0 rgba(0, 0, 0, .55)) drop-shadow(0 -1px 0 rgba(255, 220, 170, .25)); }
-html[data-diseno="rustico-03"] .md-pieza__nombre {
-  width: 100%;
-  padding: 6px 6px;
   color: #2e1d10;
-  background-color: #f1e2bd;
-  background-image: var(--tx-manchas);
-  background-size: 400px 400px;
-  box-shadow: 0 2px 0 rgba(0, 0, 0, .35);
-  clip-path: polygon(0 6%, 4% 0, 30% 4%, 62% 0, 96% 3%, 100% 14%, 98% 62%, 100% 94%, 70% 100%, 38% 96%, 6% 100%, 0 88%, 2% 46%);
+  background: var(--pergamino) 0 0 / 1024px 1024px;
+  background-color: #efdcb2;
+  font-style: normal;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .4);
 }
-html[data-diseno="rustico-03"] .md-pieza__estado { color: #f6e1b4; }
+html[data-diseno="rustico-03"] .md-pieza:hover { transform: translateY(-3px); }
+
+/* ---------- Ganaste ---------- */
+html[data-diseno="rustico-03"] .ganaste__x1 { display: block; left: 8%; right: 8%; top: 58px; height: 120px; background: linear-gradient(90deg, #c9a46a, #f3e3bd 12%, #f6e8c6 88%, #c9a46a); box-shadow: inset 0 0 18px rgba(120, 70, 20, .35); animation: r03-rollo .9s cubic-bezier(.3, .8, .3, 1) both; }
+html[data-diseno="rustico-03"] .ganaste__ilus { top: 26px; background-image: url("../../img/ganaste/rustico-03.svg"); animation: r03-lacre .5s cubic-bezier(.3, .6, .4, 1.3) .9s both; }
+html[data-diseno="rustico-03"] .ganaste__p { display: none; }
+html[data-diseno="rustico-03"] .ganaste__palabra { color: #5c3218; font-style: italic; }
+html[data-diseno="rustico-03"] .ganaste__letra { animation: g-letra-escribir .12s linear calc(1.4s + var(--i) * 80ms) both; }
+@keyframes r03-rollo { from { transform: scaleX(0); } to { transform: none; } }
+@keyframes r03-lacre { 0% { transform: scale(2.4) translateY(-30px); opacity: 0; } 70% { transform: scale(.92); opacity: 1; } 100% { transform: none; opacity: 1; } }

@@ -67,11 +67,11 @@ html[data-diseno="zen-03"] body::before {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: url("../../img/temas/zen-tinta.svg") right -120px top -60px / min(60vw, 720px) auto no-repeat, url("../../img/temas/zen-tinta.svg") left -260px bottom -180px / min(70vw, 820px) auto no-repeat;
-  opacity: .8;
+  background: url("../../img/temas/sumi-aguada-1.webp") right -40px top -40px / min(62vw, 760px) auto no-repeat, url("../../img/temas/sumi-aguada-2.webp") left -60px bottom -40px / min(70vw, 860px) auto no-repeat;
+  opacity: .85;
 }
 /* La tinta se expande al entrar */
-@keyframes z03-tinta { from { opacity: 0; transform: scale(.92); } to { opacity: .8; transform: none; } }
+@keyframes z03-tinta { from { opacity: 0; transform: scale(.92); } to { opacity: .85; transform: none; } }
 html[data-diseno="zen-03"][data-efectos="completos"] body::before { animation: z03-tinta 1.6s ease-out both; }
 
 /* Sello rojo en la esquina de la tarjeta del juego */
@@ -117,3 +117,14 @@ html[data-diseno="zen-03"] .md-pieza--curso::after {
   height: 22px;
   background: url("../../img/temas/zen-hanko.svg") center / contain no-repeat;
 }
+
+/* ---------- Ganaste ---------- */
+@property --z03-ang { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+html[data-diseno="zen-03"] .celeb--ganaste .celebracion::before { display: none; }
+html[data-diseno="zen-03"] .ganaste__luz { background: #f6f1e6; }
+html[data-diseno="zen-03"] .ganaste__ilus { width: 160px; height: 160px; margin-left: -80px; top: 8px; background-image: url("../../img/ganaste/zen-03.svg"); -webkit-mask: conic-gradient(from 20deg, #000 var(--z03-ang), transparent 0); mask: conic-gradient(from 20deg, #000 var(--z03-ang), transparent 0); animation: z03-pincel 1.4s cubic-bezier(.5, 0, .3, 1) both; }
+html[data-diseno="zen-03"] .ganaste__p { display: none; }
+html[data-diseno="zen-03"] .ganaste__palabra { color: #1c1c1a; }
+html[data-diseno="zen-03"] .ganaste__letra { animation: z03-tinta .8s ease-out calc(1.3s + var(--i) * 90ms) both; }
+@keyframes z03-pincel { to { --z03-ang: 360deg; } }
+@keyframes z03-tinta { from { opacity: 0; filter: blur(6px); } to { opacity: 1; filter: none; } }

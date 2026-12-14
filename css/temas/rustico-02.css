@@ -55,8 +55,8 @@ html[data-diseno="rustico-02"] {
 
   --marco-color: transparent;
   --marco-grosor: 13px;
-  --marco-fondo: #2f5a3c;
-  --marco-capas: var(--laton-ai), var(--laton-ad), var(--laton-bd), var(--laton-bi), var(--tx-grano), var(--tx-grano-claro), radial-gradient(circle at 50% 40%, #3a6e49, #24482f), var(--tx-veta), var(--caoba);
+  --marco-fondo: #f1e4c2;
+  --marco-capas: var(--laton-ai), var(--laton-ad), var(--laton-bd), var(--laton-bi), var(--tx-grano), var(--tx-grano-claro), radial-gradient(circle at 50% 40%, #f6ebcd, #e6d4a8), var(--tx-veta), var(--caoba);
   --marco-rep: no-repeat, no-repeat, no-repeat, no-repeat, repeat, repeat, no-repeat, repeat, no-repeat;
   --marco-pos: left top, right top, right bottom, left bottom, 0 0, 0 0, 0 0, 0 0, 0 0;
   --marco-tam: 34px 34px, 34px 34px, 34px 34px, 34px 34px, 180px 180px, 180px 180px, 100% 100%, 520px 260px, 100% 100%;
@@ -85,6 +85,36 @@ html[data-diseno="rustico-02"] {
   --sopa-s: 30%;
   --sopa-l: 76%;
   --confeti: #c99a3e, #f4ead0, #b8402a, #2a5f8f, #23180f;
+}
+
+/* La mesa del juego es una mesa de pool: fieltro verde, baranda de caoba y esquineros de latón */
+html[data-diseno="rustico-02"] #vista-juego:not([hidden]) {
+  color: #f4e7c4;
+  background-color: #2a5236;
+  border: 18px solid transparent;
+  background-image: var(--laton-ai), var(--laton-ad), var(--laton-bd), var(--laton-bi), var(--tx-grano), var(--tx-grano-claro), radial-gradient(120% 90% at 50% 35%, #3b7650, #234a30 70%, #1a3a25), linear-gradient(180deg, rgba(255, 210, 170, .22), transparent 30%, rgba(0, 0, 0, .25)), var(--tx-veta), var(--caoba);
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat, repeat, no-repeat, no-repeat, repeat, no-repeat;
+  background-position: left top, right top, right bottom, left bottom, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0;
+  background-size: 52px 52px, 52px 52px, 52px 52px, 52px 52px, 180px 180px, 180px 180px, 100% 100%, 100% 100%, 520px 260px, 100% 100%;
+  background-origin: border-box, border-box, border-box, border-box, padding-box, padding-box, padding-box, border-box, border-box, border-box;
+  background-clip: border-box, border-box, border-box, border-box, padding-box, padding-box, padding-box, border-box, border-box, border-box;
+  box-shadow: inset 0 0 0 2px #1a0905, inset 0 10px 24px rgba(0, 0, 0, .55), 0 22px 40px -16px rgba(0, 0, 0, .85);
+}
+@media (max-width: 520px) {
+  html[data-diseno="rustico-02"] #vista-juego:not([hidden]) { border-width: 10px; background-size: 30px 30px, 30px 30px, 30px 30px, 30px 30px, 180px 180px, 180px 180px, 100% 100%, 100% 100%, 520px 260px, 100% 100%; }
+}
+/* Sobre el fieltro la tinta es clara; en lo que es marfil (tableros, carteles, botones) vuelve la oscura */
+html[data-diseno="rustico-02"] #vista-juego { --tinta: #f6ead0; --tinta-suave: #d6e2c4; --acento: #f1c25e; }
+html[data-diseno="rustico-02"] #vista-juego :is([class*="__marco"], .d48__tablero, .mem__tablero, .kl__mesa, .cx__tablero, .sm__tablero, .wd__grilla, .panel, .dato, .btn, .volver, .eleccion, input, select, textarea, [class*="__lista"], [class*="__palabra"], [class*="__tecla"], [class*="__ficha"], [class*="__letra"], .an__pista) { --tinta: #23180f; --tinta-suave: #5a4630; --acento: #7d2618; }
+:where(html[data-diseno="rustico-02"] #vista-juego) :where([class*="__marco"], .d48__tablero, .mem__tablero, .kl__mesa, .cx__tablero, .sm__tablero, .wd__grilla, .panel, .dato, .eleccion, [class*="__lista"], [class*="__palabra"], [class*="__ficha"], [class*="__letra"], .an__pista) { color: var(--tinta); }
+html[data-diseno="rustico-02"] #vista-juego :is(.btn--texto, .cru__listas h3) { color: #f6ead0; }
+html[data-diseno="rustico-02"] #vista-juego .btn[aria-pressed="true"] { color: #fbefd0; }
+html[data-diseno="rustico-02"] #vista-juego .juego__titulo { color: #f8eccb; text-shadow: 0 2px 0 rgba(0, 0, 0, .55); }
+
+/* Solitario y 2048 van directo sobre fieltro, como en una mesa de juego */
+html[data-diseno="rustico-02"] #area-juego :is(.kl__mesa, .d48__tablero) {
+  background-image: var(--laton-ai), var(--laton-ad), var(--laton-bd), var(--laton-bi), var(--tx-grano), var(--tx-grano-claro), radial-gradient(circle at 50% 40%, #3f7a50, #23452e), var(--tx-veta), var(--caoba);
+  color: #f6ead0;
 }
 
 /* Pestañas y botones: fieltro con borde de latón */
@@ -124,7 +154,17 @@ html[data-diseno="rustico-02"] .md-pieza {
   box-shadow: inset 0 0 14px rgba(0, 0, 0, .55), 0 10px 18px -8px rgba(0, 0, 0, .75);
 }
 html[data-diseno="rustico-02"] .md-pieza__tapa { top: -2px; }
-html[data-diseno="rustico-02"] .md-pieza__icono { color: #f4e7c4; filter: drop-shadow(0 2px 0 rgba(0, 0, 0, .45)); }
+html[data-diseno="rustico-02"] .md-pieza__pantalla {
+  width: 84px; height: 84px; margin: 4px auto 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, #f6ebcd 0 52%, transparent 53%), conic-gradient(from 10deg, #fbe6a4, #a8782a, #f4d98a, #6e4b17, #fbe6a4, #a8782a, #f4d98a, #6e4b17, #fbe6a4);
+  box-shadow: 0 0 0 2px #4a3010, 0 4px 6px rgba(0, 0, 0, .5), inset 0 0 0 9px rgba(0, 0, 0, .06);
+}
+html[data-diseno="rustico-02"] .md-pieza__icono { width: 40px; height: 40px; color: #3a2508; }
+@media (max-width: 520px) {
+  html[data-diseno="rustico-02"] .md-pieza__pantalla { width: 70px; height: 70px; }
+  html[data-diseno="rustico-02"] .md-pieza__icono { width: 34px; height: 34px; }
+}
 html[data-diseno="rustico-02"] .md-pieza__nombre { color: #f8eccb; text-shadow: 0 2px 0 rgba(0, 0, 0, .5); }
 html[data-diseno="rustico-02"] .md-pieza__base {
   margin: 10px -8px 0;
@@ -134,5 +174,14 @@ html[data-diseno="rustico-02"] .md-pieza__base {
   color: #3a2508;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6);
 }
+html[data-diseno="rustico-02"] .md-pieza__base--vacia { display: none; }
 html[data-diseno="rustico-02"] .md-pieza__estado { color: #3a2508; font-style: normal; font-weight: 700; }
 html[data-diseno="rustico-02"] .md-pieza:hover { transform: translateY(-4px); }
+
+/* ---------- Ganaste ---------- */
+html[data-diseno="rustico-02"] .ganaste__luz { background: radial-gradient(ellipse at 50% 45%, #2f6b3c 0 35%, #1d4426 75%); }
+html[data-diseno="rustico-02"] .ganaste__ilus { background-image: url("../../img/ganaste/rustico-02.svg"); animation: g-ilus-entrar .8s cubic-bezier(.2, .8, .3, 1.25) both, g-ilus-latir 1.6s ease-in-out .8s infinite; }
+html[data-diseno="rustico-02"] .ganaste__p { -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='9'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='9'/%3E%3C/svg%3E") center / contain no-repeat; background: radial-gradient(circle at 35% 35%, #fff2b0, #d4a33a 55%, #8a6420); animation: r02-moneda var(--t) ease-in var(--d) 2 both; }
+html[data-diseno="rustico-02"] .ganaste__palabra { color: #f1cf6a; text-shadow: 0 2px 0 #6b4a12, 0 0 14px rgba(241, 207, 106, .45); }
+html[data-diseno="rustico-02"] .ganaste__letra { animation: g-letra-saltar .6s cubic-bezier(.2, .8, .3, 1.3) calc(.5s + var(--i) * 60ms) both; }
+@keyframes r02-moneda { 0% { transform: translateY(0) scaleX(1); opacity: 0; } 10% { opacity: 1; } 25% { transform: translateY(70px) scaleX(.2); } 50% { transform: translateY(140px) scaleX(1); } 75% { transform: translateY(210px) scaleX(.2); } 100% { transform: translateY(280px) scaleX(1); opacity: .6; } }

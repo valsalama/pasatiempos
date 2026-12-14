@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g stroke="#ff2bd6" stroke-width="12" opacity=".35"><path d="M60 40 H140 V70 C140 104 122 118 100 118 C78 118 60 104 60 70 Z M100 118 V150 M70 160 H130"/><path d="M60 52 C34 52 34 92 64 92 M140 52 C166 52 166 92 136 92" stroke="#00e5ff"/></g>
+<g stroke="#ffd6f7" stroke-width="4"><path d="M60 40 H140 V70 C140 104 122 118 100 118 C78 118 60 104 60 70 Z M100 118 V150 M70 160 H130"/></g>
+<g stroke="#c9fbff" stroke-width="4"><path d="M60 52 C34 52 34 92 64 92 M140 52 C166 52 166 92 136 92"/></g>
+</g>
+<rect x="64" y="164" width="72" height="20" fill="#14102a" stroke="#00e5ff" stroke-width="2"/>
+</svg>

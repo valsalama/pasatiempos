@@ -8,12 +8,13 @@
 html[data-diseno="pixel-01"] {
   color-scheme: dark;
   --hoja: #120e1c;
-  --pagina-color: #120e1c;
+  --pagina-color: #131a2e;
   --pagina-img:
-    radial-gradient(90% 70% at 50% 0%, rgba(255, 80, 180, .14), transparent 70%),
-    linear-gradient(rgba(255, 255, 255, .035) 2px, transparent 2px),
-    linear-gradient(90deg, rgba(255, 255, 255, .035) 2px, transparent 2px);
-  --pagina-tam: 100% 100%, 32px 32px, 32px 32px;
+    radial-gradient(120% 60% at 50% 110%, rgba(200, 50, 140, .35), transparent 70%),
+    linear-gradient(rgba(90, 120, 200, .09) 2px, transparent 2px),
+    linear-gradient(90deg, rgba(90, 120, 200, .09) 2px, transparent 2px),
+    linear-gradient(180deg, #131a2e, #1a1430);
+  --pagina-tam: 100% 100%, 48px 48px, 48px 48px, 100% 100%;
   --sobre-pagina: #ffe9a8;
   --sobre-pagina-suave: #c9b8e8;
 
@@ -84,10 +85,10 @@ html[data-diseno="pixel-01"] {
   --ic-fg-l: 82%;
   --confeti: #ffd23f, #ff3a6e, #3fd26b, #3f8bff, #9ff7ff;
 
-  --gab-color: #2b1d12;
+  --gab-color: #3a3f4c;
   --marquesina: #ff3a6e;
   --fosforo: #9ff7ff;
-  --panel-ctrl: #191919;
+  --panel-ctrl: #2c3039;
 }
 
 /* Botones de colores, como los del gabinete */
@@ -126,10 +127,109 @@ html[data-diseno="pixel-01"][data-efectos="completos"] #area-juego { animation: 
 @keyframes p01-parpadeo { 0%, 100% { opacity: 1; } 50% { opacity: .96; } }
 html[data-diseno="pixel-01"][data-efectos="completos"] #area-juego :is([class*="__marco"], .d48__tablero)::after { animation: p01-parpadeo .12s steps(2) infinite; }
 
-/* ---------- Menú: gabinetes de madera con marquesinas de colores ---------- */
+/* ---------- El juego dentro de un gabinete: marquesina de neón y panel de control ---------- */
+html[data-diseno="pixel-01"] #vista-juego:not([hidden]) {
+  position: relative;
+  display: block;
+  padding: 18px clamp(12px, 3vw, 28px) 92px;
+  border: 4px solid #000;
+  background:
+    linear-gradient(90deg, #e0902f 0 8px, #000 8px 11px, transparent 11px calc(100% - 11px), #000 calc(100% - 11px) calc(100% - 8px), #e0902f calc(100% - 8px)),
+    linear-gradient(180deg, #444a58, #343844 60%, #2c3039);
+  box-shadow: 10px 10px 0 rgba(0, 0, 0, .5);
+}
+html[data-diseno="pixel-01"] #vista-juego .juego__cab {
+  padding: 10px 14px;
+  margin-bottom: 18px;
+  border: 3px solid #000;
+  background: #1b1d26;
+  box-shadow: inset 0 0 0 3px #ff3a6e, inset 0 0 14px rgba(255, 58, 110, .55), 0 0 14px rgba(255, 58, 110, .45);
+}
+html[data-diseno="pixel-01"] #vista-juego .juego__titulo { color: #ffe9f0; text-shadow: 0 0 6px #ff3a6e, 0 0 14px #ff3a6e; }
+/* Panel de control decorativo abajo: joystick, botones y ranuras de monedas */
+html[data-diseno="pixel-01"] #vista-juego:not([hidden])::after {
+  content: "";
+  position: absolute;
+  left: 11px; right: 11px; bottom: 0;
+  height: 76px;
+  border-top: 4px solid #000;
+  background:
+    radial-gradient(circle at 34px 22px, #ff6a5a 0 3px, #e8402e 4px 11px, #000 11px 13px, transparent 13.5px),
+    linear-gradient(#000, #000) 31px 30px / 6px 16px no-repeat,
+    radial-gradient(ellipse at 34px 48px, #111 0 14px, transparent 14.5px),
+    radial-gradient(circle at 90px 36px, #ff7a6a 0 2px, #e8402e 3px 9px, #000 9px 11px, transparent 11.5px),
+    radial-gradient(circle at 116px 28px, #ff7a6a 0 2px, #e8402e 3px 9px, #000 9px 11px, transparent 11.5px),
+    radial-gradient(circle at 142px 36px, #ff7a6a 0 2px, #e8402e 3px 9px, #000 9px 11px, transparent 11.5px),
+    radial-gradient(circle at calc(100% - 132px) 34px, #fff2a0 0 2px, #ffd23f 3px 9px, #000 9px 11px, transparent 11.5px),
+    radial-gradient(circle at calc(100% - 100px) 34px, #a8ffbf 0 2px, #3fd26b 3px 9px, #000 9px 11px, transparent 11.5px),
+    radial-gradient(circle at calc(100% - 68px) 34px, #a8d0ff 0 2px, #3f8bff 3px 9px, #000 9px 11px, transparent 11.5px),
+    linear-gradient(#e8402e, #e8402e) calc(50% - 16px) 28px / 8px 20px no-repeat,
+    linear-gradient(#e8402e, #e8402e) calc(50% + 16px) 28px / 8px 20px no-repeat,
+    linear-gradient(#111, #111) 50% 20px / 70px 36px no-repeat,
+    linear-gradient(180deg, #3a3f4c, #262a33);
+  pointer-events: none;
+}
+@media (max-width: 520px) {
+  html[data-diseno="pixel-01"] #vista-juego:not([hidden]) { padding: 12px 14px 80px; }
+  html[data-diseno="pixel-01"] #vista-juego:not([hidden])::after { height: 64px; }
+}
+/* Pantallas con borde de neón violeta, como el tubo del modelo */
+html[data-diseno="pixel-01"] #area-juego :is([class*="__marco"], .d48__tablero, .mem__tablero, .kl__mesa, .cx__tablero, .sm__tablero, .wd__grilla) {
+  box-shadow: 0 0 0 3px #000, 0 0 0 6px #b14fff, 0 0 18px 6px rgba(177, 79, 255, .55), 0 0 0 9px #000, 10px 10px 0 9px rgba(0, 0, 0, .45);
+}
+
+/* ---------- Menú: gabinetes grises con filo ámbar, marquesina de neón y monedero ---------- */
 html[data-diseno="pixel-01"] .md__item:nth-child(5n+1) .md-pieza { --marquesina: #ff3a6e; }
 html[data-diseno="pixel-01"] .md__item:nth-child(5n+2) .md-pieza { --marquesina: #ffd23f; }
 html[data-diseno="pixel-01"] .md__item:nth-child(5n+3) .md-pieza { --marquesina: #3fd26b; }
 html[data-diseno="pixel-01"] .md__item:nth-child(5n+4) .md-pieza { --marquesina: #3fc3ff; }
 html[data-diseno="pixel-01"] .md__item:nth-child(5n) .md-pieza { --marquesina: #ff8a3f; }
-html[data-diseno="pixel-01"] .md-pieza { border-color: #000; box-shadow: inset 4px 0 0 #e0902f, inset -4px 0 0 #e0902f, 6px 6px 0 rgba(0, 0, 0, .6); }
+html[data-diseno="pixel-01"] .md-pieza {
+  padding-bottom: 30px;
+  border-color: #000;
+  background:
+    linear-gradient(90deg, #e0902f 0 5px, #000 5px 7px, transparent 7px calc(100% - 7px), #000 calc(100% - 7px) calc(100% - 5px), #e0902f calc(100% - 5px)),
+    linear-gradient(180deg, #474d5b, #353a46 70%, #2c3039);
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, .6);
+}
+html[data-diseno="pixel-01"] .md-pieza__tapa {
+  background: #1b1d26;
+  box-shadow: inset 0 0 0 2px var(--marquesina), inset 0 0 10px var(--marquesina), 0 0 10px var(--marquesina);
+}
+html[data-diseno="pixel-01"] .md-pieza__pantalla {
+  border-color: #15161c;
+  box-shadow: inset 0 0 14px rgba(0, 0, 0, .8), 0 0 0 2px #b14fff, 0 0 10px rgba(177, 79, 255, .6);
+}
+html[data-diseno="pixel-01"] .md-pieza__base {
+  background:
+    radial-gradient(circle at 20% 9px, #ff7a6a 0 1.5px, #e8402e 2px 5px, #000 5px 6.5px, transparent 7px),
+    linear-gradient(#000, #000) 20% 12px / 3px 9px no-repeat,
+    radial-gradient(circle at 40% 14px, #e8402e 0 3.5px, #000 3.5px 5px, transparent 5.5px),
+    radial-gradient(circle at 54% 14px, #ffd23f 0 3.5px, #000 3.5px 5px, transparent 5.5px),
+    radial-gradient(circle at 68% 14px, #3fd26b 0 3.5px, #000 3.5px 5px, transparent 5.5px),
+    radial-gradient(circle at 82% 14px, #3f8bff 0 3.5px, #000 3.5px 5px, transparent 5.5px),
+    #2c3039;
+}
+html[data-diseno="pixel-01"] .md-pieza::after {
+  content: "";
+  position: absolute;
+  left: 50%; bottom: 5px;
+  width: 44px; height: 20px;
+  margin-left: -22px;
+  border: 2px solid #000;
+  background:
+    linear-gradient(#e8402e, #e8402e) 10px 4px / 6px 9px no-repeat,
+    linear-gradient(#e8402e, #e8402e) 24px 4px / 6px 9px no-repeat,
+    #1b1d26;
+}
+html[data-diseno="pixel-01"] .md-pieza__estado { color: #9ff7ff; }
+
+
+/* ---------- Ganaste ---------- */
+html[data-diseno="pixel-01"] .ganaste__luz { background: repeating-linear-gradient(0deg, rgba(255, 255, 255, .05) 0 2px, transparent 2px 4px), radial-gradient(circle at 50% 40%, #2a2a6a, #0b0b1e 70%); }
+html[data-diseno="pixel-01"] .ganaste__ilus { background-image: url("../../img/ganaste/pixel-01.svg"); }
+html[data-diseno="pixel-01"] .ganaste__palabra { color: #ffd23f; text-shadow: 3px 3px 0 #e0245e; }
+html[data-diseno="pixel-01"] .ganaste__palabra { font-size: clamp(1.2rem, 6vw, 1.6rem); letter-spacing: .04em; }
+html[data-diseno="pixel-01"] .ganaste__letra { animation: g-letra-escribir .01s steps(1) calc(.6s + var(--i) * 90ms) both, px-parpadeo .8s steps(1) calc(1.8s) 4; }
+html[data-diseno="pixel-01"] .ganaste__ilus { image-rendering: pixelated; animation: px-subir .9s steps(6) both, px-rebote 1s steps(2) .9s infinite; }
+html[data-diseno="pixel-01"] .ganaste__p { top: 45%; left: 50%; animation: g-p-estallar var(--t) steps(8) calc(var(--d) * .6) both; }

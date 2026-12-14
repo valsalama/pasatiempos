@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><linearGradient id="l" x1="0" x2="1"><stop offset="0" stop-color="#8a6420"/><stop offset=".35" stop-color="#f1cf6a"/><stop offset=".6" stop-color="#d9a93c"/><stop offset="1" stop-color="#8a6420"/></linearGradient></defs>
+<path d="M52 30 H148 V62 C148 104 126 122 100 122 C74 122 52 104 52 62 Z" fill="url(#l)" stroke="#5e4310" stroke-width="4"/>
+<path d="M52 44 C22 44 22 92 60 96" fill="none" stroke="#b8862b" stroke-width="9"/>
+<path d="M148 44 C178 44 178 92 140 96" fill="none" stroke="#b8862b" stroke-width="9"/>
+<path d="M70 40 C68 80 78 104 94 114" fill="none" stroke="#fff6c8" stroke-opacity=".7" stroke-width="6" stroke-linecap="round"/>
+<rect x="90" y="120" width="20" height="30" fill="#a8792a" stroke="#5e4310" stroke-width="3"/>
+<rect x="64" y="148" width="72" height="16" fill="url(#l)" stroke="#5e4310" stroke-width="3"/>
+<rect x="54" y="162" width="92" height="24" fill="#2f5b37" stroke="#5e4310" stroke-width="3"/>
+<rect x="76" y="168" width="48" height="12" fill="#d9b24a" stroke="#5e4310" stroke-width="2"/>
+<circle cx="100" cy="76" r="20" fill="none" stroke="#7a5714" stroke-width="3"/>
+<text x="100" y="84" font-family="Georgia,serif" font-size="24" font-weight="700" text-anchor="middle" fill="#7a5714">1</text>
+</svg>

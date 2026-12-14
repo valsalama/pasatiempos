@@ -321,31 +321,64 @@
   }
 
   /* ---------- Celebración (ganaste, fin de partida, etc.) ---------- */
-  function crearConfeti(capa) {
-    // Papelitos con los colores de la aldea: tejas, pasto, trigo, pizarra
-    const modelo = { forma: '\u25A0', colores: ['#c0673f', '#6f8f4e', '#d9a441', '#56657a', '#e8d9b8'] };
-    // Cada diseño puede traer sus colores en la variable --confeti (lista separada por comas)
-    const propios = global.getComputedStyle(document.documentElement).getPropertyValue('--confeti').trim();
-    const colores = propios ? propios.split(/\s*,\s*/).filter((c) => /^#[0-9a-f]{3,8}$/i.test(c)) : modelo.colores;
-    if (!colores.length) colores.push(...modelo.colores);
-    for (let k = 0; k < 22; k++) {
-      const s = el('span', { clase: 'confeti', texto: modelo.forma });
-      s.style.setProperty('--x', Math.round(Math.random() * 96) + '%');
-      s.style.setProperty('--d', (Math.random() * 0.9).toFixed(2) + 's');
-      s.style.setProperty('--t', (2.2 + Math.random() * 1.8).toFixed(2) + 's');
-      s.style.setProperty('--c', colores[k % colores.length]);
-      s.style.setProperty('--s', (0.8 + Math.random() * 0.9).toFixed(2));
-      capa.append(s);
+  /* Animación de "ganaste": cada diseño la pinta a su manera con su CSS
+     (.ganaste, .ganaste__ilus, .ganaste__palabra, .ganaste__letra, .ganaste__p, .ganaste__x1..x3).
+     El texto se puede cambiar por diseño con la variable --ganaste-texto. */
+  function crearGanaste(capa) {
+    const estilos = global.getComputedStyle(document.documentElement);
+    let texto = estilos.getPropertyValue('--ganaste-texto').trim().replace(/^["']|["']$/g, '');
+    if (!texto || texto.length > 16) texto = '¡Ganaste!';
+    const propios = estilos.getPropertyValue('--confeti').trim();
+    let colores = propios ? propios.split(/\s*,\s*/).filter((c) => /^#[0-9a-f]{3,8}$/i.test(c)) : [];
+    if (!colores.length) colores = ['#c0673f', '#6f8f4e', '#d9a441', '#56657a', '#e8d9b8'];
+
+    const palabra = el('p', { clase: 'ganaste__palabra' });
+    Array.from(texto).forEach((letra, i) => {
+      const s = el('span', { clase: 'ganaste__letra', texto: letra === ' ' ? '\u00A0' : letra });
+      s.style.setProperty('--i', i);
+      palabra.append(s);
+    });
+    const parts = el('div', { clase: 'ganaste__parts' });
+    for (let k = 0; k < 24; k++) {
+      const p = el('span', { clase: 'ganaste__p' });
+      const ang = (k / 24) * Math.PI * 2 + Math.random() * 0.4;
+      const dist = 90 + Math.random() * 110;
+      p.style.setProperty('--i', k);
+      p.style.setProperty('--x', Math.round(Math.random() * 96) + '%');
+      p.style.setProperty('--y', Math.round(Math.random() * 90) + '%');
+      p.style.setProperty('--dx', Math.round(Math.cos(ang) * dist) + 'px');
+      p.style.setProperty('--dy', Math.round(Math.sin(ang) * dist * 0.75) + 'px');
+      p.style.setProperty('--d', (0.3 + Math.random() * 1.1).toFixed(2) + 's');
+      p.style.setProperty('--t', (1.8 + Math.random() * 1.8).toFixed(2) + 's');
+      p.style.setProperty('--c', colores[k % colores.length]);
+      p.style.setProperty('--s', (0.6 + Math.random() * 0.9).toFixed(2));
+      p.style.setProperty('--r', Math.round(Math.random() * 360) + 'deg');
+      parts.append(p);
     }
+    capa.append(
+      el('div', { clase: 'ganaste__luz' }),
+      el('div', { clase: 'ganaste__x1' }),
+      el('div', { clase: 'ganaste__x2' }),
+      el('div', { clase: 'ganaste__ilus' }),
+      parts,
+      palabra,
+      el('div', { clase: 'ganaste__x3' })
+    );
   }
 
+  /* Al ganar (confeti: true) se muestra solo la animación y los botones; el título queda
+     para lectores de pantalla. En los demás finales (perder, empatar) queda el cartel con texto. */
   function celebrar({ titulo, mensaje = '', detalle = '', botones = null, confeti = true }) {
     const dlg = $('#dlg-celebracion');
+    const gano = !!confeti;
+    dlg.classList.toggle('celeb--ganaste', gano);
     $('#celebracion-titulo').textContent = titulo;
-    $('#celebracion-mensaje').textContent = mensaje;
+    const msj = $('#celebracion-mensaje');
+    msj.textContent = gano ? '' : mensaje;
+    msj.hidden = gano || !mensaje;
     const det = $('#celebracion-detalle');
-    det.textContent = detalle;
-    det.hidden = !detalle;
+    det.textContent = gano ? '' : detalle;
+    det.hidden = gano || !detalle;
 
     const cont = $('#celebracion-botones');
     cont.replaceChildren();
@@ -361,9 +394,11 @@
 
     const capa = $('#celebracion-confeti');
     capa.replaceChildren();
-    if (confeti) crearConfeti(capa);
+    capa.className = gano ? 'ganaste' : 'celebracion__confeti';
 
     abrirDialogo(dlg);
+    // La escena se arma con el diálogo ya abierto, así las animaciones arrancan de cero
+    if (gano) crearGanaste(capa);
     const foco = cont.querySelector('.btn--primario') || cont.firstElementChild;
     if (foco) foco.focus();
   }

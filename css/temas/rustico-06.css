@@ -13,12 +13,12 @@ html[data-diseno="rustico-06"] {
   --oro-bi: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23fff0b8'/><stop offset='.5' stop-color='%23d4a94c'/><stop offset='1' stop-color='%237a5418'/></linearGradient></defs><g transform='rotate(270 30 30)' fill='none' stroke='url(%23g)' stroke-linecap='round'><path d='M3 3H44M3 3V44' stroke-width='3'/><path d='M9 9H34M9 9V34' stroke-width='1.2'/><path d='M9 9c9 1 15 6 15 14c0 5-4 7-7 5c-3-2-1-6 2-5' stroke-width='1.8'/><path d='M9 9c1 9 6 15 14 15c5 0 7-4 5-7c-2-3-6-1-5 2' stroke-width='1.8'/><path d='M44 3c4 0 6 3 4 5M3 44c0 4 3 6 5 4' stroke-width='1.6'/><circle cx='9' cy='9' r='2.6' fill='%23f4d98a' stroke-width='0'/></g></svg>");
   --terciopelo: radial-gradient(120% 90% at 50% 35%, #7a2236 0%, #55142a 55%, #2e0914 100%);
   --hoja: #4a1224;
-  --pagina-color: #4a1224;
-  --pagina-img:
-    var(--tx-grano),
-    var(--tx-grano-claro),
-    radial-gradient(140% 100% at 50% 20%, #6e1d30, #3a0c1a 70%, #22050e);
-  --pagina-tam: 180px 180px, 180px 180px, 100% 100%;
+  --caoba: url("../../img/temas/madera-caoba.webp");
+  --tercio: url("../../img/temas/terciopelo.webp");
+  --nogal: url("../../img/temas/madera-nogal.webp");
+  --pagina-color: #2e1a10;
+  --pagina-img: radial-gradient(130% 100% at 50% 30%, transparent 45%, rgba(10, 3, 2, .65) 100%), var(--nogal);
+  --pagina-tam: 100% 100%, 1024px 512px;
   --sobre-pagina: #f1d996;
   --sobre-pagina-suave: #dcc08a;
 
@@ -40,7 +40,7 @@ html[data-diseno="rustico-06"] {
   --barra: #2c170e;
   --barra-linea: #c9a45c;
   --panel-img: var(--tx-grano);
-  --btn-img: var(--tx-veta), linear-gradient(180deg, #7a4428, #3f2012);
+  --btn-img: linear-gradient(180deg, rgba(255, 200, 160, .14), rgba(0, 0, 0, .3)), var(--caoba);
   --btn-canto: #1f0f07;
   --btn-p-img: linear-gradient(180deg, #f2d98e, #c99a3e 55%, #8a6420);
   --btn-h-fondo: #7a4428;
@@ -57,8 +57,9 @@ html[data-diseno="rustico-06"] {
   --marco-color: #c9a45c;
   --marco-grosor: 3px;
   --pad-marco: 22px;
-  --marco-fondo: #55142a;
-  --marco-capas: var(--oro-ai), var(--oro-ad), var(--oro-bd), var(--oro-bi), var(--tx-grano), var(--tx-grano-claro), var(--terciopelo);
+  --marco-fondo: #f1e5c9;
+  --fuente-titulo: "Playfair Display", Georgia, serif;
+  --marco-capas: var(--oro-ai), var(--oro-ad), var(--oro-bd), var(--oro-bi), var(--tx-grano), var(--tx-grano-claro), radial-gradient(circle at 50% 40%, #f7eed8, #e6d4ae);
   --marco-rep: no-repeat, no-repeat, no-repeat, no-repeat, repeat, repeat, no-repeat;
   --marco-pos: left 2px top 2px, right 2px top 2px, right 2px bottom 2px, left 2px bottom 2px, 0 0, 0 0, 0 0;
   --marco-tam: 44px 44px, 44px 44px, 44px 44px, 44px 44px, 180px 180px, 180px 180px, 100% 100%;
@@ -85,45 +86,126 @@ html[data-diseno="rustico-06"] {
   --confeti: #c9a45c, #f3e8cf, #7a2236, #f1d996, #3b1f12;
 }
 
-html[data-diseno="rustico-06"] :is(.btn, .volver, .btn-icono) { color: #f7e7bd; border-color: #c9a45c; text-shadow: 0 1px 0 rgba(0, 0, 0, .5); }
-html[data-diseno="rustico-06"] .btn--primario { color: #24130d; text-shadow: 0 1px 0 rgba(255, 240, 200, .6); }
-html[data-diseno="rustico-06"] .btn--texto { color: var(--tinta); text-shadow: none; }
-html[data-diseno="rustico-06"] .juego__titulo{ font-family: "Rye", var(--fuente-titulo); font-weight: 400; letter-spacing: .02em; }
-html[data-diseno="rustico-06"] :is(.panel, dialog, .eleccion) { border: 2px solid #c9a45c; box-shadow: 0 0 0 4px #3b1f12, 0 0 0 5px #c9a45c, var(--sombra-dialogo); }
+@font-face { font-family: "Playfair Display"; font-style: normal; font-weight: 400 800; font-display: swap; src: url("../../fonts/playfair-display-latin.woff2") format("woff2"); }
 
-/* Cartas: reparto en arco con un poco de inercia (solo con efectos completos) */
-@keyframes r06-reparto { 0% { transform: translate(-30px, -40px) rotate(-8deg); opacity: 0; } 70% { transform: translate(2px, 2px) rotate(1deg); opacity: 1; } 100% { transform: none; } }
-html[data-diseno="rustico-06"][data-efectos="completos"] :is(.kl__carta, .mem__carta) { animation: r06-reparto .42s cubic-bezier(.2, .8, .3, 1.1) both; }
-
-/* Brillo dorado que recorre las esquinas */
-@keyframes r06-brillo { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.25); } }
-
-/* ---------- Menú: cuadros de terciopelo con marco dorado, como una galería ---------- */
-html[data-diseno="rustico-06"] .md-pieza {
-  color: #f1d996;
-  padding: 20px 12px 0;
-  border: 3px solid #c9a45c;
-  background-image: var(--oro-ai), var(--oro-ad), var(--oro-bd), var(--oro-bi), var(--tx-grano-claro), var(--terciopelo);
-  background-repeat: no-repeat;
-  background-position: left 2px top 2px, right 2px top 2px, right 2px bottom 2px, left 2px bottom 2px, 0 0, 0 0;
-  background-size: 36px 36px, 36px 36px, 36px 36px, 36px 36px, 180px 180px, 100% 100%;
-  box-shadow: 0 0 0 4px #2c170e, 0 0 0 6px #9a7a3a, 0 14px 20px -8px rgba(0, 0, 0, .8);
+html[data-diseno="rustico-06"] .barra {
+  background: linear-gradient(180deg, rgba(0, 0, 0, .2), rgba(0, 0, 0, .5)), var(--caoba) 0 0 / 1024px 512px;
+  border-bottom: 3px solid #c9a45c;
+  box-shadow: 0 1px 0 #3b1f12, 0 8px 16px -8px rgba(0, 0, 0, .8);
 }
-html[data-diseno="rustico-06"] .md-pieza__icono { color: #f1d996; filter: drop-shadow(0 0 4px rgba(241, 217, 150, .35)); }
-html[data-diseno="rustico-06"] .md-pieza__nombre { color: #f7e7bd; font-family: "Alegreya SC", var(--fuente); }
-html[data-diseno="rustico-06"] .md-pieza__base {
-  margin: 12px -12px 0;
-  width: calc(100% + 24px);
-  padding: 6px 4px;
-  background-image: var(--tx-veta), linear-gradient(180deg, #7a4428, #3f2012);
-  border-top: 2px solid #c9a45c;
-}
-html[data-diseno="rustico-06"] .md-pieza__estado { color: #e8cf8a; }
-html[data-diseno="rustico-06"][data-efectos="completos"] .md-pieza:hover { animation: r06-brillo 1.2s ease-in-out infinite; }
+html[data-diseno="rustico-06"] .marca__texto { font-family: var(--fuente-titulo); font-weight: 700; color: #f1d996; }
+
+/* El juego: vitrina de caoba con esquineros de filigrana dorada y paño de terciopelo */
 html[data-diseno="rustico-06"] #vista-juego:not([hidden]) {
-  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat;
-  background-position: left 4px top 4px, right 4px top 4px, right 4px bottom 4px, left 4px bottom 4px, 0 0;
-  background-size: 54px 54px, 54px 54px, 54px 54px, 54px 54px, 180px 180px;
-  box-shadow: 0 0 0 6px #3b1f12, 0 0 0 8px #c9a45c, 0 20px 40px -14px rgba(0, 0, 0, .8);
+  color: #f3e2b4;
+  border: 26px solid transparent;
+  border-radius: 6px;
+  background-color: #5a1222;
+  background-image:
+    url("../../img/temas/oro-esquina-1.svg"), url("../../img/temas/oro-esquina-2.svg"), url("../../img/temas/oro-esquina-3.svg"), url("../../img/temas/oro-esquina-4.svg"),
+    url("../../img/temas/oro-floritura-1.svg"), url("../../img/temas/oro-floritura-2.svg"), url("../../img/temas/oro-floritura-3.svg"), url("../../img/temas/oro-floritura-4.svg"),
+    radial-gradient(120% 90% at 50% 35%, rgba(255, 120, 140, .1), rgba(0, 0, 0, .35) 100%), var(--tercio),
+    linear-gradient(180deg, rgba(255, 210, 170, .25), transparent 15%, transparent 85%, rgba(0, 0, 0, .45)), var(--caoba);
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat, no-repeat, repeat;
+  background-position: left top, right top, right bottom, left bottom, left 10px top 10px, right 10px top 10px, right 10px bottom 10px, left 10px bottom 10px, 0 0, 0 0, 0 0, 0 0;
+  background-size: 88px 88px, 88px 88px, 88px 88px, 88px 88px, 70px 70px, 70px 70px, 70px 70px, 70px 70px, 100% 100%, 512px 512px, 100% 100%, 1024px 512px;
+  background-origin: border-box, border-box, border-box, border-box, padding-box, padding-box, padding-box, padding-box, padding-box, padding-box, border-box, border-box;
+  background-clip: border-box, border-box, border-box, border-box, padding-box, padding-box, padding-box, padding-box, padding-box, padding-box, border-box, border-box;
+  box-shadow: inset 0 0 0 2px #c9a45c, inset 0 0 0 4px #2a0a0e, inset 0 10px 26px rgba(0, 0, 0, .6), 0 0 0 1px #1a0806, 0 24px 40px -16px rgba(0, 0, 0, .9);
 }
-html[data-diseno="rustico-06"] .juego__titulo { color: #5b1a2a; }
+@media (max-width: 520px) {
+  html[data-diseno="rustico-06"] #vista-juego:not([hidden]) { border-width: 14px; background-size: 48px 48px, 48px 48px, 48px 48px, 48px 48px, 44px 44px, 44px 44px, 44px 44px, 44px 44px, 100% 100%, 512px 512px, 100% 100%, 1024px 512px; }
+}
+/* Sobre el terciopelo la tinta es dorada clara; en lo marfil (cartas, tableros, carteles) vuelve la oscura */
+html[data-diseno="rustico-06"] #vista-juego { --tinta: #f3e2b4; --tinta-suave: #e0c48a; --acento: #f1d996; }
+html[data-diseno="rustico-06"] #vista-juego :is([class*="__marco"], .d48__tablero, .mem__tablero, .kl__mesa, .cx__tablero, .sm__tablero, .wd__grilla, .panel, .btn, .volver, .eleccion, input, select, textarea, [class*="__lista"], [class*="__palabra"], [class*="__tecla"], [class*="__ficha"], [class*="__letra"], .an__pista) { --tinta: #24130d; --tinta-suave: #5a3a2c; --acento: #5b1a2a; }
+:where(html[data-diseno="rustico-06"] #vista-juego) :where([class*="__marco"], .d48__tablero, .mem__tablero, .kl__mesa, .cx__tablero, .sm__tablero, .wd__grilla, .panel, .eleccion, [class*="__lista"], [class*="__palabra"], [class*="__ficha"], [class*="__letra"], .an__pista) { color: var(--tinta); }
+html[data-diseno="rustico-06"] #vista-juego :is(.btn--texto, .cru__listas h3) { color: #f3e2b4; }
+html[data-diseno="rustico-06"] #vista-juego .juego__titulo { font-family: var(--fuente-titulo); color: #f1d996; text-shadow: 0 2px 0 rgba(0, 0, 0, .6); }
+
+/* Botones: tablillas de caoba con filete dorado */
+html[data-diseno="rustico-06"] :is(.btn, .volver) {
+  color: #f3dfae;
+  font-family: var(--fuente-titulo);
+  border: 1.5px solid #c9a45c;
+  background-color: #4a1e12;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, .6);
+  box-shadow: inset 0 0 0 2px #2a0f08, inset 0 1px 0 3px rgba(255, 210, 150, .15), 0 3px 0 #1f0f07, 0 6px 10px -4px rgba(0, 0, 0, .6);
+}
+html[data-diseno="rustico-06"] .btn--primario { color: #24130d; text-shadow: 0 1px 0 rgba(255, 245, 210, .6); background-color: #c99a3e; }
+html[data-diseno="rustico-06"] .btn--texto { background: transparent; box-shadow: none; border-color: transparent; }
+html[data-diseno="rustico-06"] :is(.btn, .volver):hover { filter: brightness(1.12); }
+html[data-diseno="rustico-06"] .btn-icono { color: #f1d996; background-image: linear-gradient(180deg, rgba(255, 200, 160, .14), rgba(0, 0, 0, .3)), var(--caoba); background-size: 100% 100%, 1024px 512px; border-color: #c9a45c; }
+html[data-diseno="rustico-06"] :is(.seg, .modos) {
+  background: linear-gradient(rgba(0, 0, 0, .35), rgba(0, 0, 0, .35)), var(--caoba) 0 0 / 1024px 512px;
+  border: 1.5px solid #c9a45c;
+}
+html[data-diseno="rustico-06"] :is(.seg button:not([aria-pressed="true"]), .modos__op:not(.activo)) { color: #e8d3a0; font-family: var(--fuente-titulo); }
+html[data-diseno="rustico-06"] :is(.seg button[aria-pressed="true"], .modos__op.activo) {
+  background: linear-gradient(180deg, rgba(255, 210, 160, .3), rgba(255, 210, 160, .05)), var(--caoba) 0 0 / 1024px 512px;
+  background-color: #7a3a22;
+  color: #fff1c8;
+  font-family: var(--fuente-titulo);
+  box-shadow: inset 0 0 0 1px #e0c070;
+}
+html[data-diseno="rustico-06"] .dato {
+  background: linear-gradient(rgba(0, 0, 0, .45), rgba(0, 0, 0, .45)), var(--caoba) 0 0 / 1024px 512px;
+  background-color: #2a0f08;
+  border: 1.5px solid #c9a45c;
+  color: #f3e2b4;
+}
+html[data-diseno="rustico-06"] .dato__etq { color: #d9bf84; }
+html[data-diseno="rustico-06"] #area-juego :is(.kl__mesa, .d48__tablero) { --marco-capas: var(--oro-ai), var(--oro-ad), var(--oro-bd), var(--oro-bi), var(--tx-grano), var(--tx-grano-claro), var(--terciopelo); background-color: #55142a; color: #f3e2b4; }
+
+/* ---------- Menú: vitrina de caoba con terciopelo y placas doradas ---------- */
+html[data-diseno="rustico-06"] .md {
+  padding: 34px 26px 36px;
+  border: 26px solid transparent;
+  border-radius: 6px;
+  background-color: #5a1222;
+  background-image:
+    url("../../img/temas/oro-esquina-1.svg"), url("../../img/temas/oro-esquina-2.svg"), url("../../img/temas/oro-esquina-3.svg"), url("../../img/temas/oro-esquina-4.svg"),
+    url("../../img/temas/oro-floritura-1.svg"), url("../../img/temas/oro-floritura-2.svg"), url("../../img/temas/oro-floritura-3.svg"), url("../../img/temas/oro-floritura-4.svg"),
+    radial-gradient(120% 90% at 50% 35%, rgba(255, 120, 140, .1), rgba(0, 0, 0, .35) 100%), var(--tercio),
+    linear-gradient(180deg, rgba(255, 210, 170, .25), transparent 15%, transparent 85%, rgba(0, 0, 0, .45)), var(--caoba);
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat, no-repeat, repeat;
+  background-position: left top, right top, right bottom, left bottom, left 10px top 10px, right 10px top 10px, right 10px bottom 10px, left 10px bottom 10px, 0 0, 0 0, 0 0, 0 0;
+  background-size: 88px 88px, 88px 88px, 88px 88px, 88px 88px, 70px 70px, 70px 70px, 70px 70px, 70px 70px, 100% 100%, 512px 512px, 100% 100%, 1024px 512px;
+  background-origin: border-box, border-box, border-box, border-box, padding-box, padding-box, padding-box, padding-box, padding-box, padding-box, border-box, border-box;
+  background-clip: border-box, border-box, border-box, border-box, padding-box, padding-box, padding-box, padding-box, padding-box, padding-box, border-box, border-box;
+  box-shadow: inset 0 0 0 2px #c9a45c, inset 0 0 0 4px #2a0a0e, inset 0 10px 26px rgba(0, 0, 0, .6), 0 0 0 1px #1a0806, 0 24px 40px -16px rgba(0, 0, 0, .9);
+}
+@media (max-width: 520px) {
+  html[data-diseno="rustico-06"] .md { padding: 22px 10px 22px; border-width: 14px; background-size: 48px 48px, 48px 48px, 48px 48px, 48px 48px, 44px 44px, 44px 44px, 44px 44px, 44px 44px, 100% 100%, 512px 512px, 100% 100%, 1024px 512px; }
+}
+html[data-diseno="rustico-06"] .md-pieza {
+  color: #f3dfae;
+  padding: 16px 10px 14px;
+  border: 1.5px solid #c9a45c;
+  border-radius: 4px;
+  background-color: #4a1e12;
+  background-image: linear-gradient(180deg, rgba(255, 200, 160, .16), rgba(0, 0, 0, .32)), var(--caoba);
+  background-size: 100% 100%, 1024px 512px;
+  box-shadow: inset 0 0 0 3px #2a0f08, inset 0 0 0 4px rgba(201, 164, 92, .55), 0 4px 0 #1a0806, 0 12px 16px -6px rgba(0, 0, 0, .75);
+}
+html[data-diseno="rustico-06"] .md__item:nth-child(even) .md-pieza { background-position: 0 0, -300px -120px; }
+html[data-diseno="rustico-06"] .md-pieza__icono { color: #e9c96e; filter: drop-shadow(0 2px 0 rgba(0, 0, 0, .6)); }
+html[data-diseno="rustico-06"] .md-pieza__nombre { font-family: var(--fuente-titulo); color: #f6e6bb; text-shadow: 0 -1px 0 rgba(0, 0, 0, .6); letter-spacing: .01em; }
+html[data-diseno="rustico-06"] .md-pieza__base--vacia { display: none; }
+html[data-diseno="rustico-06"] .md-pieza__estado {
+  display: inline-block;
+  padding: 3px 10px;
+  color: #24130d;
+  background: linear-gradient(180deg, #f2d98e, #c99a3e 60%, #a07a2c);
+  font-style: normal;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .5);
+}
+html[data-diseno="rustico-06"] .md-pieza:hover { transform: translateY(-3px); }
+
+/* ---------- Ganaste ---------- */
+html[data-diseno="rustico-06"] .ganaste__luz { background: radial-gradient(ellipse at 50% 45%, #7a1f30 0 30%, #3e0d18 80%); }
+html[data-diseno="rustico-06"] .ganaste__ilus { background-image: url("../../img/ganaste/rustico-06.svg"); animation: r06-abrir 1s cubic-bezier(.2, .8, .3, 1) both; }
+html[data-diseno="rustico-06"] .ganaste__p { top: var(--y); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 0 L12.5 7.5 L20 10 L12.5 12.5 L10 20 L7.5 12.5 L0 10 L7.5 7.5 Z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 0 L12.5 7.5 L20 10 L12.5 12.5 L10 20 L7.5 12.5 L0 10 L7.5 7.5 Z'/%3E%3C/svg%3E") center / contain no-repeat; background: #f1d996; animation: g-p-titilar var(--t) ease-in-out var(--d) infinite; }
+html[data-diseno="rustico-06"] .ganaste__palabra { color: #e8c76a; text-shadow: 0 2px 0 #2a0810; }
+html[data-diseno="rustico-06"] .ganaste__letra { animation: g-letra-aparecer .7s ease-out calc(.8s + var(--i) * 70ms) both; }
+@keyframes r06-abrir { 0% { transform: perspective(400px) rotateY(80deg) scale(.6); opacity: 0; } 100% { transform: none; opacity: 1; } }

@@ -1,9 +1,9 @@
 /* ==========================================================
    Pasatiempos · temas/clay-05.css
    4.05 Bloques de madera pintada
-   Mesa de pino claro, bloques pintados en rojo, azul, amarillo y verde
-   con canto biselado, bandejas de madera para los tableros y un dado 3D
-   que gira en el fondo del menú. Letra: Fredoka (fonts/).
+   Bandeja de abedul (img/temas/madera-abedul.webp) con borde blanco sobre fondo lavanda,
+   bloques pintados en rojo, azul, amarillo y verde donde se ve la veta bajo la pintura
+   (img/temas/veta-pintada.webp en multiply), cantos biselados y un dado 3D. Letra: Fredoka.
    ========================================================== */
 
 @font-face { font-family: "Fredoka"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../../fonts/fredoka-latin.woff2") format("woff2"); }
@@ -19,9 +19,12 @@ html[data-diseno="clay-05"] {
   --pino: #f3dfb8;     --pino-o: #d9b884;   --pino-borde: #b98d55;
 
   --hoja: #f3dfb8;
-  --pagina-color: #ecd3a3;
-  --pagina-img: var(--tx-pino), linear-gradient(180deg, #f2dcb0, #e6c793);
-  --pagina-tam: 600px 300px, 100% 100%;
+  --pagina-color: #ebe6f5;
+  --pagina-img: radial-gradient(ellipse at 50% 30%, #f7f4fc, #e3dcf1 75%);
+  --pagina-tam: 100% 100%;
+  --abedul: url("../../img/temas/madera-abedul.webp");
+  --veta: url("../../img/temas/veta-pintada.webp");
+  --bisel: inset 3px 4px 5px rgba(255, 255, 255, .5), inset -4px -6px 8px rgba(0, 0, 0, .2);
 
   --superficie: #fff7e6;
   --superficie-2: #f6e6c4;
@@ -113,24 +116,29 @@ html[data-diseno="clay-05"] .marca__texto { font-weight: 700; }
 
 /* ---------- Botones como bloques ---------- */
 html[data-diseno="clay-05"] :is(.btn, .volver) {
-  border: 2px solid var(--pino-borde);
-  background: var(--superficie);
+  border: 0;
+  border-radius: 10px;
+  background: var(--veta) center / 300px, #fff7e6;
+  background-blend-mode: multiply;
   font-weight: 600;
   box-shadow: var(--sombra-btn);
   transition: transform .12s, box-shadow .12s, background-color .15s;
 }
 html[data-diseno="clay-05"] :is(.btn, .volver):hover { box-shadow: var(--sombra-btn-h); transform: var(--btn-h-mov); }
 html[data-diseno="clay-05"] :is(.btn, .volver):active { box-shadow: var(--sombra-btn-a); transform: var(--btn-a-mov); }
-html[data-diseno="clay-05"] .btn--primario { background: var(--c-azul); border-color: var(--c-azul-o); color: #fff; box-shadow: 0 4px 0 var(--c-azul-o); }
-html[data-diseno="clay-05"] .btn--primario:hover { background: #3b8ce6; box-shadow: 0 5px 0 var(--c-azul-o); }
+html[data-diseno="clay-05"] :is(.btn, .volver) { box-shadow: var(--bisel), var(--sombra-btn); }
+html[data-diseno="clay-05"] :is(.btn, .volver):hover { box-shadow: var(--bisel), var(--sombra-btn-h); }
+html[data-diseno="clay-05"] :is(.btn--primario, .btn[aria-pressed="true"]) { background: var(--veta) center / 300px, var(--c-azul); background-blend-mode: multiply; color: #fff; box-shadow: var(--bisel), 0 4px 0 var(--c-azul-o); }
+html[data-diseno="clay-05"] .btn--primario:hover { background: var(--veta) center / 300px, #3b8ce6; background-blend-mode: multiply; box-shadow: var(--bisel), 0 5px 0 var(--c-azul-o); }
 html[data-diseno="clay-05"] .btn--primario:active { box-shadow: 0 1px 0 var(--c-azul-o); }
 
 /* Datos (tiempo, puntos): bloques amarillos */
 html[data-diseno="clay-05"] .dato {
-  background: var(--c-amar);
-  border: 2px solid var(--c-amar-o);
+  background: var(--veta) center / 300px, var(--c-amar);
+  background-blend-mode: multiply;
+  border: 0;
   border-radius: 10px;
-  box-shadow: 0 4px 0 var(--c-amar-o);
+  box-shadow: var(--bisel), 0 4px 0 var(--c-amar-o);
   color: #3a2a18;
 }
 html[data-diseno="clay-05"] .dato :is(.dato__etq, .dato__valor) { color: #3a2a18; }
@@ -140,11 +148,10 @@ html[data-diseno="clay-05"] #vista-juego:not([hidden]) {
   display: block;
   position: relative;
   padding: clamp(14px, 3vw, 30px);
-  border-radius: 18px;
-  background: var(--tx-pino), #f7e5c0;
-  background-size: 600px 300px, auto;
-  border: 3px solid var(--pino-borde);
-  box-shadow: 0 8px 0 #a87a45, 0 26px 40px -24px rgba(70, 40, 10, .6);
+  border-radius: 26px;
+  background: var(--abedul) 0 0 / 1024px 512px, #f0dcb6;
+  border: 12px solid #fff;
+  box-shadow: inset 0 0 0 4px rgba(255, 255, 255, .35), inset 0 6px 12px rgba(120, 80, 30, .3), 0 0 0 1px #ddd6ea, 0 30px 50px -22px rgba(80, 60, 130, .45);
 }
 @media (max-width: 520px) {
   html[data-diseno="clay-05"] #vista-juego:not([hidden]) { padding: 14px 8px; border-radius: 14px; }
@@ -153,11 +160,18 @@ html[data-diseno="clay-05"] #vista-juego:not([hidden]) {
 
 /* Tableros: bandeja con borde de madera más oscura */
 html[data-diseno="clay-05"] #area-juego :is([class*="__marco"], .d48__tablero, .mem__tablero, .kl__mesa, .cx__tablero, .sm__tablero, .wd__grilla) {
-  border: 3px solid #a87a45;
-  border-radius: 14px;
-  background-color: #fff7e6;
-  box-shadow: inset 0 3px 0 rgba(255, 255, 255, .6), var(--sombra-marco);
+  border: 0;
+  border-radius: 16px;
+  background: var(--abedul) 40% 0 / 1024px 512px, #e8cfa4;
+  box-shadow: inset 0 0 0 2px rgba(150, 105, 55, .35), inset 3px 5px 10px rgba(110, 70, 25, .45), 0 2px 0 rgba(255, 255, 255, .7);
 }
+/* Casillas del sudoku: bloquecitos de madera; las dadas, pintadas de colores */
+html[data-diseno="clay-05"] #area-juego .sdk__celda { box-shadow: inset 2px 3px 3px rgba(255, 255, 255, .55), inset -2px -3px 4px rgba(120, 80, 30, .25); }
+html[data-diseno="clay-05"] #area-juego .sdk__celda.dada:not(.sel, .igual, .par, .mal) { background: var(--veta) center / 200px, var(--cb, #f8a49c); background-blend-mode: multiply; color: #2a1d10; }
+html[data-diseno="clay-05"] #area-juego .sdk__celda.dada:nth-child(4n+1) { --cb: #f5a19a; }
+html[data-diseno="clay-05"] #area-juego .sdk__celda.dada:nth-child(4n+2) { --cb: #8fc0f0; }
+html[data-diseno="clay-05"] #area-juego .sdk__celda.dada:nth-child(4n+3) { --cb: #f9d97a; }
+html[data-diseno="clay-05"] #area-juego .sdk__celda.dada:nth-child(4n) { --cb: #93d4a2; }
 html[data-diseno="clay-05"] #area-juego .d48__tablero { background-color: var(--d48-fondo); }
 /* Fichas de 2048 como bloques pintados con canto */
 html[data-diseno="clay-05"] #area-juego .d48__ficha { box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .18), inset 0 2px 0 rgba(255, 255, 255, .35); font-family: var(--fuente); }
@@ -171,21 +185,25 @@ html[data-diseno="clay-05"] .md__item:nth-child(4n + 4) { --bq: var(--c-verde); 
 
 html[data-diseno="clay-05"] .md-pieza {
   padding: 14px 12px 12px;
-  border-radius: 14px;
-  background: var(--bq);
+  border-radius: 16px;
+  background: var(--veta) var(--vx, 0) 0 / 420px, var(--bq);
+  background-blend-mode: multiply;
   color: var(--bq-t);
-  border: 2px solid var(--bq-o);
-  box-shadow: inset 0 3px 0 rgba(255, 255, 255, .3), inset 0 -3px 0 rgba(0, 0, 0, .12), 0 6px 0 var(--bq-o), 0 16px 22px -14px rgba(60, 35, 10, .6);
+  border: 0;
+  box-shadow: var(--bisel), 0 6px 0 var(--bq-o), 0 16px 22px -14px rgba(60, 35, 10, .6);
   transition: transform .18s cubic-bezier(.3, 1.6, .5, 1), box-shadow .18s;
 }
-html[data-diseno="clay-05"] .md-pieza:hover { transform: translateY(-4px) rotate(-1deg); box-shadow: inset 0 3px 0 rgba(255, 255, 255, .3), inset 0 -3px 0 rgba(0, 0, 0, .12), 0 10px 0 var(--bq-o), 0 22px 26px -14px rgba(60, 35, 10, .6); }
-html[data-diseno="clay-05"] .md-pieza:active { transform: translateY(4px); box-shadow: inset 0 3px 0 rgba(255, 255, 255, .3), 0 2px 0 var(--bq-o); }
+html[data-diseno="clay-05"] .md-pieza:hover { transform: translateY(-4px) rotate(-1deg); box-shadow: var(--bisel), 0 10px 0 var(--bq-o), 0 22px 26px -14px rgba(60, 35, 10, .6); }
+html[data-diseno="clay-05"] .md-pieza:active { transform: translateY(4px); box-shadow: var(--bisel), 0 2px 0 var(--bq-o); }
+html[data-diseno="clay-05"] .md__item:nth-child(3n+1) { --vx: -130px; }
+html[data-diseno="clay-05"] .md__item:nth-child(3n+2) { --vx: -260px; }
 html[data-diseno="clay-05"] .md-pieza__tapa { display: flex; justify-content: flex-start; }
 html[data-diseno="clay-05"] .md-pieza__pantalla {
   width: 78px; height: 78px; margin: 2px auto 10px;
-  border-radius: 12px;
-  background: #fff7e6;
-  box-shadow: inset 0 -3px 0 rgba(120, 80, 30, .25), 0 3px 0 rgba(0, 0, 0, .15);
+  border-radius: 14px;
+  background: var(--veta) 30% 0 / 260px, #fff7e6;
+  background-blend-mode: multiply;
+  box-shadow: var(--bisel), 0 4px 0 rgba(0, 0, 0, .18);
 }
 html[data-diseno="clay-05"] .md-pieza__icono { color: var(--bq-o); }
 html[data-diseno="clay-05"] .md-pieza__icono svg { stroke-width: 2.2; }
@@ -194,8 +212,7 @@ html[data-diseno="clay-05"] .md-pieza__nombre {
   width: 100%;
   padding: 6px 6px;
   border-radius: 8px;
-  background: var(--tx-pino), var(--pino);
-  background-size: 300px 150px, auto;
+  background: var(--abedul) 0 0 / 512px 256px, var(--pino);
   color: #3a2a18;
   font: 600 .95rem/1.2 var(--fuente);
   box-shadow: inset 0 -2px 0 var(--pino-o);
@@ -203,6 +220,19 @@ html[data-diseno="clay-05"] .md-pieza__nombre {
 html[data-diseno="clay-05"] .md-pieza__base { margin-top: auto; padding-top: 8px; }
 html[data-diseno="clay-05"] .md-pieza__estado { font: 600 .74rem var(--fuente); letter-spacing: .08em; text-transform: uppercase; color: var(--bq-t); }
 html[data-diseno="clay-05"] .md-pieza--pronto { filter: saturate(.35); opacity: .75; }
+
+/* El menú es una bandeja de abedul con borde blanco */
+html[data-diseno="clay-05"] .md__lista {
+  position: relative;
+  max-width: 1040px;
+  margin-inline: auto;
+  padding: clamp(18px, 3vw, 34px);
+  border: 12px solid #fff;
+  border-radius: 30px;
+  background: var(--abedul) 0 0 / 1024px 512px, #f0dcb6;
+  box-shadow: inset 0 6px 14px rgba(120, 80, 30, .3), 0 0 0 1px #ddd6ea, 0 30px 50px -22px rgba(80, 60, 130, .45);
+}
+@media (max-width: 520px) { html[data-diseno="clay-05"] .md__lista { padding: 14px 10px; border-width: 8px; border-radius: 20px; } }
 
 /* Los bloques caen en su lugar con un rebote al abrir el menú */
 @keyframes c05-cae { 0% { opacity: 0; transform: translateY(-40px); } 60% { opacity: 1; transform: translateY(6px); } 80% { transform: translateY(-2px); } 100% { transform: none; } }
@@ -214,14 +244,14 @@ html[data-diseno="clay-05"][data-efectos="completos"] .md__item { animation: c05
 }
 
 /* ---------- Escena: bloques sueltos y un dado 3D ---------- */
-html[data-diseno="clay-05"] .md__e { width: 70px; height: 70px; border-radius: 12px; opacity: .9;
-  box-shadow: inset 0 4px 0 rgba(255, 255, 255, .3), inset 0 -5px 0 rgba(0, 0, 0, .15), 0 14px 20px -12px rgba(60, 35, 10, .6); }
-html[data-diseno="clay-05"] .md__e1 { left: 2vw; top: 18vh; background: var(--c-rojo); rotate: -12deg; }
-html[data-diseno="clay-05"] .md__e2 { left: 4vw; top: 62vh; background: var(--c-verde); rotate: 9deg; width: 56px; height: 56px; }
-html[data-diseno="clay-05"] .md__e3 { right: 3vw; top: 64vh; background: var(--c-amar); rotate: -6deg; }
-html[data-diseno="clay-05"] .md__e4 { right: 6vw; top: 14vh; background: var(--c-azul); rotate: 14deg; width: 52px; height: 52px; }
-html[data-diseno="clay-05"] .md__e5 { left: 8vw; top: 40vh; background: var(--c-azul); width: 40px; height: 40px; border-radius: 50%; }
-html[data-diseno="clay-05"] .md__e6 { right: 2vw; top: 88vh; background: var(--c-rojo); width: 44px; height: 44px; border-radius: 50%; }
+html[data-diseno="clay-05"] .md__e { width: 70px; height: 70px; border-radius: 14px; background-image: var(--veta); background-size: 200px; background-blend-mode: multiply;
+  box-shadow: var(--bisel), 0 14px 20px -12px rgba(60, 35, 10, .5); }
+html[data-diseno="clay-05"] .md__e1 { left: 2vw; top: 18vh; background-color: var(--c-rojo); rotate: -12deg; }
+html[data-diseno="clay-05"] .md__e2 { left: 4vw; top: 62vh; background-color: var(--c-verde); rotate: 9deg; width: 56px; height: 56px; }
+html[data-diseno="clay-05"] .md__e3 { right: 3vw; top: 64vh; background-color: var(--c-amar); rotate: -6deg; }
+html[data-diseno="clay-05"] .md__e4 { right: 6vw; top: 14vh; background-color: var(--c-azul); rotate: 14deg; width: 52px; height: 52px; }
+html[data-diseno="clay-05"] .md__e5 { left: 8vw; top: 40vh; background-color: var(--c-azul); width: 40px; height: 40px; border-radius: 50%; }
+html[data-diseno="clay-05"] .md__e6 { right: 2vw; top: 88vh; background-color: var(--c-rojo); width: 44px; height: 44px; border-radius: 50%; }
 
 html[data-diseno="clay-05"] .md__dado {
   --lado: 64px;
@@ -266,3 +296,17 @@ html[data-diseno="clay-05"] .md__cara4 { transform: rotateX(-90deg) translateZ(c
 @media (prefers-reduced-motion: reduce) {
   html[data-diseno="clay-05"] :is(.md__item, .md__dado) { animation: none !important; }
 }
+
+/* ---------- Ganaste ---------- */
+html[data-diseno="clay-05"] .ganaste__luz { background: radial-gradient(circle at 50% 50%, #fff7e6 0 45%, #f4e3c3 90%); }
+html[data-diseno="clay-05"] .ganaste__ilus { background-image: url("../../img/ganaste/clay-05.svg"); animation: cl5-caer .8s cubic-bezier(.3, 1.4, .5, 1) both; }
+html[data-diseno="clay-05"] .ganaste__p { border-radius: 3px; animation: g-p-caer var(--t) cubic-bezier(.5, 0, .8, .6) var(--d) 2 both; }
+html[data-diseno="clay-05"] .ganaste__palabra { color: #fff; font-weight: 700; }
+html[data-diseno="clay-05"] .ganaste__letra { padding: 0 .06em; text-shadow: 0 3px 0 rgba(0, 0, 0, .35); animation: cl5-letra .7s cubic-bezier(.3, 1.6, .5, 1) calc(.5s + var(--i) * 70ms) both; }
+html[data-diseno="clay-05"] .ganaste__letra:nth-child(4n+1) { color: #e8453c; }
+html[data-diseno="clay-05"] .ganaste__letra:nth-child(4n+2) { color: #2f7fd8; }
+html[data-diseno="clay-05"] .ganaste__letra:nth-child(4n+3) { color: #f5a81e; }
+html[data-diseno="clay-05"] .ganaste__letra:nth-child(4n) { color: #3aa655; }
+@keyframes cl5-caer { 0% { transform: translateY(-160%); } 100% { transform: none; } }
+@keyframes cl5-letra { 0% { transform: translateY(-200%) rotate(-20deg); opacity: 0; } 100% { transform: none; opacity: 1; } }
+html[data-diseno="clay-05"] #area-juego .cr__res { color: #1f5ea6; }

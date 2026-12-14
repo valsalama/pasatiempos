@@ -292,18 +292,133 @@ dialog::backdrop { background: var(--velo); }
 .celebracion__botones { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 24px; }
 .celebracion__confeti { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 
-.confeti {
+/* ---------- Animación de "ganaste" ----------
+   La arma js/app.js (crearGanaste). Acá va la de la aldea; cada diseño pisa estas reglas en su CSS.
+   Piezas: .ganaste__luz (fondo), .ganaste__x1/.ganaste__x2 (adornos de atrás), .ganaste__ilus (dibujo),
+   .ganaste__p (24 partículas con --x --y --dx --dy --d --t --c --s --r), .ganaste__palabra con
+   .ganaste__letra (--i = posición) y .ganaste__x3 (adorno de adelante). */
+dialog.celeb--ganaste { width: min(440px, calc(100% - 24px)); }
+.celeb--ganaste .celebracion { padding: 0 0 22px; }
+.celeb--ganaste .celebracion h2 {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.celeb--ganaste .celebracion__botones { margin-top: 6px; padding: 0 18px; }
+
+.ganaste {
+  --g-alto: 250px;
+  position: relative;
+  height: var(--g-alto);
+  overflow: hidden;
+  pointer-events: none;
+  isolation: isolate;
+}
+.ganaste > div, .ganaste .ganaste__palabra { position: absolute; }
+.ganaste__luz { inset: 0; z-index: -1; }
+.ganaste__x1, .ganaste__x2, .ganaste__x3 { display: none; }
+.ganaste__ilus {
+  left: 50%; top: 18px;
+  width: 140px; height: 140px;
+  margin-left: -70px;
+  background: center / contain no-repeat;
+}
+.ganaste__parts { inset: 0; }
+.ganaste__p {
   position: absolute;
-  top: -24px;
-  left: var(--x);
-  font-size: calc(1.2rem * var(--s));
-  color: var(--c);
-  animation: caer var(--t) ease-in var(--d) both;
+  left: var(--x); top: -20px;
+  width: calc(12px * var(--s)); height: calc(12px * var(--s));
+  background: var(--c);
+  opacity: 0;
+  animation: g-p-caer var(--t) ease-in var(--d) 2 both;
 }
-@keyframes caer {
-  from { transform: translateY(0) rotate(0deg); opacity: 1; }
-  to { transform: translateY(460px) rotate(300deg); opacity: 0; }
+.ganaste .ganaste__palabra {
+  left: 0; right: 0; bottom: 14px;
+  margin: 0;
+  text-align: center;
+  white-space: nowrap;
+  font-family: var(--fuente-titulo);
+  font-size: clamp(2rem, 9vw, 2.7rem);
+  line-height: 1;
+  color: var(--celeb-titulo);
 }
+.ganaste__letra { display: inline-block; animation: g-letra-saltar .7s cubic-bezier(.2, .8, .3, 1.3) calc(.35s + var(--i) * 55ms) both; }
+
+/* Aldea: cartel de madera con banderín y hojas que caen */
+html:not([data-diseno]) .ganaste__ilus,
+html[data-diseno="clasico"] .ganaste__ilus { background-image: url("../img/ganaste/clasico.svg"); animation: g-ilus-entrar .8s cubic-bezier(.2, .8, .3, 1.25) both, g-ilus-mecer 3s ease-in-out .8s infinite; transform-origin: 50% 100%; }
+html:not([data-diseno]) .ganaste__p,
+html[data-diseno="clasico"] .ganaste__p { border-radius: 0 80% 0 80%; }
+
+/* Movimientos que comparten los diseños */
+@keyframes g-p-caer {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translateY(calc(var(--g-alto) + 40px)) rotate(calc(var(--r) + 260deg)); opacity: .2; }
+}
+@keyframes g-p-estallar {
+  0% { transform: translate(0, 0) scale(.2) rotate(0deg); opacity: 0; }
+  12% { opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) scale(1) rotate(var(--r)); opacity: 0; }
+}
+@keyframes g-p-subir {
+  0% { transform: translateY(0) scale(.6); opacity: 0; }
+  20% { opacity: .9; }
+  100% { transform: translateY(calc(var(--g-alto) * -.7)) scale(1.2); opacity: 0; }
+}
+@keyframes g-p-titilar {
+  0%, 100% { transform: scale(.2) rotate(0deg); opacity: 0; }
+  50% { transform: scale(1) rotate(45deg); opacity: 1; }
+}
+@keyframes g-letra-saltar {
+  0% { transform: translateY(-140%) scale(.6); opacity: 0; }
+  60% { transform: translateY(8%) scale(1.05); opacity: 1; }
+  100% { transform: none; opacity: 1; }
+}
+@keyframes g-letra-sello {
+  0% { transform: scale(3) rotate(-8deg); opacity: 0; }
+  70% { transform: scale(.92) rotate(0deg); opacity: 1; }
+  100% { transform: none; opacity: 1; }
+}
+@keyframes g-letra-aparecer {
+  from { transform: translateY(40%); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes g-letra-escribir {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes g-letra-titilar {
+  0%, 8%, 16%, 30% { opacity: .15; }
+  4%, 12%, 22%, 40%, 100% { opacity: 1; }
+}
+@keyframes g-letra-onda {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10%); }
+}
+@keyframes g-ilus-entrar {
+  0% { transform: scale(.2) rotate(-25deg); opacity: 0; }
+  70% { transform: scale(1.08) rotate(4deg); opacity: 1; }
+  100% { transform: none; opacity: 1; }
+}
+@keyframes g-ilus-mecer {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+@keyframes g-ilus-flotar {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes g-ilus-latir {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+@keyframes g-girar { to { transform: rotate(360deg); } }
+
+/* Efectos livianos: se ve el cuadro final, sin partículas */
+html[data-efectos="bajos"] .ganaste *,
+html[data-efectos="bajos"] .ganaste *::before,
+html[data-efectos="bajos"] .ganaste *::after { animation-duration: .01ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; }
+html[data-efectos="bajos"] .ganaste__p { display: none; }
 
 /* ---------- Aviso emergente ---------- */
 .toast {
@@ -363,7 +478,7 @@ dialog::backdrop { background: var(--velo); }
     animation-duration: .01ms !important;
     animation-delay: 0ms !important;
   }
-  .confeti { display: none; }
+  .ganaste__p { display: none; }
 }
 
 /* ---------- Desafío del día ---------- */

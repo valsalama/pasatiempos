@@ -1,8 +1,8 @@
 /* ==========================================================
    Pasatiempos · temas/zen-08.css
    5.08 Silencio botánico
-   Fondo verde salvia, ramas de trazo fino a los costados que crecen al entrar,
-   tarjeta crema y casillas verdes translúcidas.
+   Fondo verde salvia, ramas botánicas de trazo fino (img/temas/botanica-*.svg) que crecen
+   al entrar, tarjeta crema sobre un paño más claro y casillas verdes.
    ========================================================== */
 
 html[data-diseno="zen-08"] {
@@ -60,26 +60,27 @@ html[data-diseno="zen-08"] {
   --confeti: #6f8f6c, #cfdccb, #f8f7f1, #a9c09b, #3c4a3b;
 }
 
-/* Ramas a los costados, fijas; crecen (se dibujan de abajo hacia arriba) al entrar */
+/* Ramas botánicas de trazo fino: una entra por arriba a la derecha y otra crece abajo a la izquierda */
 html[data-diseno="zen-08"] body::before,
 html[data-diseno="zen-08"] body::after {
   content: "";
   position: fixed;
-  bottom: -10px;
   z-index: -1;
-  width: clamp(90px, 13vw, 200px);
-  aspect-ratio: 160 / 400;
-  background: url("../../img/temas/zen-rama.svg") center bottom / contain no-repeat;
+  background-repeat: no-repeat;
+  background-size: contain;
   pointer-events: none;
-  opacity: .9;
 }
-html[data-diseno="zen-08"] body::before { left: 1vw; }
-html[data-diseno="zen-08"] body::after { right: 1vw; transform: scaleX(-1); }
+html[data-diseno="zen-08"] body::before { top: 40px; right: 0; width: clamp(180px, 28vw, 430px); aspect-ratio: 430 / 380; background-image: url("../../img/temas/botanica-rama-1.svg"); background-position: right top; transform-origin: 100% 0; }
+html[data-diseno="zen-08"] body::after { bottom: -6px; left: 0; width: clamp(120px, 17vw, 260px); aspect-ratio: 260 / 420; background-image: url("../../img/temas/botanica-rama-2.svg"); background-position: left bottom; transform-origin: 0 100%; }
 @keyframes z08-crece { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes z08-baja { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes z08-mece { 0%, 100% { rotate: -1deg; } 50% { rotate: 1deg; } }
-html[data-diseno="zen-08"][data-efectos="completos"] body::before { animation: z08-crece 2.2s ease-out both, z08-mece 8s ease-in-out 2.2s infinite; transform-origin: 50% 100%; }
-html[data-diseno="zen-08"][data-efectos="completos"] body::after { animation: z08-crece 2.6s ease-out .3s both, z08-mece 9s ease-in-out 2.9s infinite; transform-origin: 50% 100%; }
-@media (max-width: 700px) { html[data-diseno="zen-08"] body::before, html[data-diseno="zen-08"] body::after { opacity: .35; } }
+html[data-diseno="zen-08"][data-efectos="completos"] body::before { animation: z08-baja 2.4s ease-out both, z08-mece 9s ease-in-out 2.4s infinite; }
+html[data-diseno="zen-08"][data-efectos="completos"] body::after { animation: z08-crece 2.4s ease-out .3s both, z08-mece 8s ease-in-out 2.7s infinite; }
+@media (max-width: 700px) { html[data-diseno="zen-08"] body::before, html[data-diseno="zen-08"] body::after { opacity: .4; } }
+
+/* La tarjeta del juego: papel claro con sombra suave sobre un paño salvia más claro */
+html[data-diseno="zen-08"] #vista-juego:not([hidden]) { box-shadow: 0 0 0 clamp(10px, 2.4vw, 28px) rgba(236, 242, 233, .55), 0 30px 60px -30px rgba(40, 60, 40, .45); }
 
 /* Casillas negras del crucigrama en verde, como en la hoja */
 html[data-diseno="zen-08"] .md-pieza__icono { color: #4f6a4c; }
@@ -87,15 +88,17 @@ html[data-diseno="zen-08"] .md-pieza__pantalla {
   width: 76px; height: 76px; margin-inline: auto; border-radius: 50%;
   background: radial-gradient(circle, #e7eee2 0 60%, transparent 61%);
 }
-html[data-diseno="zen-08"] .md-pieza__tapa::after {
-  content: "";
-  position: absolute;
-  right: 14px;
-  top: -2px;
-  width: 22px;
-  height: 12px;
-  border-radius: 0 100% 0 100%;
-  border: 1.2px solid #8aa086;
-  background: rgba(207, 220, 203, .5);
-  transform: rotate(-20deg);
-}
+html[data-diseno="zen-08"] .md-pieza { background-image: url("../../img/temas/botanica-ramita.svg"); background-repeat: no-repeat; background-size: 34px; background-position: right 6px top 6px; }
+html[data-diseno="zen-08"] .md__item:nth-child(even) .md-pieza { background-position: left 6px top 6px; }
+
+/* ---------- Ganaste ---------- */
+html[data-diseno="zen-08"] .ganaste__luz { background: #f8f7f1; }
+html[data-diseno="zen-08"] .ganaste__x1, html[data-diseno="zen-08"] .ganaste__x2 { display: block; left: 50%; top: 92px; width: 20px; height: 20px; margin: -10px 0 0 -10px; border: 1.5px solid #9fb398; border-radius: 50%; animation: z08-onda 3.2s ease-out .4s infinite; }
+html[data-diseno="zen-08"] .ganaste__x2 { animation-delay: 2s; }
+html[data-diseno="zen-08"] .ganaste__ilus { background-image: url("../../img/ganaste/zen-08.svg"); animation: z08-brote 1.6s ease-out both; transform-origin: 50% 100%; }
+html[data-diseno="zen-08"] .ganaste__p { -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M2 18 C2 8 8 2 18 2 C18 12 12 18 2 18 Z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M2 18 C2 8 8 2 18 2 C18 12 12 18 2 18 Z'/%3E%3C/svg%3E") center / contain no-repeat; }
+html[data-diseno="zen-08"] .ganaste__p:nth-child(n+7) { display: none; }
+html[data-diseno="zen-08"] .ganaste__palabra { color: #3c4a3b; font-weight: 400; letter-spacing: .08em; }
+html[data-diseno="zen-08"] .ganaste__letra { animation: g-letra-aparecer 1.2s ease-out calc(1s + var(--i) * 110ms) both; }
+@keyframes z08-onda { from { transform: scale(1); opacity: .8; } to { transform: scale(14); opacity: 0; } }
+@keyframes z08-brote { from { transform: scale(.6); opacity: 0; } to { transform: none; opacity: 1; } }

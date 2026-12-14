@@ -1,31 +1,33 @@
 /* ==========================================================
    Pasatiempos · temas/cozy-04-10.css
    3.04 Librería y rincón de lectura + 3.10 Diario de viaje vintage
-   Escritorio de madera, cada juego sobre un libro abierto con cintas de marcador,
-   papel envejecido, sellos postales y matasellos, pila de libros y hoja seca.
-   El menú es una colección de estampillas.
+   Escritorio de madera (img/temas/madera-escritorio.webp); cada juego sobre un libro abierto
+   con tapa de cuero, cintas de marcador y pliegue central; efemérides de viaje en acuarela
+   (img/temas/diario-*.svg: libros, estampillas, matasellos, boleto, rama seca).
+   El menú es una colección de estampillas sobre el escritorio.
    ========================================================== */
 
 html[data-diseno="cozy-04-10"] {
   color-scheme: light;
   --hoja: #4f3424;
   --pagina-color: #5a3b28;
-  --pagina-img: radial-gradient(ellipse at 30% 10%, rgba(255, 210, 150, .25), transparent 55%), var(--tx-veta), linear-gradient(180deg, #654330, #3f281a);
-  --pagina-tam: 100% 100%, 520px 260px, 100% 100%;
+  --pagina-img: radial-gradient(ellipse at 30% 0, rgba(255, 220, 160, .35), transparent 60%), radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(30, 15, 5, .45)), url("../../img/temas/madera-escritorio.webp");
+  --pagina-tam: 100% 100%, 100% 100%, 1024px 512px;
   --sobre-pagina: #f8ead0;
   --sobre-pagina-suave: #e3cfa9;
 
-  --vista-fondo: #f1e4c6;
-  --vista-radio: 4px;
+  --vista-fondo: #f3e7cb;
+  --vista-grosor: 5px;
+  --vista-borde: #e6d5ae;
+  --vista-radio: 6px;
   --vista-img:
-    linear-gradient(90deg, transparent calc(50% - 26px), rgba(90, 60, 30, .18) calc(50% - 4px), rgba(60, 40, 20, .35) 50%, rgba(90, 60, 30, .18) calc(50% + 4px), transparent calc(50% + 26px)),
-    url("../../img/temas/cozy-matasellos.svg"),
+    linear-gradient(90deg, rgba(120, 80, 40, .28), transparent 5%, transparent calc(50% - 40px), rgba(110, 75, 40, .16) calc(50% - 8px), rgba(70, 45, 20, .38) 50%, rgba(110, 75, 40, .16) calc(50% + 8px), transparent calc(50% + 40px), transparent 95%, rgba(120, 80, 40, .28)),
     var(--tx-manchas),
     var(--tx-papel);
-  --vista-tam: 100% 100%, 150px auto, 700px 700px, 220px 220px;
-  --vista-rep: no-repeat, no-repeat, repeat, repeat;
-  --vista-pos: 0 0, right 18px bottom 14px, 0 0, 0 0;
-  --vista-sombra: 0 0 0 1px #a8875a, 6px 0 0 -1px #e6d6b3, 6px 0 0 0 #a8875a, -6px 0 0 -1px #e6d6b3, -6px 0 0 0 #a8875a, 0 28px 50px -18px rgba(20, 10, 4, .8);
+  --vista-tam: 100% 100%, 700px 700px, 220px 220px;
+  --vista-rep: no-repeat, repeat, repeat;
+  --vista-pos: 0 0, 0 0, 0 0;
+  --vista-sombra: 0 0 0 1px #a8875a, 0 0 0 15px #6e3f26, 0 0 0 17px #47261a, 0 34px 50px -16px rgba(15, 8, 2, .85);
 
   --superficie: #faf2df;
   --superficie-2: #ecdcb8;
@@ -79,56 +81,102 @@ html[data-diseno="cozy-04-10"] {
   --pieza-fondo: #faf2df;
 }
 
-/* Cintas de marcador que cuelgan del libro */
-html[data-diseno="cozy-04-10"] #vista-juego:not([hidden])::before,
+/* Cintas de marcador que cuelgan sobre el libro */
+html[data-diseno="cozy-04-10"] #vista-juego:not([hidden]) { margin-top: 18px; }
+html[data-diseno="cozy-04-10"] #vista-juego:not([hidden])::before {
+  content: "";
+  position: absolute;
+  top: -22px;
+  left: 12%;
+  width: 70px;
+  height: 64px;
+  background:
+    linear-gradient(#5f8a8a, #5f8a8a) 0 0 / 15px 100% no-repeat,
+    linear-gradient(#b0554a, #b0554a) 24px 0 / 15px 82% no-repeat;
+  -webkit-mask: linear-gradient(#000, #000) 0 0 / 100% calc(100% - 8px) no-repeat, conic-gradient(from 135deg at 7.5px 100%, transparent 90deg, #000 0) 0 100% / 24px 8px repeat-x;
+  mask: linear-gradient(#000, #000) 0 0 / 100% calc(100% - 8px) no-repeat, conic-gradient(from 135deg at 7.5px 100%, transparent 90deg, #000 0) 0 100% / 24px 8px repeat-x;
+  pointer-events: none;
+}
 html[data-diseno="cozy-04-10"] #vista-juego:not([hidden])::after {
   content: "";
   position: absolute;
-  top: -6px;
-  width: 16px;
-  height: 64px;
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
+  top: -22px;
+  right: 14%;
+  width: 40px;
+  height: 56px;
+  background: linear-gradient(90deg, #d9a840 0 15px, transparent 15px 24px, #c98a4a 24px 39px);
   pointer-events: none;
 }
-html[data-diseno="cozy-04-10"] #vista-juego:not([hidden])::before { left: calc(50% - 70px); background: #7a2e2a; }
-html[data-diseno="cozy-04-10"] #vista-juego:not([hidden])::after { left: calc(50% + 50px); height: 48px; background: #2f4a6a; }
+/* Efemérides pegadas en las páginas (solo en pantallas anchas) */
+@media (min-width: 1000px) {
+  html[data-diseno="cozy-04-10"] #vista-juego:not([hidden]) {
+    padding-bottom: 130px;
+    background-image: url("../../img/temas/diario-rama.svg"), url("../../img/temas/diario-matasellos.svg"), url("../../img/temas/diario-estampilla-2.svg"), var(--vista-img);
+    background-size: auto 150px, 190px auto, 70px auto, var(--vista-tam);
+    background-repeat: no-repeat, no-repeat, no-repeat, var(--vista-rep);
+    background-position: left 26px bottom -10px, right 110px bottom 22px, right 28px bottom 18px, var(--vista-pos);
+  }
+}
+@media (max-width: 520px) {
+  html[data-diseno="cozy-04-10"] #vista-juego:not([hidden]) { --vista-sombra: 0 0 0 1px #a8875a, 0 0 0 6px #6e3f26, 0 20px 30px -14px rgba(15, 8, 2, .8); }
+  html[data-diseno="cozy-04-10"] #vista-juego:not([hidden])::before { top: -12px; height: 44px; }
+  html[data-diseno="cozy-04-10"] #vista-juego:not([hidden])::after { top: -12px; height: 38px; }
+}
 
 html[data-diseno="cozy-04-10"] .barra { border-bottom: 3px solid #b8913f; }
-html[data-diseno="cozy-04-10"] :is(.btn, .volver) { background: #faf2df; border-color: #a8875a; }
-html[data-diseno="cozy-04-10"] .btn--primario { background: #7a2e2a; border-color: #5a1e1a; color: #fbecc8; box-shadow: inset 0 0 0 2px rgba(232, 200, 120, .5), var(--sombra-btn); }
-/* Datos como boletos de tren (borde troquelado) */
+html[data-diseno="cozy-04-10"] .juego__titulo { font-family: "Caveat", var(--fuente); font-style: normal; font-size: clamp(1.9rem, 5vw, 2.5rem); color: #3a2a1e; }
+html[data-diseno="cozy-04-10"] .juego__cab { padding-bottom: 8px; border-bottom: 1px solid rgba(80, 100, 130, .3); }
+/* Botones como teclas de máquina de escribir / fichas de papel */
+html[data-diseno="cozy-04-10"] :is(.btn, .volver) { border-radius: 4px; background: #faf2df; border-color: #a8875a; box-shadow: inset 0 -3px 0 #e3d0a8, 0 2px 4px -2px rgba(40, 20, 5, .5); }
+html[data-diseno="cozy-04-10"] :is(.btn--primario, .btn[aria-pressed="true"]) { background: #7a2e2a; border-color: #5a1e1a; color: #fbecc8; box-shadow: inset 0 0 0 2px rgba(232, 200, 120, .45), 0 2px 4px -2px rgba(40, 20, 5, .5); }
+html[data-diseno="cozy-04-10"] :is(.seg, .modos) { border-radius: 6px; background: rgba(233, 220, 190, .85); }
+/* Datos como boletos (borde troquelado) */
 html[data-diseno="cozy-04-10"] .dato {
   border: 1px dashed #8a6a44;
-  background: #f6e9c9;
+  border-radius: 0;
+  background: #f1dfb4;
   -webkit-mask: radial-gradient(6px at 0 50%, transparent 98%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(6px at 100% 50%, transparent 98%, #000) 100% 0 / 51% 100% no-repeat;
   mask: radial-gradient(6px at 0 50%, transparent 98%, #000) 0 0 / 51% 100% no-repeat, radial-gradient(6px at 100% 50%, transparent 98%, #000) 100% 0 / 51% 100% no-repeat;
 }
-html[data-diseno="cozy-04-10"] .juego__titulo { font-family: "Caveat", var(--fuente); font-style: normal; font-size: clamp(1.8rem, 5vw, 2.4rem); }
+html[data-diseno="cozy-04-10"] .dato__valor { color: #7a2e2a; }
 
-/* ---------- Menú: estampillas con borde troquelado ---------- */
+/* ---------- Menú: estampillas con borde troquelado sobre el escritorio ---------- */
 html[data-diseno="cozy-04-10"] .md__lista { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
 html[data-diseno="cozy-04-10"] .md-pieza {
   padding: 16px 14px 14px;
   border-radius: 0;
   background-color: #fbf3e0;
+  background-image: var(--tx-papel);
   -webkit-mask: radial-gradient(circle 5px at 50% 50%, transparent 96%, #000) -5px -5px / 13px 13px round, linear-gradient(#000, #000) 6px 6px / calc(100% - 12px) calc(100% - 12px) no-repeat;
   mask: radial-gradient(circle 5px at 50% 50%, transparent 96%, #000) -5px -5px / 13px 13px round, linear-gradient(#000, #000) 6px 6px / calc(100% - 12px) calc(100% - 12px) no-repeat;
-  filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .4));
+  filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .45));
   box-shadow: none;
 }
 html[data-diseno="cozy-04-10"] .md-pieza__tapa { display: none; }
 html[data-diseno="cozy-04-10"] .md-pieza__pantalla {
   aspect-ratio: 5 / 4;
   margin: 0 0 8px;
-  background: var(--estampa, #cfe0e4);
+  background: linear-gradient(transparent 62%, rgba(255, 255, 255, .25) 62% 64%, transparent 64%), var(--estampa, #bcd4d6);
   box-shadow: inset 0 0 0 4px #fbf3e0, inset 0 0 0 5px rgba(90, 60, 30, .35);
 }
-html[data-diseno="cozy-04-10"] .md__item:nth-child(4n+2) .md-pieza { --estampa: #f0d6c4; }
-html[data-diseno="cozy-04-10"] .md__item:nth-child(4n+3) .md-pieza { --estampa: #dfe6c8; }
-html[data-diseno="cozy-04-10"] .md__item:nth-child(4n) .md-pieza { --estampa: #e6d8ea; }
+html[data-diseno="cozy-04-10"] .md-pieza--curso .md-pieza__pantalla { background: url("../../img/temas/diario-matasellos.svg") 30% 40% / 150% auto no-repeat, var(--estampa, #bcd4d6); }
+html[data-diseno="cozy-04-10"] .md__item:nth-child(4n+2) .md-pieza { --estampa: #ecd3b8; }
+html[data-diseno="cozy-04-10"] .md__item:nth-child(4n+3) .md-pieza { --estampa: #d6e0bc; }
+html[data-diseno="cozy-04-10"] .md__item:nth-child(4n) .md-pieza { --estampa: #e2d2e2; }
 html[data-diseno="cozy-04-10"] .md-pieza__icono { color: #3a2a1e; }
 html[data-diseno="cozy-04-10"] .md-pieza__nombre { font-size: .95rem; }
-html[data-diseno="cozy-04-10"] .md__e1 { left: 1vw; bottom: 2vh; width: clamp(150px, 15vw, 220px); aspect-ratio: 210 / 182; background-image: url("../../img/temas/cozy-libros.svg"); }
-html[data-diseno="cozy-04-10"] .md__e2 { right: 2vw; top: 16vh; width: clamp(80px, 8vw, 120px); aspect-ratio: 120 / 150; background-image: url("../../img/temas/cozy-sello.svg"); transform: rotate(8deg); }
-html[data-diseno="cozy-04-10"] .md__e3 { right: 1vw; bottom: 4vh; width: clamp(70px, 7vw, 110px); aspect-ratio: 120 / 200; background-image: url("../../img/temas/cozy-hoja.svg"); transform: rotate(-24deg); }
-html[data-diseno="cozy-04-10"] .md__e4 { left: 2vw; top: 18vh; width: clamp(120px, 12vw, 180px); aspect-ratio: 180 / 104; background-image: url("../../img/temas/cozy-matasellos.svg"); opacity: .6; }
+html[data-diseno="cozy-04-10"] .md-pieza__estado { color: #7a2e2a; }
+html[data-diseno="cozy-04-10"] .md__e1 { left: 0; bottom: 1vh; width: clamp(150px, 15vw, 230px); aspect-ratio: 230 / 166; background-image: url("../../img/temas/diario-libros.svg"); }
+html[data-diseno="cozy-04-10"] .md__e2 { right: 3vw; top: 14vh; width: clamp(70px, 7vw, 100px); aspect-ratio: 96 / 116; background-image: url("../../img/temas/diario-estampilla.svg"); transform: rotate(8deg); }
+html[data-diseno="cozy-04-10"] .md__e3 { right: 1vw; bottom: 0; width: clamp(160px, 15vw, 230px); aspect-ratio: 230 / 196; background-image: url("../../img/temas/diario-fila.svg"); }
+html[data-diseno="cozy-04-10"] .md__e4 { left: 1vw; top: 16vh; width: clamp(140px, 13vw, 200px); aspect-ratio: 210 / 104; background-image: url("../../img/temas/diario-matasellos.svg"); }
+html[data-diseno="cozy-04-10"] .md__e5 { right: 2vw; top: 44vh; width: clamp(120px, 12vw, 180px); aspect-ratio: 200 / 90; background-image: url("../../img/temas/diario-boleto.svg"); transform: rotate(-9deg); }
+html[data-diseno="cozy-04-10"] .md__e6 { left: 3vw; top: 40vh; width: clamp(70px, 7vw, 110px); aspect-ratio: 150 / 260; background-image: url("../../img/temas/diario-rama.svg"); transform: rotate(-18deg); }
+
+/* ---------- Ganaste ---------- */
+html[data-diseno="cozy-04-10"] .ganaste__luz { background: #f3ead4; background-image: repeating-linear-gradient(0deg, transparent 0 23px, rgba(80, 100, 130, .15) 23px 24px); }
+html[data-diseno="cozy-04-10"] .ganaste__ilus { background-image: url("../../img/ganaste/cozy-04-10.svg"); animation: c410-pegar .7s cubic-bezier(.3, .7, .4, 1.3) .1s both; }
+html[data-diseno="cozy-04-10"] .ganaste__p { -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 2 H13 L17 6 V18 H3 Z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 2 H13 L17 6 V18 H3 Z'/%3E%3C/svg%3E") center / contain no-repeat; }
+html[data-diseno="cozy-04-10"] .ganaste__palabra { font-family: "Caveat", cursive; font-size: clamp(2.6rem, 11vw, 3.3rem); color: #7a2e2a; transform: rotate(-4deg); }
+html[data-diseno="cozy-04-10"] .ganaste__letra { animation: g-letra-sello .4s ease-out calc(.8s + var(--i) * 60ms) both; }
+@keyframes c410-pegar { 0% { transform: rotate(-30deg) scale(1.8); opacity: 0; } 100% { transform: rotate(-6deg); opacity: 1; } }

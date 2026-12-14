@@ -95,7 +95,6 @@ html[data-diseno^="pixel-"] #area-juego :is([class*="__marco"], .d48__tablero, .
 }
 html[data-diseno^="pixel-"] .celebracion h2 { font-size: 1.1rem; line-height: 1.5; color: var(--celeb-titulo); }
 html[data-diseno^="pixel-"][data-efectos="completos"] dialog[open] .celebracion h2 { animation: px-glitch .5s steps(4) 3; }
-html[data-diseno^="pixel-"] .confeti { font-family: var(--fuente); }
 
 /* "INSERT COIN" titilando en el aviso de juego en pausa y en la elección */
 @keyframes px-titila { 50% { opacity: 0; } }
@@ -173,3 +172,8 @@ html[data-diseno^="pixel-"][data-efectos="completos"] .md-pieza--curso .md-pieza
   html[data-diseno^="pixel-"] :is(.btn, .volver) { font-size: .55rem; }
 }
 html[data-diseno^="pixel-"][data-efectos="bajos"] .md-pieza { transition: none; }
+
+/* ---------- Ganaste ---------- */
+@keyframes px-subir { from { transform: translateY(100px); } to { transform: none; } }
+@keyframes px-rebote { 0% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes px-parpadeo { 0% { opacity: 1; } 50% { opacity: 0; } }

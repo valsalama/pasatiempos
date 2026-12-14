@@ -10,12 +10,11 @@ html[data-diseno="neon-07"] {
   --neon2: #ff2d55;
   --hoja: #121214;
   --pagina-color: #141416;
-  /* Ladrillos: juntas horizontales y verticales alternadas, con una luz cenital */
-  --pagina-img:
-    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(57, 255, 136, .16), transparent 70%),
-    radial-gradient(ellipse 120% 80% at 50% 50%, transparent 40%, rgba(0, 0, 0, .6)),
-    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='80'><rect width='180' height='80' fill='%230b0b0c'/><g fill='%23222226'><rect x='2' y='2' width='86' height='36'/><rect x='92' y='2' width='86' height='36' fill='%231d1d21'/><rect x='-43' y='42' width='86' height='36' fill='%231f1f23'/><rect x='47' y='42' width='86' height='36'/><rect x='137' y='42' width='86' height='36' fill='%231f1f23'/></g></svg>");
-  --pagina-tam: 100% 100%, 100% 100%, 180px 80px;
+  /* Callejón: pared de hormigón con grafitis, piso mojado con reflejos (img/temas/callejon-neon.webp) */
+  --pagina-img: radial-gradient(ellipse 120% 80% at 50% 45%, transparent 45%, rgba(0, 0, 0, .55)), url("../../img/temas/callejon-neon.webp");
+  --pagina-tam: 100% 100%, cover;
+  --metal: linear-gradient(180deg, #4a4d53, #2b2d32 50%, #1d1e22);
+  --remaches: radial-gradient(circle at 9px 9px, #8a8e96 0 2.5px, #2a2b30 3.5px, transparent 4.5px), radial-gradient(circle at calc(100% - 9px) 9px, #8a8e96 0 2.5px, #2a2b30 3.5px, transparent 4.5px), radial-gradient(circle at 9px calc(100% - 9px), #8a8e96 0 2.5px, #2a2b30 3.5px, transparent 4.5px), radial-gradient(circle at calc(100% - 9px) calc(100% - 9px), #8a8e96 0 2.5px, #2a2b30 3.5px, transparent 4.5px);
 
   --superficie: #18181c;
   --superficie-2: #222228;
@@ -61,27 +60,44 @@ html[data-diseno="neon-07"] {
   --confeti: #39ff88, #ff2d55, #ffd23f, #3fb8ff, #f1f3f0;
 }
 
-/* Grafiti en la pared y tubos fluorescentes arriba */
-html[data-diseno="neon-07"] .md__e1,
-html[data-diseno="neon-07"] .md__e2 {
-  width: clamp(200px, 26vw, 420px); aspect-ratio: 480 / 260;
-  background: url("../../img/temas/neon-grafiti.svg") center / contain no-repeat;
-  opacity: .75;
+/* Tubos fluorescentes fijos arriba (verde y rosa), el rosa titila */
+html[data-diseno="neon-07"] body::before,
+html[data-diseno="neon-07"] body::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  top: 72px;
+  height: 7px;
+  width: 22vw;
+  border-radius: 4px;
+  pointer-events: none;
 }
-html[data-diseno="neon-07"] .md__e1 { left: -2vw; top: 48vh; transform: rotate(-8deg); }
-html[data-diseno="neon-07"] .md__e2 { right: -3vw; top: 20vh; transform: scaleX(-1) rotate(6deg); }
-html[data-diseno="neon-07"] :is(.md__e3, .md__e4) {
-  top: 64px; height: 6px; width: 22vw; border-radius: 3px;
-  background: #eafff1;
-  box-shadow: 0 0 10px 2px var(--c), 0 0 40px 6px var(--c), 0 20px 80px 10px color-mix(in srgb, var(--c) 35%, transparent);
-}
-html[data-diseno="neon-07"] .md__e3 { --c: #39ff88; left: 8vw; }
-html[data-diseno="neon-07"] .md__e4 { --c: #ff2d55; right: 8vw; background: #ffe6eb; }
+html[data-diseno="neon-07"] body::before { left: 10vw; background: #eafff1; box-shadow: 0 0 10px 2px #39ff88, 0 0 40px 6px #39ff88, 0 30px 120px 30px rgba(57, 255, 136, .22); }
+html[data-diseno="neon-07"] body::after { right: 10vw; background: #ffe6f0; box-shadow: 0 0 10px 2px #ff2d8c, 0 0 40px 6px #ff2d8c, 0 30px 120px 30px rgba(255, 45, 140, .22); }
 @keyframes n07-tubo { 0%, 100% { opacity: 1; } 3% { opacity: .3; } 5% { opacity: 1; } 7% { opacity: .5; } 9% { opacity: 1; } }
-html[data-diseno="neon-07"][data-efectos="completos"] .md__e4 { animation: n07-tubo 6s linear 1s infinite; }
+html[data-diseno="neon-07"][data-efectos="completos"] body::after { animation: n07-tubo 6s linear 1s infinite; }
+@media (max-width: 700px) { html[data-diseno="neon-07"] :is(body::before, body::after) { width: 30vw; top: 64px; } }
 
+/* Paneles de metal atornillados con pantalla oscura */
+html[data-diseno="neon-07"] #vista-juego:not([hidden]) {
+  border: 8px solid transparent;
+  border-radius: 10px;
+  background: linear-gradient(rgba(10, 11, 13, .93), rgba(10, 11, 13, .93)) padding-box, var(--remaches) border-box, var(--metal) border-box;
+  box-shadow: inset 0 0 0 1px #000, 0 0 0 1px #000, 0 30px 60px -20px #000;
+}
 /* Título del juego en letra de grafiti */
 html[data-diseno="neon-07"] .juego__titulo { font-family: "Permanent Marker", var(--fuente-titulo); text-transform: none; letter-spacing: .02em; font-size: clamp(1.4rem, 5vw, 2.2rem); color: #ff2d55; text-shadow: 0 0 6px #ff2d55, 0 0 20px #ff2d55, 3px 3px 0 #0a0a0b; }
 html[data-diseno="neon-07"] .md-pieza__nombre { font-family: "Permanent Marker", var(--fuente); font-weight: 400; font-size: 1rem; text-transform: none; letter-spacing: .02em; }
-html[data-diseno="neon-07"] .md-pieza { border-radius: 4px; background: rgba(12, 12, 14, .86); }
-html[data-diseno="neon-07"] #vista-juego:not([hidden]) { border-radius: 6px; }
+html[data-diseno="neon-07"] .md-pieza {
+  border: 6px solid transparent;
+  border-radius: 8px;
+  background: linear-gradient(rgba(10, 11, 13, .92), rgba(10, 11, 13, .92)) padding-box, var(--remaches) border-box, var(--metal) border-box;
+}
+
+/* ---------- Ganaste ---------- */
+html[data-diseno="neon-07"] .ganaste__luz { background: radial-gradient(circle at 50% 45%, #2a2a2a, #111 75%); }
+html[data-diseno="neon-07"] .ganaste__ilus { background-image: url("../../img/ganaste/neon-07.svg"); animation: g-ilus-entrar .6s cubic-bezier(.2, .8, .3, 1.4) both; }
+html[data-diseno="neon-07"] .ganaste__p { top: 40%; left: 50%; border-radius: 50%; width: calc(9px * var(--s)); height: calc(9px * var(--s)); animation: g-p-estallar var(--t) ease-out calc(var(--d) * .4) both; }
+html[data-diseno="neon-07"] .ganaste__palabra { font-family: "Permanent Marker", cursive; text-transform: none; color: #39ff88; text-shadow: 3px 3px 0 #111, 0 0 18px rgba(57, 255, 136, .6); transform: rotate(-5deg); }
+html[data-diseno="neon-07"] .ganaste__letra { animation: n07-spray .35s ease-out calc(.5s + var(--i) * 70ms) both; }
+@keyframes n07-spray { from { opacity: 0; filter: blur(8px); transform: scale(1.4); } to { opacity: 1; filter: none; transform: none; } }

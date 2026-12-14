@@ -38,7 +38,7 @@
           el('span', { clase: 'md-pieza__icono', html: j.icono })),
         el('span', { clase: 'md-pieza__nombre', texto: j.nombre }),
         // El cartel de abajo solo aparece si hay algo que avisar (partida en curso)
-        el('span', { clase: 'md-pieza__base', attrs: { 'aria-hidden': 'true' } },
+        el('span', { clase: 'md-pieza__base' + (estado ? '' : ' md-pieza__base--vacia'), attrs: { 'aria-hidden': 'true' } },
           estado ? el('span', { clase: 'md-pieza__estado', texto: estado }) : null)
       );
       pieza.style.setProperty('--i', i);

@@ -10,9 +10,9 @@ html[data-diseno="neon-02-10"] {
   --neon2: #4fd8ff;
   --hoja: #090d1f;
   --pagina-color: #090d1f;
-  --pagina-img:
-    linear-gradient(180deg, #05071a 0%, #12183d 55%, #2a1846 70%, #0b0f24 70.2%, #06081a 100%);
-  --pagina-tam: 100% 100%;
+  /* Calle de Neo-Tokyo de noche: carteles de neón, rascacielos al fondo y piso mojado (img/temas/neotokyo.webp) */
+  --pagina-img: radial-gradient(ellipse 110% 80% at 50% 45%, transparent 50%, rgba(3, 4, 14, .6)), url("../../img/temas/neotokyo.webp");
+  --pagina-tam: 100% 100%, cover;
 
   --superficie: #101633;
   --superficie-2: #182046;
@@ -58,22 +58,21 @@ html[data-diseno="neon-02-10"] {
   --confeti: #ff4f9a, #4fd8ff, #ffd84f, #6fff9a, #b07bff;
 }
 
-/* Ciudad al fondo y lluvia por delante (fijas, detrás del contenido) */
-html[data-diseno="neon-02-10"] body::before,
+/* Lluvia por delante del fondo (fija, detrás del contenido) */
 html[data-diseno="neon-02-10"] body::after { content: ""; position: fixed; z-index: -1; pointer-events: none; left: 0; right: 0; }
-html[data-diseno="neon-02-10"] body::before {
-  top: calc(70vh - min(30vw, 420px)); height: min(30vw, 420px);
-  background: url("../../img/temas/neon-ciudad.svg") center bottom / auto 100% repeat-x;
-  opacity: .9;
-}
 html[data-diseno="neon-02-10"] body::after {
   top: 0; bottom: 0;
   background:
-    linear-gradient(180deg, transparent 70%, rgba(255, 79, 154, .12) 72%, rgba(79, 216, 255, .1) 80%, transparent 100%),
     repeating-linear-gradient(104deg, transparent 0 22px, rgba(180, 210, 255, .16) 22px 23px, transparent 23px 61px),
     repeating-linear-gradient(98deg, transparent 0 37px, rgba(180, 210, 255, .1) 37px 38px, transparent 38px 83px);
-  background-size: 100% 100%, 300px 220px, 360px 300px;
+  background-size: 300px 220px, 360px 300px;
 }
-@keyframes n0210-lluvia { from { background-position: 0 0, 0 0, 0 0; } to { background-position: 0 0, -60px 220px, -40px 300px; } }
+@keyframes n0210-lluvia { from { background-position: 0 0, 0 0; } to { background-position: -60px 220px, -40px 300px; } }
 html[data-diseno="neon-02-10"][data-efectos="completos"] body::after { animation: n0210-lluvia .7s linear infinite; }
 
+/* ---------- Ganaste ---------- */
+html[data-diseno="neon-02-10"] .ganaste__luz { background: linear-gradient(#0a0618, #1d0b3a); }
+html[data-diseno="neon-02-10"] .ganaste__ilus { background-image: url("../../img/ganaste/neon-02-10.svg"); animation: g-letra-titilar 1.4s linear .2s both; filter: drop-shadow(0 0 10px #ff2bd6); }
+html[data-diseno="neon-02-10"] .ganaste__p { width: 2px; height: calc(22px * var(--s)); background: rgba(150, 220, 255, .55); animation: g-p-caer calc(var(--t) * .45) linear var(--d) infinite; }
+html[data-diseno="neon-02-10"] .ganaste__palabra { text-transform: uppercase; color: #fff; text-shadow: 0 0 4px #fff, 0 0 12px var(--neon1), 0 0 26px var(--neon1); }
+html[data-diseno="neon-02-10"] .ganaste__letra { animation: g-letra-titilar 1.4s linear calc(.5s + var(--i) * 70ms) both; }

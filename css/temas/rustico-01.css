@@ -1,127 +1,208 @@
 /* ==========================================================
    Pasatiempos · temas/rustico-01.css
    1.01 Carpintería y madera tallada
-   Tablones de nogal oscuro, marcos con tornillos, fichas de arce tipo letras de madera,
-   pestañas de madera clara que se hunden al tocarlas.
+   Mesa de nogal, tablero de roble enmarcado con clavos de hierro,
+   tablillas de arce talladas y fichas de madera tipo letras.
+   Texturas de madera propias en img/temas/madera-*.webp (se repiten sin costura).
    ========================================================== */
 
 html[data-diseno="rustico-01"] {
   color-scheme: light;
+  --clavo: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><defs><radialGradient id='g' cx='35%' cy='30%' r='70%'><stop offset='0' stop-color='%23c9c2b4'/><stop offset='.45' stop-color='%236d665c'/><stop offset='1' stop-color='%23201c18'/></radialGradient></defs><circle cx='10' cy='11' r='8' fill='%23000' opacity='.45'/><circle cx='10' cy='10' r='7.5' fill='url(%23g)'/><circle cx='8' cy='7.5' r='2' fill='%23fff' opacity='.35'/></svg>");
+  --nogal: url("../../img/temas/madera-nogal.webp");
+  --roble: url("../../img/temas/madera-roble.webp");
+  --arce: url("../../img/temas/madera-arce.webp");
   --hoja: #3a2415;
   --pagina-color: #3a2415;
-  --pagina-img:
-    linear-gradient(90deg, rgba(0, 0, 0, .38) 0 2px, transparent 2px 100%),
-    var(--tx-veta),
-    var(--tx-grano),
-    linear-gradient(180deg, #4a2e1a, #2f1d10);
-  --pagina-tam: 190px 100%, 520px 260px, 180px 180px, 100% 100%;
+  --pagina-img: radial-gradient(120% 90% at 50% 30%, transparent 50%, rgba(10, 5, 2, .55) 100%), var(--nogal);
+  --pagina-tam: 100% 100%, 1024px 512px;
   --sobre-pagina: #f3e1bd;
   --sobre-pagina-suave: #d8bf93;
 
-  --vista-borde: #5a3519;
-  --vista-estilo: ridge;
-  --vista-fondo: #d9b885;
-  --vista-img: var(--tornillo), var(--tornillo), var(--tornillo), var(--tornillo), var(--tx-veta-clara), var(--tx-grano);
-  --superficie: #ead2a4;        /* arce claro */
-  --superficie-2: #d9b97f;
+  --superficie: #e2c48f;        /* arce */
+  --superficie-2: #c9a36b;
   --tinta: #2b1a0e;
   --tinta-suave: #5c3f25;
-  --acento: #7b3d18;            /* nogal teñido */
+  --acento: #7b3d18;
   --sobre-acento: #f8e9c9;
-  --lila: #e0912f;
-  --borde: #b88f5a;
-  --contorno: #4a2c17;
-  --velo: rgba(20, 10, 4, .66);
-  --barra: #2d1b0f;
-  --barra-linea: #1c1009;
-  --panel-img: var(--tx-veta-clara), var(--tx-grano);
-  --btn-img: var(--tx-veta-clara), linear-gradient(180deg, #f0dcb3, #d7b47a);
-  --btn-canto: #6e4524;
-  --btn-p-img: var(--tx-veta), linear-gradient(180deg, #9a5528, #6b3414);
-  --btn-h-fondo: #f2dfb9;
-  --btn-p-borde: #3a200e;
-  --btn-p-h-fondo: #8e4a1f;
+  --lila: #f1c25e;
+  --borde: #8a6038;
+  --contorno: #3e2412;
+  --velo: rgba(20, 10, 4, .7);
+  --barra: #24160c;
+  --barra-linea: #120a05;
+  --panel-img: linear-gradient(rgba(255, 240, 210, .25), rgba(255, 240, 210, .25)), var(--arce);
+  --btn-img: linear-gradient(180deg, rgba(255, 238, 205, .38), rgba(120, 70, 30, .12)), var(--arce);
+  --btn-canto: #3a2210;
+  --btn-p-img: linear-gradient(180deg, rgba(255, 210, 160, .18), rgba(0, 0, 0, .28)), var(--roble);
+  --btn-h-fondo: #ecd3a2;
+  --btn-p-borde: #2a170b;
+  --btn-p-h-fondo: #7a4a24;
   --btn-p-h-texto: #fff4dc;
   --sel: #f0d9a8;
-  --sel-fondo: #7b3d18;
-  --sel-texto: #fff4dc;
+  --sel-fondo: #e2c48f;
+  --sel-texto: #2b1a0e;
   --tecla-a-fondo: #7b3d18;
   --tecla-a-texto: #fff4dc;
 
-  --marco-color: #5a3519;
-  --marco-estilo: ridge;
-  --marco-fondo: #8a5a33;
-  --marco-capas: var(--tornillo), var(--tornillo), var(--tornillo), var(--tornillo), var(--tx-veta), var(--tx-grano);
-  --marco-rep: no-repeat, no-repeat, no-repeat, no-repeat, repeat, repeat;
-  --marco-pos: left 2px top 2px, right 2px top 2px, left 2px bottom 2px, right 2px bottom 2px, 0 0, 0 0;
-  --marco-tam: 11px 11px, 11px 11px, 11px 11px, 11px 11px, 520px 260px, 180px 180px;
+  --marco-color: transparent;
+  --marco-grosor: 12px;
+  --marco-fondo: #b88d5c;
+  --marco-capas: var(--clavo), var(--clavo), var(--clavo), var(--clavo), linear-gradient(rgba(255, 232, 195, .42), rgba(255, 232, 195, .3)), var(--roble), linear-gradient(180deg, rgba(255, 220, 170, .18), rgba(0, 0, 0, .35)), var(--nogal);
+  --marco-rep: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat, no-repeat, repeat;
+  --marco-pos: left 1px top 1px, right 1px top 1px, left 1px bottom 1px, right 1px bottom 1px, 0 0, 0 0, 0 0, 0 0;
+  --marco-tam: 11px 11px, 11px 11px, 11px 11px, 11px 11px, 100% 100%, 1024px 512px, 100% 100%, 1024px 512px;
+  --marco-origen: border-box, border-box, border-box, border-box, padding-box, padding-box, border-box, border-box;
+  --marco-clip: border-box, border-box, border-box, border-box, padding-box, padding-box, border-box, border-box;
 
   --acierto-f: #c7d79a;
   --acierto-b: #5f7a2e;
   --acierto-t: #253310;
   --error-fondo: #e9b49a;
   --error-texto: #7a2410;
-  --marcador: #f1c25e;
+  --marcador: #e6c58c;
+  --bloque-bg: #3b2414;
+  --bloque-borde: #24150b;
+  --bloque-op: 1;
   --sobre-marcador: #2b1a0e;
-  --igual: #e3caa0;
-  --par: #dcc093;
-  --oculta-bg: #b88a52;
+  --igual: #d9b883;
+  --par: #d3b07a;
+  --oculta-bg: #a8794a;
   --oculta-sombra: inset 1px 1px 0 rgba(255, 236, 200, .5), inset -2px -2px 0 rgba(60, 30, 10, .35);
-  --d48-fondo: #6b4325;
-  --d48-hueco: rgba(255, 230, 190, .16);
-  --t2: #f1dfba; --t4: #e9cd98; --t8: #ddb173; --t16: #cf9350; --t32: #bb7337; --t64: #a2562a;
-  --t128: #8c6b35; --t256: #725227; --t512: #5b3d1c; --t1024: #452c13; --t2048: #2f1d0c; --tmax: #1d1208;
+  --d48-fondo: #4a2e18;
+  --d48-hueco: rgba(255, 230, 190, .12);
+  --t2: #ecd6ad; --t4: #e2c48f; --t8: #d6ad6c; --t16: #c99350; --t32: #b8783a; --t64: #a05e2a;
+  --t128: #8a5a2e; --t256: #734822; --t512: #5d3919; --t1024: #482b12; --t2048: #2f1d0c; --tmax: #1d1208;
   --tx1: #2b1a0e;
-  --horca: #4a2c17;
-  --soga: #a67b47;
+  --horca: #3e2412;
+  --soga: #c9a36b;
   --pal-1: #a84a24; --pal-2: #3f6382; --pal-3: #5a7a35; --pal-4: #d39a2e; --pal-5: #7a4f78;
   --pal-6: #2f7a72; --pal-7: #c86e2c; --pal-8: #b45f6c; --pal-9: #5a3c22;
   --sopa-h0: 30;
   --sopa-s: 46%;
   --sopa-l: 74%;
-  --confeti: #ead2a4, #c98a4a, #7b3d18, #f1c25e, #5a7a35;
+  --confeti: #e2c48f, #c98a4a, #7b3d18, #f1c25e, #5a7a35;
 }
 
-/* Celdas de letras y números como fichas de madera con bisel */
-html[data-diseno="rustico-01"] :is(.wd__celda, .cru__celda, .an__ficha, .an__slot, .es__letra, .cr__celda, .sdk__celda, .pz__ficha, .pr__casilla) {
-  box-shadow: inset 1px 1px 0 rgba(255, 245, 220, .55), inset -1px -2px 0 rgba(80, 45, 15, .28);
+/* Barra de arriba: un tablón de nogal más oscuro */
+html[data-diseno="rustico-01"] .barra {
+  background: linear-gradient(180deg, rgba(0, 0, 0, .25), rgba(0, 0, 0, .55)), var(--nogal) 0 0 / 1024px 512px;
+  border-bottom: 3px solid #120a05;
+  box-shadow: inset 0 -1px 0 rgba(255, 220, 170, .12), 0 8px 16px -8px rgba(0, 0, 0, .8);
+}
+html[data-diseno="rustico-01"] .btn-icono { color: #2b1a0e; border-color: #3e2412; }
+
+/* El juego va sobre un tablero de roble enmarcado en nogal con clavos */
+html[data-diseno="rustico-01"] #vista-juego:not([hidden]) {
+  color: #f6e6c8;
+  background-color: #6e4626;
+  border: 22px solid transparent;
+  border-radius: 6px;
+  background-image: var(--clavo), var(--clavo), var(--clavo), var(--clavo), linear-gradient(180deg, rgba(255, 225, 180, .08), rgba(0, 0, 0, .18)), var(--roble), linear-gradient(180deg, rgba(255, 220, 170, .3), rgba(255, 220, 170, .08) 10%, transparent 50%, rgba(0, 0, 0, .45)), var(--nogal);
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat, no-repeat, repeat;
+  background-position: left 3px top 3px, right 3px top 3px, left 3px bottom 3px, right 3px bottom 3px, 0 0, 0 0, 0 0, 0 0;
+  background-size: 16px 16px, 16px 16px, 16px 16px, 16px 16px, 100% 100%, 1024px 512px, 100% 100%, 1024px 512px;
+  background-origin: border-box, border-box, border-box, border-box, padding-box, padding-box, border-box, border-box;
+  background-clip: border-box, border-box, border-box, border-box, padding-box, padding-box, border-box, border-box;
+  box-shadow: inset 0 0 0 2px #1c1009, inset 0 6px 18px rgba(0, 0, 0, .55), 0 0 0 1px #1c1009, 0 22px 40px -16px rgba(0, 0, 0, .9);
+}
+@media (max-width: 520px) {
+  html[data-diseno="rustico-01"] #vista-juego:not([hidden]) { border-width: 12px; background-size: 9px 9px, 9px 9px, 9px 9px, 9px 9px, 100% 100%, 1024px 512px, 100% 100%, 1024px 512px; background-position: left 1px top 1px, right 1px top 1px, left 1px bottom 1px, right 1px bottom 1px, 0 0, 0 0, 0 0, 0 0; }
+}
+/* Sobre el roble la tinta es clara; en lo que es arce (fichas, carteles, tablillas) vuelve la oscura */
+html[data-diseno="rustico-01"] #vista-juego { --tinta: #f6e6c8; --tinta-suave: #e2cba4; --acento: #f1c25e; }
+html[data-diseno="rustico-01"] #vista-juego :is([class*="__marco"], .d48__tablero, .mem__tablero, .kl__mesa, .cx__tablero, .sm__tablero, .wd__grilla, .panel, .btn, .volver, .eleccion, input, select, textarea, [class*="__lista"], [class*="__palabra"], [class*="__tecla"], [class*="__ficha"], [class*="__letra"], .an__pista) { --tinta: #2b1a0e; --tinta-suave: #4e3218; --acento: #5e2a0c; }
+:where(html[data-diseno="rustico-01"] #vista-juego) :where([class*="__marco"], .d48__tablero, .mem__tablero, .kl__mesa, .cx__tablero, .sm__tablero, .wd__grilla, .panel, .eleccion, [class*="__lista"], [class*="__palabra"], [class*="__ficha"], [class*="__letra"], .an__pista) { color: var(--tinta); }
+html[data-diseno="rustico-01"] #vista-juego :is(.btn--texto, .cru__listas h3) { color: #f6e6c8; }
+html[data-diseno="rustico-01"] #vista-juego .juego__titulo { color: #f8ead0; text-shadow: 0 2px 0 rgba(0, 0, 0, .6), 0 -1px 0 rgba(0, 0, 0, .3); }
+
+/* Tablillas de arce (botones y pestañas) con el texto quemado */
+html[data-diseno="rustico-01"] :is(.btn, .volver) { border: 1.5px solid #3e2412; text-shadow: 0 1px 0 rgba(255, 238, 205, .55); }
+html[data-diseno="rustico-01"] .btn--primario { color: #f8e9c9; text-shadow: 0 -1px 0 rgba(0, 0, 0, .6); }
+html[data-diseno="rustico-01"] :is(.seg, .modos) {
+  background: linear-gradient(rgba(0, 0, 0, .45), rgba(0, 0, 0, .45)), var(--nogal) 0 0 / 1024px 512px;
+  border: 1.5px solid #1c1009;
+  box-shadow: inset 0 3px 6px rgba(0, 0, 0, .6), 0 1px 0 rgba(255, 220, 170, .2);
+}
+html[data-diseno="rustico-01"] :is(.seg button:not([aria-pressed="true"]), .modos__op:not(.activo)) { color: #eedcba; }
+html[data-diseno="rustico-01"] :is(.seg button[aria-pressed="true"], .modos__op.activo) {
+  background: linear-gradient(180deg, rgba(255, 238, 205, .4), rgba(120, 70, 30, .1)), var(--arce);
+  background-color: #e2c48f;
+  color: #2b1a0e;
+  box-shadow: inset 0 1px 0 rgba(255, 248, 228, .6), 0 2px 0 #3a2210;
+}
+/* Marcadores hundidos en la madera, como el puntaje del modelo */
+html[data-diseno="rustico-01"] .dato {
+  background: linear-gradient(rgba(0, 0, 0, .5), rgba(0, 0, 0, .5)), var(--nogal) 0 0 / 1024px 512px;
+  border: 1.5px solid #1c1009;
+  box-shadow: inset 0 3px 6px rgba(0, 0, 0, .65), 0 1px 0 rgba(255, 220, 170, .2);
+  color: #f6e6c8;
+}
+html[data-diseno="rustico-01"] .dato__etq { color: #d9bf94; }
+
+/* Celdas y letras como fichas de arce con bisel y sombra */
+html[data-diseno="rustico-01"] :is(.wd__celda, .cru__celda, .an__ficha, .an__slot, .es__letra, .cr__celda, .sdk__celda, .pz__ficha, .pr__casilla, .sl__celda) {
+  box-shadow: inset 1px 1px 0 rgba(255, 245, 220, .6), inset -1px -2px 0 rgba(80, 45, 15, .3);
 }
 html[data-diseno="rustico-01"] :is(.wd__celda, .an__ficha, .es__letra, .d48__ficha, .pz__ficha) {
   font-family: "Alegreya SC", var(--fuente);
   font-weight: 700;
+  box-shadow: inset 1px 1px 0 rgba(255, 245, 220, .6), inset -1px -2px 0 rgba(80, 45, 15, .3), 0 3px 3px rgba(0, 0, 0, .45);
 }
 html[data-diseno="rustico-01"][data-efectos="completos"] :is(.d48__ficha, .an__ficha) { animation: rus-cae .32s ease-out both; }
+html[data-diseno="rustico-01"] #area-juego :is(.kl__mesa, .d48__tablero) { color: #f6e6c8; }
 
-/* ---------- Menú: tablillas de arce atornilladas sobre los tablones ---------- */
+/* ---------- Menú: un tablero de roble con tablillas talladas ---------- */
+html[data-diseno="rustico-01"] .md {
+  padding: 26px 22px 30px;
+  border: 22px solid transparent;
+  border-radius: 6px;
+  background-image: var(--clavo), var(--clavo), var(--clavo), var(--clavo), linear-gradient(180deg, rgba(255, 225, 180, .08), rgba(0, 0, 0, .18)), var(--roble), linear-gradient(180deg, rgba(255, 220, 170, .3), rgba(255, 220, 170, .08) 10%, transparent 50%, rgba(0, 0, 0, .45)), var(--nogal);
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat, no-repeat, repeat;
+  background-position: left 3px top 3px, right 3px top 3px, left 3px bottom 3px, right 3px bottom 3px, 0 0, 0 0, 0 0, 0 0;
+  background-size: 16px 16px, 16px 16px, 16px 16px, 16px 16px, 100% 100%, 1024px 512px, 100% 100%, 1024px 512px;
+  background-origin: border-box, border-box, border-box, border-box, padding-box, padding-box, border-box, border-box;
+  background-clip: border-box, border-box, border-box, border-box, padding-box, padding-box, border-box, border-box;
+  box-shadow: inset 0 0 0 2px #1c1009, inset 0 6px 18px rgba(0, 0, 0, .55), 0 0 0 1px #1c1009, 0 22px 40px -16px rgba(0, 0, 0, .9);
+}
+@media (max-width: 520px) {
+  html[data-diseno="rustico-01"] .md { padding: 14px 10px 18px; border-width: 12px; background-size: 9px 9px, 9px 9px, 9px 9px, 9px 9px, 100% 100%, 1024px 512px, 100% 100%, 1024px 512px; background-position: left 1px top 1px, right 1px top 1px, left 1px bottom 1px, right 1px bottom 1px, 0 0, 0 0, 0 0, 0 0; }
+}
 html[data-diseno="rustico-01"] .md-pieza {
   color: var(--tinta);
-  background-color: #e3c48e;
-  background-image:
-    var(--tornillo), var(--tornillo), var(--tornillo), var(--tornillo),
-    var(--tx-veta-clara),
-    linear-gradient(180deg, rgba(255, 245, 220, .45), rgba(120, 70, 30, .18)),
-    var(--tx-grano);
-  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat, no-repeat, repeat;
-  background-position: left 7px top 7px, right 7px top 7px, left 7px bottom 7px, right 7px bottom 7px, 0 0, 0 0, 0 0;
-  background-size: 12px 12px, 12px 12px, 12px 12px, 12px 12px, 520px 260px, 100% 100%, 180px 180px;
-  border: 2px solid #4a2c17;
-  box-shadow: inset 0 2px 0 rgba(255, 248, 228, .6), inset 0 -4px 0 rgba(90, 50, 20, .25), 0 5px 0 #24150b, 0 12px 18px -8px rgba(0, 0, 0, .7);
+  padding: 14px 10px 12px;
+  border: 1.5px solid #3e2412;
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(255, 240, 210, .3), rgba(110, 60, 25, .2)), var(--arce) 0 0 / 1024px 512px;
+  box-shadow: inset 0 2px 0 rgba(255, 248, 228, .65), inset 0 -3px 0 rgba(90, 50, 20, .3), 0 4px 0 #2a170b, 0 10px 14px -6px rgba(0, 0, 0, .75);
 }
+X:nth-child(3n+2) .md-pieza { background-position: -170px -60px; }
+X:nth-child(3n) .md-pieza { background-position: -320px -130px; }
+html[data-diseno="rustico-01"] .md-pieza__pantalla { margin: 4px 0 10px; }
 html[data-diseno="rustico-01"] .md-pieza__icono {
-  width: 62px;
-  height: 62px;
-  padding: 8px;
-  border-radius: 6px;
-  color: #3d220f;
-  background: rgba(90, 50, 20, .12);
-  box-shadow: inset 2px 2px 3px rgba(60, 30, 10, .35), inset -1px -1px 0 rgba(255, 245, 220, .6);
+  width: 64px; height: 64px; padding: 10px;
+  border-radius: 50%;
+  color: #3a1f0c;
+  background: radial-gradient(circle at 50% 40%, rgba(90, 50, 20, .22), rgba(90, 50, 20, .08) 70%);
+  box-shadow: inset 2px 3px 5px rgba(60, 30, 10, .45), inset -1px -2px 0 rgba(255, 245, 220, .55);
+  filter: drop-shadow(0 1px 0 rgba(255, 245, 220, .45));
 }
 html[data-diseno="rustico-01"] .md-pieza__nombre { color: #2b1a0e; text-shadow: 0 1px 0 rgba(255, 245, 220, .7); }
-html[data-diseno="rustico-01"] .md-pieza__estado { color: #6b4424; }
-html[data-diseno="rustico-01"] .md-pieza--curso { background-color: #f0d49a; }
-html[data-diseno="rustico-01"] .md-pieza--curso .md-pieza__estado { color: #7b3d18; }
-html[data-diseno="rustico-01"] #vista-juego:not([hidden]) {
-  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, repeat, repeat;
-  background-position: left 8px top 8px, right 8px top 8px, left 8px bottom 8px, right 8px bottom 8px, 0 0, 0 0;
-  background-size: 14px 14px, 14px 14px, 14px 14px, 14px 14px, 520px 260px, 180px 180px;
+html[data-diseno="rustico-01"] .md-pieza__base--vacia { display: none; }
+html[data-diseno="rustico-01"] .md-pieza__estado {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 4px;
+  color: #f6e6c8;
+  background: linear-gradient(rgba(0, 0, 0, .5), rgba(0, 0, 0, .5)), var(--nogal) 0 0 / 1024px 512px;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, .6);
 }
+html[data-diseno="rustico-01"] .md-pieza:hover { transform: translateY(-3px); }
+
+/* ---------- Ganaste ---------- */
+html[data-diseno="rustico-01"] .ganaste__luz { background: radial-gradient(circle at 50% 40%, #f3dcae 0 30%, transparent 70%); }
+html[data-diseno="rustico-01"] .ganaste__ilus { background-image: url("../../img/ganaste/rustico-01.svg"); animation: r01-tallar 1s cubic-bezier(.2, .8, .3, 1.2) both; }
+html[data-diseno="rustico-01"] .ganaste__p { top: 40%; left: 50%; width: calc(16px * var(--s)); height: calc(16px * var(--s)); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 15 C3 5 15 3 16 9 C17 14 9 15 9 10' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 15 C3 5 15 3 16 9 C17 14 9 15 9 10' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; animation: g-p-estallar var(--t) cubic-bezier(.15, .7, .4, 1) calc(var(--d) * .5) both; }
+html[data-diseno="rustico-01"] .ganaste__palabra { color: #5a3416; text-shadow: 0 1px 0 #f6e2bc, 0 -1px 0 #2c170a; }
+html[data-diseno="rustico-01"] .ganaste__letra { animation: g-letra-sello .45s cubic-bezier(.3, .7, .4, 1.2) calc(.7s + var(--i) * 90ms) both; }
+@keyframes r01-tallar { 0% { transform: rotate(-200deg) scale(.3); opacity: 0; } 100% { transform: none; opacity: 1; } }

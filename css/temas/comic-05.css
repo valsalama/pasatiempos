@@ -12,8 +12,9 @@ html[data-diseno="comic-05"] {
   --linea: #0b0b0b;
   --hoja: #111;
   --pagina-color: #121212;
-  --pagina-img: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, .07) 30% 70%, transparent 70%), repeating-linear-gradient(180deg, rgba(255, 255, 255, .06) 0 26px, transparent 26px 46px), radial-gradient(ellipse 60% 60% at 70% 30%, #2a2a2a, #0b0b0b);
-  --pagina-tam: 100% 100%;
+  /* Fondo: página noir: detective en sombras, persianas, lluvia y un ¡BINGO! amarillo (img/temas/historieta-comic-05.webp) */
+  --pagina-img: radial-gradient(ellipse 110% 85% at 50% 45%, transparent 55%, rgba(0, 0, 0, .4)), url("../../img/temas/historieta-comic-05.webp");
+  --pagina-tam: 100% 100%, cover;
   --sobre-pagina: #f1f1f1;
   --sobre-pagina-suave: #bdbdbd;
   --trama-color: rgba(0, 0, 0, .1);
@@ -121,3 +122,16 @@ html[data-diseno="comic-05"] .md__item:nth-child(n) .md-pieza:hover { box-shadow
 html[data-diseno="comic-05"] .md-pieza__nombre { color: #111; }
 html[data-diseno="comic-05"] .md-pieza__estado { font-family: var(--fuente); }
 html[data-diseno="comic-05"] .md__item:nth-child(4n + 1) .md-pieza__icono { color: #d1252b; }
+
+/* ---------- Ganaste ---------- */
+html[data-diseno="comic-05"] .ganaste__luz { background: repeating-linear-gradient(170deg, transparent 0 22px, rgba(0, 0, 0, .25) 22px 34px), #2a2a28; }
+html[data-diseno="comic-05"] .ganaste__x1 { display: block; left: 50%; top: -40px; width: 300px; height: 320px; margin-left: -150px; background: radial-gradient(ellipse at 50% 55%, rgba(255, 250, 225, .55), transparent 60%); animation: c05-foco 1.2s ease-out both; }
+html[data-diseno="comic-05"] .ganaste__ilus { background-image: url("../../img/ganaste/comic-05.svg"); animation: c05-lupa 1.4s ease-in-out both; }
+html[data-diseno="comic-05"] .ganaste__p { width: 1.5px; height: calc(18px * var(--s)); background: rgba(230, 230, 225, .45); transform: rotate(10deg); animation: g-p-caer calc(var(--t) * .4) linear var(--d) infinite; }
+html[data-diseno="comic-05"] .ganaste__palabra { font-family: "Special Elite", monospace; color: #f4f4f1; text-shadow: 3px 3px 0 #d1252b; }
+html[data-diseno="comic-05"] .ganaste__letra { animation: g-letra-escribir .05s steps(1) calc(1.2s + var(--i) * 90ms) both; }
+@keyframes c05-foco { from { opacity: 0; transform: translateX(-120px); } to { opacity: 1; transform: none; } }
+@keyframes c05-lupa { 0% { transform: translate(-90px, 20px) rotate(-12deg); opacity: 0; } 40% { transform: translate(40px, -6px) rotate(6deg); opacity: 1; } 100% { transform: none; opacity: 1; } }
+
+/* La escena ya está dibujada en el fondo de historieta */
+html[data-diseno="comic-05"] .md__e { display: none; }

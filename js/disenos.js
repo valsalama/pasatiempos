@@ -23,7 +23,7 @@
 (function (global) {
   'use strict';
 
-  const VERSION = '3'; // subir este número cuando cambie el CSS de un tema, para que no quede viejo en caché
+  const VERSION = '4'; // subir este número cuando cambie el CSS de un tema, para que no quede viejo en caché
   const CLAVE = 'diseno';
   const CLAVE_EFECTOS = 'efectos';
   const ID_OK = /^[a-z0-9-]{3,30}$/;
