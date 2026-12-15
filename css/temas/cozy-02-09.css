@@ -3,7 +3,8 @@
    3.02 Herbario y botánica + 3.09 Domingo en el jardín
    Jardín desenfocado con deck de madera de fondo (img/temas/jardin-fondo.webp), cada juego
    sobre un mantel de lino dentro de un marco de mimbre trenzado, los tableros como hojas de
-   herbario con aguadas verdes, flores y macetas en acuarela (img/temas/jardin-*.svg).
+   herbario con aguadas verdes. Flores prensadas, macetas, fondo, lino y mimbre generados con IA
+   (img/temas/prensada-*.webp, maceta-*.webp, jardin-fondo*.webp, lino-crudo.webp, mimbre-marco.webp).
    ========================================================== */
 
 html[data-diseno="cozy-02-09"] {
@@ -35,7 +36,7 @@ html[data-diseno="cozy-02-09"] {
   --borde: #c9d8bf;
   --contorno: #6f8a5f;
   --velo: rgba(30, 45, 25, .5);
-  --barra: rgba(251, 248, 238, .85);
+  --barra: rgb(251, 248, 238);
   --barra-linea: #c9a46a;
   --btn-h-fondo: #f2f7e8;
   --btn-p-h-fondo: #4c7540;
@@ -85,7 +86,7 @@ html[data-diseno="cozy-02-09"] {
 /* Mantel de lino con dobladillo cosido, dentro de un marco de mimbre trenzado */
 html[data-diseno="cozy-02-09"] #vista-juego:not([hidden]) {
   border: 44px solid transparent;
-  border-image: url("../../img/temas/mimbre-marco.webp") 44 round;
+  border-image: url("../../img/temas/mimbre-marco.webp") 32 round;
   outline: 2px dashed rgba(120, 100, 64, .45);
   outline-offset: -12px;
   padding-bottom: clamp(18px, 3vw, 32px);
@@ -95,7 +96,7 @@ html[data-diseno="cozy-02-09"] #vista-juego:not([hidden])::after {
   position: absolute;
   inset: auto 4px 4px 4px;
   height: 150px;
-  background: url("../../img/temas/jardin-romero.svg") left bottom / auto 140px no-repeat, url("../../img/temas/jardin-suculenta.svg") left 120px bottom / auto 70px no-repeat, url("../../img/temas/jardin-maceta.svg") right bottom / auto 150px no-repeat;
+  background: url("../../img/temas/maceta-romero.webp") left bottom / auto 140px no-repeat, url("../../img/temas/maceta-suculenta.webp") left 92px bottom / auto 70px no-repeat, url("../../img/temas/maceta-flores.webp") right bottom / auto 120px no-repeat;
   pointer-events: none;
 }
 @media (min-width: 1000px) { html[data-diseno="cozy-02-09"] #vista-juego:not([hidden]) { padding-bottom: 140px; } }
@@ -103,6 +104,9 @@ html[data-diseno="cozy-02-09"] #vista-juego:not([hidden])::after {
 @media (max-width: 520px) { html[data-diseno="cozy-02-09"] #vista-juego:not([hidden]) { border-width: 22px; outline-offset: -8px; } }
 html[data-diseno="cozy-02-09"] .juego__cab { padding-bottom: 10px; border-bottom: 1px solid rgba(95, 125, 58, .35); }
 html[data-diseno="cozy-02-09"] .juego__titulo { color: #3f5a2c; }
+/* Lámina de herbario: una ramita prensada junto al título */
+html[data-diseno="cozy-02-09"] .juego__cab { background: url("../../img/temas/prensada-lavanda.webp") right 4px center / auto 64px no-repeat; padding-right: 48px; }
+@media (max-width: 759px) { html[data-diseno="cozy-02-09"] { --pagina-img: url("../../img/temas/jardin-fondo-movil.webp"); } }
 
 /* Botones como fichas de letras: verde salvia con canto */
 html[data-diseno="cozy-02-09"] :is(.btn, .volver) { border-radius: 4px; border-color: #8fa87a; background: #f6f8ec; box-shadow: inset 0 -3px 0 #d3dfc0, 0 2px 4px -2px rgba(40, 60, 25, .4); }
@@ -123,14 +127,14 @@ html[data-diseno="cozy-02-09"] .md-pieza {
   border: 1px solid #d8e2cc;
   border-radius: 3px;
   background-color: #fdfaf0;
-  background-image: url("../../img/temas/prensada-margarita.svg"), radial-gradient(80% 60% at 0 100%, rgba(169, 196, 140, .25), transparent 60%), var(--tx-papel);
-  background-size: 34px auto, 100% 100%, 220px 220px;
+  background-image: url("../../img/temas/prensada-margarita.webp"), radial-gradient(80% 60% at 0 100%, rgba(169, 196, 140, .25), transparent 60%), var(--tx-papel);
+  background-size: auto 62px, 100% 100%, 220px 220px;
   background-position: right 6px bottom 4px, 0 0, 0 0;
   background-repeat: no-repeat, no-repeat, repeat;
   box-shadow: 0 0 0 6px rgba(230, 238, 214, .92), 0 0 0 7px #b9cfa6, 0 16px 24px -12px rgba(30, 45, 15, .6);
 }
-html[data-diseno="cozy-02-09"] .md__item:nth-child(3n+2) .md-pieza { background-image: url("../../img/temas/prensada-lavanda.svg"), radial-gradient(80% 60% at 0 100%, rgba(169, 196, 140, .25), transparent 60%), var(--tx-papel); }
-html[data-diseno="cozy-02-09"] .md__item:nth-child(3n) .md-pieza { background-image: url("../../img/temas/prensada-helecho.svg"), radial-gradient(80% 60% at 0 100%, rgba(169, 196, 140, .25), transparent 60%), var(--tx-papel); }
+html[data-diseno="cozy-02-09"] .md__item:nth-child(3n+2) .md-pieza { background-image: url("../../img/temas/prensada-lavanda.webp"), radial-gradient(80% 60% at 0 100%, rgba(169, 196, 140, .25), transparent 60%), var(--tx-papel); }
+html[data-diseno="cozy-02-09"] .md__item:nth-child(3n) .md-pieza { background-image: url("../../img/temas/prensada-helecho.webp"), radial-gradient(80% 60% at 0 100%, rgba(169, 196, 140, .25), transparent 60%), var(--tx-papel); }
 html[data-diseno="cozy-02-09"] .md-pieza__tapa {
   left: 50%; right: auto; top: -10px; width: 64px; height: 20px;
   border-radius: 2px;
@@ -149,14 +153,14 @@ html[data-diseno="cozy-02-09"] .md-pieza__nombre {
   color: #2f4a28;
 }
 html[data-diseno="cozy-02-09"] .md-pieza__estado { color: #a8742e; }
-html[data-diseno="cozy-02-09"] .md__e1 { left: 0; bottom: 0; width: clamp(150px, 15vw, 240px); aspect-ratio: 220 / 380; background-image: url("../../img/temas/jardin-silvestres.svg"); }
-html[data-diseno="cozy-02-09"] .md__e2 { right: 0; bottom: 0; width: clamp(150px, 15vw, 240px); aspect-ratio: 220 / 380; background-image: url("../../img/temas/jardin-girasol.svg"); }
-html[data-diseno="cozy-02-09"] .md__e3 { right: clamp(120px, 13vw, 210px); bottom: 0; width: clamp(110px, 11vw, 170px); aspect-ratio: 200 / 210; background-image: url("../../img/temas/jardin-maceta.svg"); }
-html[data-diseno="cozy-02-09"] .md__e4 { left: clamp(130px, 13vw, 210px); bottom: 0; width: clamp(80px, 8vw, 120px); aspect-ratio: 180 / 210; background-image: url("../../img/temas/jardin-romero.svg"); }
+html[data-diseno="cozy-02-09"] .md__e1 { left: 0; bottom: 0; width: clamp(110px, 11vw, 170px); aspect-ratio: 235 / 400; background-image: url("../../img/temas/maceta-flores.webp"); }
+html[data-diseno="cozy-02-09"] .md__e2 { right: 0; bottom: 0; width: clamp(100px, 10vw, 150px); aspect-ratio: 160 / 400; background-image: url("../../img/temas/maceta-girasol.webp"); }
+html[data-diseno="cozy-02-09"] .md__e3 { right: clamp(100px, 10vw, 150px); bottom: 0; width: clamp(80px, 8vw, 120px); aspect-ratio: 253 / 400; background-image: url("../../img/temas/maceta-suculenta.webp"); }
+html[data-diseno="cozy-02-09"] .md__e4 { left: clamp(110px, 11vw, 170px); bottom: 0; width: clamp(80px, 8vw, 120px); aspect-ratio: 165 / 400; background-image: url("../../img/temas/maceta-romero.webp"); }
 
 /* ---------- Ganaste ---------- */
 html[data-diseno="cozy-02-09"] .ganaste__luz { background: radial-gradient(circle at 50% 45%, #fbf6e8 0 40%, #e9e3cc 85%); }
-html[data-diseno="cozy-02-09"] .ganaste__ilus { background-image: url("../../img/ganaste/cozy-02-09.svg"); transform-origin: 50% 100%; animation: c29-crecer 1.1s cubic-bezier(.2, .8, .3, 1.15) both, g-ilus-mecer 3.4s ease-in-out 1.1s infinite; }
+html[data-diseno="cozy-02-09"] .ganaste__ilus { background-image: url("../../img/ganaste/cozy-02-09.webp"); transform-origin: 50% 100%; animation: c29-crecer 1.1s cubic-bezier(.2, .8, .3, 1.15) both, g-ilus-mecer 3.4s ease-in-out 1.1s infinite; }
 html[data-diseno="cozy-02-09"] .ganaste__p { -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1 C16 6 16 14 10 19 C4 14 4 6 10 1 Z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 1 C16 6 16 14 10 19 C4 14 4 6 10 1 Z'/%3E%3C/svg%3E") center / contain no-repeat; animation: c29-petalo var(--t) ease-in-out var(--d) 2 both; }
 html[data-diseno="cozy-02-09"] .ganaste__palabra { font-family: "Caveat", cursive; font-size: clamp(2.6rem, 11vw, 3.3rem); color: #5f7d3a; }
 html[data-diseno="cozy-02-09"] .ganaste__letra { animation: g-letra-aparecer .6s ease-out calc(1s + var(--i) * 70ms) both; }

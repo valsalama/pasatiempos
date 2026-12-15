@@ -271,9 +271,9 @@
       actualizarDatos();
     }
 
-    function pedirNueva() {
+    async function pedirNueva() {
       const enCurso = puntaje > 0 && !terminado;
-      if (enCurso && !global.confirm('¿Empezar de nuevo? Tu puntaje actual se guarda en las mejores marcas.')) return;
+      if (enCurso && !await global.Pasatiempos.confirmar('¿Empezar de nuevo? Tu puntaje actual se guarda en las mejores marcas.')) return;
       if (enCurso) registrarPuntaje();
       reiniciar();
     }

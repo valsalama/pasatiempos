@@ -2,48 +2,49 @@
    Pasatiempos · temas/pixel-10.css
    2.10 Cyberpunk pixel de los 90
    Callejón de noche con edificios pixelados, lluvia, carteles de neón que fallan
-   y vuelven, tablero verde y violeta en el centro.
+   y vuelven, adaptado a la foto de la estación de subte: azul pizarra con neón magenta y celeste.
    ========================================================== */
 
 html[data-diseno="pixel-10"] {
   color-scheme: dark;
   --hoja: #0d0f1e;
   --pagina-color: #121a24;
-  --pagina-img: url("../../img/temas/pixel-cuarto.svg");
-  --pagina-tam: cover;
-  --sobre-pagina: #e6fff8;
+  /* Fondo: la foto de la estación de subte tal cual, con el mismo velo que Neo-Tokyo */
+  --pagina-img: radial-gradient(ellipse 110% 80% at 50% 45%, transparent 50%, rgba(3, 4, 14, .6)), url("../../img/temas/subte.webp");
+  --pagina-tam: 100% 100%, cover;
+  --sobre-pagina: #eaf2ff;
   --sobre-pagina-suave: #a99fd8;
 
   --superficie: #161a2e;
   --superficie-2: #20253f;
-  --tinta: #e6fff8;
+  --tinta: #eaf2ff;
   --tinta-suave: #9fa8d0;
-  --acento: #00f0c8;
+  --acento: #5fe6ff;
   --sobre-acento: #0d0f1e;
   --lila: #ff3a6e;
   --borde: #3a3f6a;
   --contorno: #000;
   --velo: rgba(4, 4, 10, .8);
   --barra: #0a0b17;
-  --barra-linea: #b14fff;
+  --barra-linea: #ff4fd8;
   --btn-h-fondo: #262c4c;
   --btn-h-texto: #fff;
-  --btn-p-h-fondo: #4fffe0;
+  --btn-p-h-fondo: #a8f2ff;
   --btn-p-h-texto: #0d0f1e;
-  --sel: #12352f;
-  --sel-fondo: #b14fff;
+  --sel: #1a2a44;
+  --sel-fondo: #ff4fd8;
   --sel-texto: #fff;
-  --tecla-a-fondo: #00f0c8;
+  --tecla-a-fondo: #5fe6ff;
   --tecla-a-texto: #0d0f1e;
-  --celeb-titulo: #00f0c8;
+  --celeb-titulo: #5fe6ff;
 
-  --marco-color: #b14fff;
+  --marco-color: #ff4fd8;
   --marco-fondo: #0f1426;
-  --marco-brillo: 0 0 26px rgba(177, 79, 255, .55);
+  --marco-brillo: 0 0 26px rgba(255, 79, 216, .55);
 
-  --acierto-f: #0d4a3c;
-  --acierto-b: #00f0c8;
-  --acierto-t: #c9fff4;
+  --acierto-f: #123a52;
+  --acierto-b: #5fe6ff;
+  --acierto-t: #d6f6ff;
   --error-fondo: #4a0f22;
   --error-texto: #ff9ab4;
   --marcador: #ffd36e;
@@ -53,33 +54,33 @@ html[data-diseno="pixel-10"] {
   --bandera: #ff3a6e;
   --oculta-bg: #2f3a66;
   --oculta-sombra: inset 3px 3px 0 rgba(255, 255, 255, .18), inset -3px -3px 0 rgba(0, 0, 0, .45);
-  --n1: #4fc3ff; --n2: #00f0c8; --n3: #ff3a6e; --n4: #b14fff; --n5: #ffd36e; --n6: #4ff0d8; --n7: #fff; --n8: #9fa8d0;
+  --n1: #4fc3ff; --n2: #5fe6ff; --n3: #ff3a6e; --n4: #ff4fd8; --n5: #ffd36e; --n6: #7fe0ff; --n7: #fff; --n8: #9fa8d0;
   --d48-fondo: #0a0d1c;
-  --d48-hueco: rgba(0, 240, 200, .07);
-  --t2: #e6fff8; --t4: #b8ffef; --t8: #00f0c8; --t16: #00c8a8; --t32: #4fc3ff; --t64: #7a6bff;
-  --t128: #b14fff; --t256: #ff3a6e; --t512: #ff7a3a; --t1024: #ffd36e; --t2048: #39ff6a; --tmax: #fff;
+  --d48-hueco: rgba(95, 230, 255, .07);
+  --t2: #eaf2ff; --t4: #c8eeff; --t8: #5fe6ff; --t16: #3fc6e8; --t32: #4fc3ff; --t64: #7a6bff;
+  --t128: #ff4fd8; --t256: #ff3a6e; --t512: #ff7a3a; --t1024: #ffd36e; --t2048: #5fe6ff; --tmax: #fff;
   --tx1: #0d0f1e; --tx2: #0d0f1e; --tx3: #fff; --tx4: #fff;
-  --horca: #00f0c8;
+  --horca: #5fe6ff;
   --soga: #ff3a6e;
-  --nono-lleno: #00f0c8;
+  --nono-lleno: #5fe6ff;
   --bloque-bg: #05060c;
   --bloque-borde: #05060c;
-  --sticker: #00f0c8;
-  --vida-bg: #00f0c8;
-  --pal-1: #ff3a6e; --pal-2: #4fc3ff; --pal-3: #39ff6a; --pal-4: #ffd36e; --pal-5: #b14fff;
-  --pal-6: #00f0c8; --pal-7: #ff7a3a; --pal-8: #ff7ad8; --pal-9: #e6fff8;
+  --sticker: #5fe6ff;
+  --vida-bg: #5fe6ff;
+  --pal-1: #ff3a6e; --pal-2: #4fc3ff; --pal-3: #5fe6ff; --pal-4: #ffd36e; --pal-5: #ff4fd8;
+  --pal-6: #5fe6ff; --pal-7: #ff7a3a; --pal-8: #ff7ad8; --pal-9: #eaf2ff;
   --sopa-h0: 150;
   --sopa-s: 70%;
   --sopa-l: 26%;
   --ic-bg-l: 24%;
   --ic-fg-l: 82%;
-  --confeti: #00f0c8, #b14fff, #ff3a6e, #ffd36e, #39ff6a;
+  --confeti: #5fe6ff, #ff4fd8, #ff3a6e, #ffd36e, #5fe6ff;
 
   --gab-color: #1a1d33;
-  --marquesina: #00f0c8;
-  --fosforo: #39ff6a;
-  --pantalla: #04140e;
-  --pantalla-luz: #0b2a1f;
+  --marquesina: #5fe6ff;
+  --fosforo: #5fe6ff;
+  --pantalla: #060c1a;
+  --pantalla-luz: #0d1a33;
   --panel-ctrl: #0f1120;
 }
 
@@ -106,76 +107,81 @@ html[data-diseno="pixel-10"]::after {
 html[data-diseno="pixel-10"]::before {
   content: "GAME\A ON!";
   top: 12vh; left: max(10px, calc(50% - 700px));
-  color: #39ff6a;
+  color: #5fe6ff;
   transform: rotate(-8deg);
-  text-shadow: 3px 3px 0 #0b3d1f, 0 0 16px rgba(57, 255, 106, .7);
+  text-shadow: 3px 3px 0 #0b2d40, 0 0 16px rgba(95, 230, 255, .7);
 }
 html[data-diseno="pixel-10"]::after {
   content: "PIXEL\A CREW";
   bottom: 30vh; right: max(10px, calc(50% - 700px));
-  color: #ff3cac;
+  color: #ff4fd8;
   transform: rotate(-6deg);
-  text-shadow: 3px 3px 0 #4a0b2f, 0 0 16px rgba(255, 60, 172, .7);
+  text-shadow: 3px 3px 0 #4a0b40, 0 0 16px rgba(255, 79, 216, .7);
 }
 @media (max-width: 1350px) { html[data-diseno="pixel-10"]::before, html[data-diseno="pixel-10"]::after { opacity: .35; } }
 @keyframes p10-falla { 0%, 18%, 22%, 60%, 64%, 100% { opacity: 1; } 20%, 62% { opacity: .2; } }
 html[data-diseno="pixel-10"][data-efectos="completos"]::before { animation: p10-falla 4s steps(1) infinite; }
 
 /* Botones y paneles: acero oscuro con canto de neón */
-html[data-diseno="pixel-10"] :is(.btn, .volver, .btn-icono) { background: #20253f; color: #39ff88; border-color: #000; box-shadow: inset 0 -3px 0 #b14fff, 4px 4px 0 #000; }
-html[data-diseno="pixel-10"] .btn--primario { background: #39d96a; color: #08140c; box-shadow: inset 3px 3px 0 #8affb0, inset -3px -3px 0 #1b7a3a, 4px 4px 0 #000; }
-html[data-diseno="pixel-10"] :is(.panel, dialog, .eleccion, .dato, .seg, .modos) { border-color: #b14fff; background-color: #141826; }
+html[data-diseno="pixel-10"] :is(.btn, .volver, .btn-icono) { background: #20253f; color: #5fe6ff; border-color: #000; box-shadow: inset 0 -3px 0 #ff4fd8, 4px 4px 0 #000; }
+html[data-diseno="pixel-10"] .btn--primario { background: #3fc6e8; color: #061420; box-shadow: inset 3px 3px 0 #a8f2ff, inset -3px -3px 0 #1a5f80, 4px 4px 0 #000; }
+html[data-diseno="pixel-10"] :is(.panel, dialog, .eleccion, .dato, .seg, .modos) { border-color: #ff4fd8; background-color: #141826; }
 html[data-diseno="pixel-10"] #vista-juego:not([hidden]) {
   display: block;
   padding: clamp(12px, 3vw, 26px);
   border: 4px solid #000;
   background: rgba(14, 18, 28, .9);
-  box-shadow: 0 0 0 3px #b14fff, 0 0 26px rgba(177, 79, 255, .55), 8px 8px 0 3px rgba(0, 0, 0, .6);
+  box-shadow: 0 0 0 3px #ff4fd8, 0 0 26px rgba(255, 79, 216, .55), 8px 8px 0 3px rgba(0, 0, 0, .6);
 }
 html[data-diseno="pixel-10"] #area-juego :is([class*="__marco"], .d48__tablero, .mem__tablero, .kl__mesa, .cx__tablero, .sm__tablero, .wd__grilla) {
   background: #1a1f2b;
-  box-shadow: 0 0 0 4px #000, 0 0 0 8px #b14fff, 0 0 26px 6px rgba(177, 79, 255, .55), inset 0 0 0 2px #0b0e14;
+  box-shadow: 0 0 0 4px #000, 0 0 0 8px #ff4fd8, 0 0 26px 6px rgba(255, 79, 216, .55), inset 0 0 0 2px #0b0e14;
 }
 /* Fichas como bloques pixel verdes y violetas con bisel */
 html[data-diseno="pixel-10"] :is(.wd__celda, .cru__celda.letra, .sdk__celda, .an__ficha, .es__letra, .pz__ficha, .d48__ficha, .pr__casilla) {
   box-shadow: inset 3px 3px 0 rgba(255, 255, 255, .28), inset -3px -3px 0 rgba(0, 0, 0, .45);
 }
 html[data-diseno="pixel-10"] {
-  --oculta-bg: #39d96a;
-  --oculta-sombra: inset 4px 4px 0 #8affb0, inset -4px -4px 0 #1b7a3a;
-  --t2: #39d96a; --t4: #9a5cff; --t8: #2fbf8f; --t16: #c04fff; --t32: #22a35a; --t64: #7a3fe0;
+  --oculta-bg: #3fc6e8;
+  --oculta-sombra: inset 4px 4px 0 #a8f2ff, inset -4px -4px 0 #1a5f80;
+  --t2: #3fc6e8; --t4: #a65cf0; --t8: #3aa8d0; --t16: #d24fe8; --t32: #2a86b0; --t64: #7a3fe0;
 }
-html[data-diseno="pixel-10"] .mem__dorso { background: #39d96a; box-shadow: inset 5px 5px 0 #8affb0, inset -5px -5px 0 #1b7a3a; }
-html[data-diseno="pixel-10"] .mem__carta:nth-child(4n+2) .mem__dorso, html[data-diseno="pixel-10"] .mem__carta:nth-child(4n+3) .mem__dorso { background: #9a5cff; box-shadow: inset 5px 5px 0 #d0b0ff, inset -5px -5px 0 #5a2aa8; }
-html[data-diseno="pixel-10"] :is(.juego__titulo) { color: #e6fff8; text-shadow: 0 0 8px #39ff88, 3px 3px 0 #b14fff; }
+html[data-diseno="pixel-10"] .mem__dorso { background: #3fc6e8; box-shadow: inset 5px 5px 0 #a8f2ff, inset -5px -5px 0 #1a5f80; }
+html[data-diseno="pixel-10"] .mem__carta:nth-child(4n+2) .mem__dorso, html[data-diseno="pixel-10"] .mem__carta:nth-child(4n+3) .mem__dorso { background: #a65cf0; box-shadow: inset 5px 5px 0 #e2b8ff, inset -5px -5px 0 #5a2aa8; }
+html[data-diseno="pixel-10"] :is(.juego__titulo) { color: #eaf2ff; text-shadow: 0 0 8px #5fe6ff, 3px 3px 0 #ff4fd8; }
 
 /* ---------- Menú: bloques pixel verdes y violetas, como las fichas del modelo ---------- */
 html[data-diseno="pixel-10"] .md__lista { gap: 22px 18px; }
 html[data-diseno="pixel-10"] .md-pieza {
-  --blq: #39d96a; --blq-luz: #8affb0; --blq-sombra: #1b7a3a; --blq-tinta: #08140c;
+  --blq: rgba(20, 26, 46, .88); --blq-luz: #5fe6ff; --blq-sombra: #070a14; --blq-tinta: #d6f6ff;
   padding: 16px 10px 14px;
   border: 4px solid #000;
   background: var(--blq);
   color: var(--blq-tinta);
-  box-shadow: inset 6px 6px 0 var(--blq-luz), inset -6px -6px 0 var(--blq-sombra), 0 0 18px color-mix(in srgb, var(--blq) 55%, transparent), 6px 6px 0 rgba(0, 0, 0, .7);
+  box-shadow: inset 0 0 0 3px var(--blq-luz), 0 0 16px color-mix(in srgb, var(--blq-luz) 45%, transparent), 6px 6px 0 rgba(0, 0, 0, .7);
+  backdrop-filter: blur(3px);
 }
 html[data-diseno="pixel-10"] .md__item:nth-child(4n+2) .md-pieza,
-html[data-diseno="pixel-10"] .md__item:nth-child(4n+3) .md-pieza { --blq: #9a5cff; --blq-luz: #d0b0ff; --blq-sombra: #5a2aa8; --blq-tinta: #12062a; }
+html[data-diseno="pixel-10"] .md__item:nth-child(4n+3) .md-pieza { --blq: rgba(30, 20, 44, .88); --blq-luz: #ff4fd8; --blq-sombra: #070a14; --blq-tinta: #ffd6f6; }
 html[data-diseno="pixel-10"] .md-pieza__tapa { display: none; }
 html[data-diseno="pixel-10"] .md-pieza__pantalla { aspect-ratio: auto; border: 0; border-radius: 0; background: none; box-shadow: none; margin: 4px 0 8px; }
 html[data-diseno="pixel-10"] .md-pieza__icono { color: var(--blq-tinta); filter: none; }
-html[data-diseno="pixel-10"] .md-pieza__nombre { color: var(--blq-tinta); text-shadow: 1px 1px 0 var(--blq-luz); }
+html[data-diseno="pixel-10"] .md-pieza__nombre { color: var(--blq-tinta); text-shadow: 0 0 6px var(--blq-luz); }
 html[data-diseno="pixel-10"] .md-pieza__base { margin: 8px 0 0; width: 100%; padding: 4px; border: 0; background: #0b0e14; }
 html[data-diseno="pixel-10"] .md-pieza__base--vacia { display: none; }
-html[data-diseno="pixel-10"] .md-pieza__estado { color: #39ff88; }
+html[data-diseno="pixel-10"] .md-pieza__estado { color: #5fe6ff; }
 
 /* ---------- Ganaste ---------- */
-html[data-diseno="pixel-10"] .ganaste__luz { background: repeating-linear-gradient(90deg, rgba(57, 255, 136, .08) 0 1px, transparent 1px 12px), #05070d; }
+html[data-diseno="pixel-10"] .ganaste__luz { background: repeating-linear-gradient(90deg, rgba(95, 230, 255, .08) 0 1px, transparent 1px 12px), #05070d; }
 html[data-diseno="pixel-10"] .ganaste__ilus { background-image: url("../../img/ganaste/pixel-10.svg"); }
-html[data-diseno="pixel-10"] .ganaste__palabra { color: #39ff88; text-shadow: -3px 0 0 #ff2bd6, 3px 0 0 #00e5ff; }
+html[data-diseno="pixel-10"] .ganaste__palabra { color: #5fe6ff; text-shadow: -3px 0 0 #ff2bd6, 3px 0 0 #00e5ff; }
 html[data-diseno="pixel-10"] .ganaste__palabra { font-size: clamp(1.2rem, 6vw, 1.6rem); letter-spacing: .04em; }
 html[data-diseno="pixel-10"] .ganaste__letra { animation: g-letra-escribir .01s steps(1) calc(.6s + var(--i) * 90ms) both, px-parpadeo .8s steps(1) calc(1.8s) 4; }
 html[data-diseno="pixel-10"] .ganaste__ilus { image-rendering: pixelated; animation: px-subir .9s steps(6) both, px-rebote 1s steps(2) .9s infinite; }
 html[data-diseno="pixel-10"] .ganaste__p { top: 45%; left: 50%; animation: g-p-estallar var(--t) steps(8) calc(var(--d) * .6) both; }
 html[data-diseno="pixel-10"] .ganaste__letra { animation: g-letra-escribir .01s steps(1) calc(.6s + var(--i) * 90ms) both, p10-glitch .3s steps(2) calc(1.6s + var(--i) * 40ms) 3; }
 @keyframes p10-glitch { 0% { transform: translate(-3px, 1px); } 50% { transform: translate(3px, -2px); } 100% { transform: none; } }
+
+@media (max-width: 759px) {
+  html[data-diseno="pixel-10"] { --pagina-img: radial-gradient(ellipse 110% 80% at 50% 45%, transparent 50%, rgba(3, 4, 14, .6)), url("../../img/temas/subte-movil.webp"); }
+}

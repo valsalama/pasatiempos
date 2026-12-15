@@ -9,7 +9,7 @@ Sitio en vivo: https://pasatiempos.vercel.app
 32 juegos en total.
 
 - **Lógica y números:** Sudoku, 2048, Nonogramas, Lights Out, Buscaminas, Torres de Hanoi, Mastermind, Flow, Puzzle deslizante, Pirámide matemática, Sort Liquid, Sokoban, Parking Jam, Loop Line, Tangram.
-- **Palabras:** Crucigrama autodefinido, Sopa de letras, Ahorcado, Wordle, Anagramas, Spelling Bee, Conexiones, Criptograma, Escalera de palabras.
+- **Palabras:** Crucigrama, Sopa de letras, Ahorcado, Wordle, Anagramas, Spelling Bee, Conexiones, Criptograma, Escalera de palabras.
 - **Clásicos y cartas:** Solitario, Mahjong solitario, Tateti, Memoria, Laberinto, Cuatro en línea, Reversi, Simon dice.
 
 Al entrar a un juego que tiene desafío del día se elige entre partida libre y desafío del día. El desafío es un único tablero para todas las personas ese día.
@@ -23,7 +23,7 @@ Cada juego tiene un botón "Cómo se juega" que abre una mini partida guiada: un
 - Controles con mouse, teclado y táctil (tocar, arrastrar y deslizar).
 - Menú a pantalla completa con forma de aldea isométrica: cada juego es una plataforma con su edificio, ordenadas de más a menos jugado y unidas por un camino.
 - Estilo "aldea" en todo el sitio, de día y de noche (de noche se encienden las ventanas y los faroles).
-- Diseños completos para elegir desde el botón de la paleta (22 diseños en 8 familias): Rústico (Carpintería, Fieltro de taberna, Cuero y pergamino, Biblioteca victoriana), Pixel arcade (Cabina arcade, Neón vaporwave, Cyberpunk pixel, con sonidos retro), Café y prensa cozy (Café y pastelería, Herbario en el jardín, Librería y diario de viaje), Minimalista zen (Tinta sumi-e, Silencio botánico), Claymorphic (Bloques de madera pintada, con un dado 3D), Neón cyberpunk (Vaporwave cyber-grid, Neón underground, Neo-Tokyo y megalópolis nocturna), Galaxia cósmica (Nebulosa profunda, Retro sci-fi pulp, Observatorio astronómico) y Cómic y pop art (Animación de los años 30 con personajes propios, Novela gráfica noir, Publicidad vintage pop). Cada uno viste el menú, los botones y los tableros, y se carga solo cuando se elige.
+- Diseños completos para elegir desde el botón de la paleta (19 diseños en 8 familias; el predeterminado es Publicidad vintage pop): Rústico (Carpintería, Fieltro de taberna, Cuero y pergamino, Biblioteca victoriana), Pixel arcade (Cabina arcade, Cyberpunk pixel, con sonidos retro), Café y prensa cozy (Café y pastelería, Herbario en el jardín, Librería y diario de viaje), Minimalista zen (Tinta sumi-e), Claymorphic (Bloques de madera pintada, con un dado 3D), Neón cyberpunk (Vaporwave cyber-grid, Neo-Tokyo y megalópolis nocturna), Galaxia cósmica (Nebulosa profunda, Retro sci-fi pulp, Observatorio astronómico) y Cómic y pop art (Animación de los años 30 con personajes propios, Novela gráfica noir, Publicidad vintage pop). Cada uno viste el menú, los botones y los tableros, y se carga solo cuando se elige.
 - Efectos livianos automáticos en equipos lentos, con ahorro de datos o si el sistema pide menos movimiento.
 - Diseño responsive, probado desde 280 px de ancho hasta pantallas grandes.
 - Ranking opcional en la nube con inicio de sesión de Google (Supabase). El sitio funciona completo sin cuenta; los récords se guardan en el navegador.

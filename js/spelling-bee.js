@@ -152,6 +152,13 @@
       POS.push([50 + 34 * Math.sin(ang), 50 - 34 * Math.cos(ang)]);
     }
 
+    const SVGNS = 'http://www.w3.org/2000/svg';
+    const trazo = document.createElementNS(SVGNS, 'svg');
+    trazo.setAttribute('class', 'bee__trazo');
+    trazo.setAttribute('viewBox', '0 0 100 100');
+    trazo.setAttribute('aria-hidden', 'true');
+    const linea = document.createElementNS(SVGNS, 'polyline');
+    trazo.append(linea);
     function pintarPanal() {
       panal.replaceChildren();
       const todas = [centro].concat(externas);
@@ -165,10 +172,12 @@
         b.style.setProperty('--y', POS[i][1].toFixed(2));
         b.disabled = fase === 'fin';
         b.dataset.l = ch;
+        b.dataset.i = String(i);
         // Con mouse o dedo se maneja por gestos (ver abajo); este click solo cubre el teclado
         b.addEventListener('click', (ev) => { if (ev.detail === 0) escribir(ch); });
         panal.append(b);
       });
+      panal.append(trazo);
     }
 
     function pintarCampo() {
@@ -215,34 +224,60 @@
       pintarDatos();
     }
 
-    /* --- Deslizar el dedo (o mantener apretado el mouse) por las letras para armar la palabra --- */
+    /* --- Deslizar el dedo (o el mouse apretado) por las letras arma la palabra; al soltar se prueba sola --- */
     let desliza = null;
+    // Letra cuyo centro está cerca del puntero (más chico que el hexágono, así se puede pasar entre letras)
     function letraEn(x, y) {
-      const e = document.elementFromPoint(x, y);
-      return e && e.closest ? e.closest('.bee__letra') : null;
+      const r = panal.getBoundingClientRect();
+      if (!r.width) return null;
+      const px = ((x - r.left) / r.width) * 100;
+      const py = ((y - r.top) / r.height) * 100;
+      let mejor = null, dist = 12.5;
+      panal.querySelectorAll('.bee__letra').forEach((n, i) => {
+        const d = Math.hypot(px - POS[i][0], py - POS[i][1]);
+        if (d < dist) { dist = d; mejor = n; }
+      });
+      return { hex: mejor, px, py };
+    }
+    function dibujarTrazo(px, py) {
+      if (!desliza) { linea.setAttribute('points', ''); trazo.classList.remove('visible'); return; }
+      const pts = desliza.camino.map((i) => POS[i][0].toFixed(1) + ',' + POS[i][1].toFixed(1));
+      if (px != null) pts.push(px.toFixed(1) + ',' + py.toFixed(1));
+      linea.setAttribute('points', pts.join(' '));
+      trazo.classList.toggle('visible', desliza.camino.length > 0);
     }
     function marcar(hex) {
       escribir(hex.dataset.l);
       hex.classList.add('activa');
+      desliza.camino.push(Number(hex.dataset.i));
+      desliza.n++;
     }
     panal.addEventListener('pointerdown', (ev) => {
       if (fase === 'fin' || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
       const hex = ev.target.closest && ev.target.closest('.bee__letra');
       if (!hex) return;
       ev.preventDefault();
-      desliza = { id: ev.pointerId, ultima: hex };
+      desliza = { id: ev.pointerId, ultima: hex, camino: [], n: 0 };
       try { panal.setPointerCapture(ev.pointerId); } catch (e) { /* sin captura */ }
       marcar(hex);
+      dibujarTrazo();
     });
     panal.addEventListener('pointermove', (ev) => {
       if (!desliza || ev.pointerId !== desliza.id) return;
-      const hex = letraEn(ev.clientX, ev.clientY);
-      if (hex && hex !== desliza.ultima) { desliza.ultima = hex; marcar(hex); }
+      const h = letraEn(ev.clientX, ev.clientY);
+      if (!h) return;
+      // Salir de una letra y volver a entrar la repite (para palabras como "pollo")
+      if (!h.hex) desliza.ultima = null;
+      else if (h.hex !== desliza.ultima) { desliza.ultima = h.hex; marcar(h.hex); }
+      dibujarTrazo(h.px, h.py);
     });
     function soltarGesto(ev) {
       if (!desliza || ev.pointerId !== desliza.id) return;
+      const deslizo = desliza.n > 1 && ev.type === 'pointerup';
       desliza = null;
+      dibujarTrazo();
       panal.querySelectorAll('.activa').forEach((n) => n.classList.remove('activa'));
+      if (deslizo) enviar();
     }
     panal.addEventListener('pointerup', soltarGesto);
     panal.addEventListener('pointercancel', soltarGesto);
@@ -282,8 +317,8 @@
       pintarTodo();
     }
 
-    function pedirNueva() {
-      if (fase === 'jugando' && encontradas.length > 0 && !global.confirm('Si empezás un juego nuevo, perdés lo que llevás. Si querés guardar tu puntaje, tocá Terminar. ¿Seguimos?')) return;
+    async function pedirNueva() {
+      if (fase === 'jugando' && encontradas.length > 0 && !await global.Pasatiempos.confirmar('Si empezás un juego nuevo, perdés lo que llevás. Si querés guardar tu puntaje, tocá Terminar. ¿Seguimos?')) return;
       nueva();
     }
 
@@ -326,6 +361,7 @@
       else if (!lista.includes(w)) error = 'Esa palabra no está en mi lista.';
       if (error) {
         mensaje(error, 'mal');
+        global.Sonidos && global.Sonidos.efecto('error');
         campo.classList.remove('sacude');
         void campo.offsetWidth;
         campo.classList.add('sacude');
@@ -333,6 +369,7 @@
         return;
       }
       const ganados = puntosDe(w, mask);
+      global.Sonidos && global.Sonidos.efecto('acierto');
       encontradas.push(w);
       puntos += ganados;
       entrada = '';
@@ -345,10 +382,10 @@
       }
     }
 
-    function pedirTerminar() {
+    async function pedirTerminar() {
       if (fase === 'fin') return;
       if (!encontradas.length) { notificar('Todavía no encontraste ninguna palabra.'); return; }
-      if (!global.confirm('¿Terminar acá? Se guarda tu puntaje y se muestran las palabras que faltaban.')) return;
+      if (!await global.Pasatiempos.confirmar('Se guarda tu puntaje y se muestran las palabras que faltaban.', { titulo: '¿Terminar acá?', si: 'Sí, terminar', no: 'Seguir jugando' })) return;
       terminar(false);
     }
 

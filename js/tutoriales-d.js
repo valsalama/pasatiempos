@@ -76,7 +76,7 @@
       { texto: 'Ahora la secuencia tiene dos colores: el 1 y después el 4. Repetila en el mismo orden.', pista: 'Primero el 1, después el 4 (abajo a la derecha).', clic: ['p1', 'p4'], bien: 'Ronda 2 completa.' },
       { texto: 'Tres colores: 1, 4 y 2. Cada ronda suma uno más.', pista: 'El 1, el 4 y el 2, en ese orden.', clic: ['p1', 'p4', 'p2'], bien: 'Ronda 3 completa.' }
     ],
-    fin: 'Si te equivocás, la partida termina y tu puntaje es la cantidad de rondas completas. En el juego los colores se iluminan solos y también podés usar las teclas 1, 2, 3 y 4. Elegí la velocidad: cuanto más rápido, más difícil.'
+    fin: 'Si te equivocás, la partida termina y tu puntaje es la cantidad de rondas completas. En el juego los colores se iluminan solos y también podés usar las teclas del 1 al 8. Podés jugar con 4, 6 u 8 colores y elegir la velocidad: más colores y más rápido, más difícil.'
   }));
 
   /* ---------------- Pirámide matemática ---------------- */
@@ -187,33 +187,29 @@
 
   /* ---------------- Parking Jam ---------------- */
   T.registrar('parking-jam', () => {
-    const est = { b: 1, rojo: 0 }; // fila de arriba del auto vertical, columna izquierda del auto rojo
+    const est = { a: true, b: true }; // qué autos siguen en el estacionamiento
     const dib = (e) => {
       for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) {
-        const esB = c === 2 && (r === est.b || r === est.b + 1);
-        const esR = r === 1 && (c === est.rojo || c === est.rojo + 1);
-        e.t('p' + r + c, esR ? 'Auto' : '');
-        e.c('p' + r + c, (esR ? 'acento chica' : esB ? 'k2' : 'fija'));
+        const esA = est.a && r === 1 && c < 2;
+        const esB = est.b && c === 2 && (r === 1 || r === 2);
+        e.t('p' + r + c, esA ? '→' : esB ? '↓' : '');
+        e.c('p' + r + c, esA ? 'acento' : esB ? 'k2' : 'fija');
       }
     };
     const celdas = [];
     for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) {
-      const esB = c === 2 && (r === 1 || r === 2); const esR = r === 1 && c < 2;
-      celdas.push(cel('p' + r + c, esR ? 'Auto' : '', esR ? 'acento chica' : esB ? 'k2' : 'fija', esR || esB ? {} : inerte));
+      const esA = r === 1 && c < 2; const esB = c === 2 && (r === 1 || r === 2);
+      celdas.push(cel('p' + r + c, esA ? '→' : esB ? '↓' : '', esA ? 'acento' : esB ? 'k2' : 'fija', esA || esB ? {} : inerte));
     }
-    const ctl = [cel('u', '↑', 'fija'), cel('l', '←', 'fija'), cel('d', '↓', 'fija'), cel('r', '→', 'fija')];
     return {
-      grupos: [
-        g('tab', 4, celdas, { clase: 'tut-grupo--medio junto', rotulo: 'La salida está a la derecha de la segunda fila', etiqueta: 'Estacionamiento' }),
-        g('ctl', 4, ctl, { clase: 'tut-grupo--chico', rotulo: 'Mover el auto elegido', etiqueta: 'Flechas' })
-      ],
+      grupos: [g('tab', 4, celdas, { clase: 'tut-grupo--medio junto', etiqueta: 'Estacionamiento' })],
       pasos: [
-        { texto: 'Hay que sacar el auto de color por la derecha de su fila. Pero hay otro auto atravesado. Cada auto solo se mueve para adelante y para atrás. Tocá el auto vertical (el que bloquea) y después la flecha hacia abajo.', pista: 'Tocá el auto que está en la columna del medio y después ↓.', clic: [['p12', 'p22'], 'd'],
-          tras: (e, i) => { if (i === 1) { est.b = 2; dib(e); } }, bien: 'El camino quedó libre.' },
-        { texto: 'Ahora tocá tu auto de color y movelo dos veces a la derecha para sacarlo.', pista: 'Tocá el auto de color y después → dos veces.', clic: [['p10', 'p11'], 'r', 'r'],
-          tras: (e, i) => { if (i >= 1) { est.rojo += 1; dib(e); } }, bien: 'El auto de color salió.' }
+        { texto: 'Cada auto avanza hacia donde mira. El de color está trabado por el otro. Tocá primero el que mira hacia abajo.', pista: 'Tocá el auto de la columna del medio.', clic: [['p12', 'p22']],
+          tras: (e) => { est.b = false; dib(e); }, bien: 'Salió y quedó el camino libre.' },
+        { texto: 'Ahora tocá el auto de color.', pista: 'Tocá el auto de color.', clic: [['p10', 'p11']],
+          tras: (e) => { est.a = false; dib(e); }, bien: 'Estacionamiento vacío.' }
       ],
-      fin: 'Eso es todo: despejá el camino moviendo los demás autos. En el juego los arrastrás con el dedo o con el mouse, o los elegís con Tab y los movés con las flechas. Mover varias veces seguidas el mismo auto cuenta como un solo movimiento. Sale el mínimo de movimientos que te falta con Pista.'
+      fin: 'Sacá todos los autos con la menor cantidad de toques. Si tocás uno trabado, choca y vuelve, y el toque cuenta igual.'
     };
   });
 

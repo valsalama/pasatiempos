@@ -4,7 +4,7 @@
    - Tocá una letra del código (se marcan todas las iguales) y escribí la letra que creés que es, con el teclado
      de la compu o con el teclado en pantalla. Se completa en todos los lugares donde aparece.
    - Una letra no puede estar puesta en dos lugares del código a la vez.
-   - Tres niveles según el largo de la frase. En el fácil, además, te regalamos tres letras para empezar.
+   - Tres niveles según el largo de la frase. Las frases son largas; en fácil te regalamos cuatro letras y en medio, dos.
    - Revisar marca las letras mal puestas. Pista regala una letra (con pista no entra en las mejores marcas).
    - Cronómetro, guardado automático y mejores marcas por nivel. Las frases salen de palabras-criptograma.js. */
 (function (global) {
@@ -14,9 +14,9 @@
   const { el, notificar, celebrar } = global.Pasatiempos;
   const ALFA = 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ';
   const NIVELES = {
-    facil: { nombre: 'Fácil', min: 0, max: 24, regalo: 3 },
-    medio: { nombre: 'Medio', min: 25, max: 31, regalo: 0 },
-    dificil: { nombre: 'Difícil', min: 32, max: 999, regalo: 0 }
+    facil: { nombre: 'Fácil', min: 0, max: 115, regalo: 4 },
+    medio: { nombre: 'Medio', min: 116, max: 155, regalo: 2 },
+    dificil: { nombre: 'Difícil', min: 156, max: 9999, regalo: 0 }
   };
   const ORDEN = ['facil', 'medio', 'dificil'];
 
@@ -163,7 +163,7 @@
     function serializar() {
       if (fase !== 'jugando') return null;
       return {
-        nivel, idx, clave,
+        v: 2, nivel, idx, clave,
         usuario: ALFA.split('').map((k) => usuario[k] || ' ').join(''),
         dadas: ALFA.split('').map((k) => (dadas.has(k) ? '1' : '0')).join(''),
         pistas, ms: Math.round(crono.transcurrido)
@@ -206,8 +206,8 @@
       pintar();
     }
 
-    function pedirNueva(id) {
-      if (fase === 'jugando' && Object.keys(usuario).length > dadas.size && !global.confirm('Si empezás un juego nuevo, perdés la partida actual. ¿Seguimos?')) return;
+    async function pedirNueva(id) {
+      if (fase === 'jugando' && Object.keys(usuario).length > dadas.size && !await global.Pasatiempos.confirmar('Si empezás un juego nuevo, perdés la partida actual. ¿Seguimos?')) return;
       nueva(id);
     }
 
@@ -354,7 +354,7 @@
     /* --- Inicio --- */
     const guardado = Guardado.cargar(ID);
     let ok = false;
-    if (guardado && NIVELES[guardado.nivel] && Number.isInteger(guardado.idx) && global.FRASES_CRIPTOGRAMA && global.FRASES_CRIPTOGRAMA[guardado.idx]
+    if (guardado && guardado.v === 2 && NIVELES[guardado.nivel] && Number.isInteger(guardado.idx) && global.FRASES_CRIPTOGRAMA && global.FRASES_CRIPTOGRAMA[guardado.idx]
       && typeof guardado.clave === 'string' && guardado.clave.length === ALFA.length
       && typeof guardado.usuario === 'string' && guardado.usuario.length === ALFA.length
       && typeof guardado.dadas === 'string' && guardado.dadas.length === ALFA.length && /^[01]+$/.test(guardado.dadas)) {

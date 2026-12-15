@@ -33,7 +33,7 @@
 }
 .seg button {
   flex: 1 1 auto;
-  min-width: 0;
+  min-width: min-content;
   min-height: 38px;
   padding: 0 12px;
   border: 0;
@@ -347,6 +347,7 @@
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
+  -webkit-touch-callout: none;
   outline-offset: 4px;
 }
 .sl__celda {
@@ -509,20 +510,19 @@
   user-select: none;
   -webkit-user-select: none;
   outline-offset: 4px;
+  position: relative;
 }
+.lab__paredes { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 2; }
+.lab__paredes path { fill: none; stroke: var(--lab-pared, var(--contorno)); stroke-width: var(--g-lab); stroke-linecap: square; stroke-linejoin: miter; vector-effect: non-scaling-stroke; }
 .lab__celda {
   position: relative;
   aspect-ratio: 1;
   display: grid;
   place-items: center;
   box-sizing: border-box;
-  border: 0 solid var(--contorno);
+  border: 0;
   transition: background-color .25s;
 }
-.lab__celda.pn { border-top-width: var(--g-lab); }
-.lab__celda.pe { border-right-width: var(--g-lab); }
-.lab__celda.ps { border-bottom-width: var(--g-lab); }
-.lab__celda.po { border-left-width: var(--g-lab); }
 .lab__celda.paso { background: var(--par); }
 .lab__celda.pista { background: var(--marcador); }
 .lab__celda.inicio::before, .lab__celda.meta::before {
@@ -644,7 +644,7 @@
 .nono__tablero.resuelto .nono__celda { border-color: transparent; transition: border-color .4s; }
 .nono__tablero.resuelto .nono__celda.x::after { content: ""; }
 
-/* ---------- Crucigrama autodefinido ---------- */
+/* ---------- Crucigrama ---------- */
 .cru__barra {
   min-height: 3.2em;
   display: flex;
@@ -687,40 +687,41 @@
   overflow: hidden;
 }
 .cru__celda.letra { background: var(--superficie); cursor: pointer; }
-.cru__celda.letra.activa { background: var(--par); }
-.cru__celda.letra.sel { background: var(--sel); box-shadow: inset 0 0 0 3px var(--acento); }
+/* Palabra que se está editando: bien marcada en todos los diseños (antes apenas se notaba).
+   Va con outline y !important porque varios diseños pisan el fondo y la sombra de las celdas. */
+.cru__celda.letra.activa {
+  background: color-mix(in srgb, var(--sel) 70%, var(--acento)) !important;
+  outline: 2px solid color-mix(in srgb, var(--acento) 70%, transparent);
+  outline-offset: -2px;
+}
+.cru__celda.letra.sel {
+  background: var(--sel) !important;
+  outline: 4px solid var(--acento);
+  outline-offset: -4px;
+  box-shadow: inset 0 0 0 3px var(--acento);
+}
 .cru__celda.letra.error { background: var(--error-fondo); color: var(--error-texto); }
 .cru__letra {
   position: absolute;
   inset: 0;
   display: grid;
   place-items: center;
-  font: var(--w-titulo) calc(var(--u) * .55) var(--fuente-titulo);
+  padding-top: calc(var(--u) * .1);
+  font: var(--w-titulo) calc(var(--u) * .52) var(--fuente-titulo);
   color: var(--tinta);
 }
 .cru__celda.error .cru__letra { color: var(--error-texto); }
-.cru__celda.pista {
-  display: flex;
-  flex-direction: column;
-  background: var(--superficie-2);
-  border-color: var(--pista-borde);
-  cursor: pointer;
+.cru__num {
+  position: absolute;
+  top: 2px;
+  left: 3px;
+  z-index: 1;
+  font: var(--w-fuerte) calc(var(--u) * .24) / 1 var(--fuente);
+  font-variant-numeric: tabular-nums;
+  color: var(--tinta-suave);
+  pointer-events: none;
 }
-.cru__celda.pista:hover { background: var(--marcador); }
-.cru__def {
-  flex: 1 1 0;
-  min-height: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: .12em;
-  font: var(--w-fuerte) calc(var(--u) * .34) / 1 var(--fuente);
-  color: var(--tinta);
-}
-.cru__def.doble { font-size: calc(var(--u) * .27); }
-.cru__def + .cru__def { border-top: 1px dashed var(--pista-borde); }
-.cru__n { font-variant-numeric: tabular-nums; }
-.cru__flecha { flex: none; color: var(--acento); font-size: 1.25em; line-height: 1; }
+.cru__celda.sel .cru__num { color: var(--tinta); }
 .cru__celda.bloque {
   background: var(--bloque-bg);
   border-color: var(--bloque-borde);
@@ -830,13 +831,13 @@
 }
 .mem__cara {
   transform: scaleX(0);
-  color: hsl(var(--ph, 0) 68% var(--pl, 42%));
+  background: #fffdf8;
 }
-html[data-tema="oscuro"] .mem__cara { --pl: 68%; }
-.mem__cara svg { width: 58%; height: 58%; }
+.mem__cara img { width: 80%; height: 80%; object-fit: contain; pointer-events: none; -webkit-user-drag: none; }
 .mem__carta.abierta .mem__dorso { transform: scaleX(0); }
 .mem__carta.abierta .mem__cara { transform: scaleX(1); transition-delay: .12s; }
 .mem__carta.hallada { background: var(--par); border-color: var(--acento); box-shadow: none; }
+.mem__carta.hallada .mem__cara { background: color-mix(in srgb, var(--par) 55%, #fffdf8); }
 
 /* ---------- Puzzle deslizante ---------- */
 .pz { max-width: 460px; }
@@ -885,7 +886,7 @@ html[data-tema="oscuro"] .mem__cara { --pl: 68%; }
   background: transparent;
   color: inherit;
   cursor: pointer;
-  touch-action: manipulation;
+  touch-action: none; /* se arrastra con el dedo desde cualquier parte de la torre */
 }
 .han__torre::after {
   content: "";
@@ -1141,6 +1142,9 @@ html[data-tema="oscuro"] .mem__cara { --pl: 68%; }
 }
 .bee__panal { touch-action: none; user-select: none; -webkit-user-select: none; }
 .bee__letra.activa { filter: brightness(.82); }
+.bee__trazo { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; opacity: 0; }
+.bee__trazo.visible { opacity: 1; }
+.bee__trazo polyline { fill: none; stroke: var(--acento); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; opacity: .75; }
 .bee__letra.centro { background: var(--marcador); color: var(--sobre-marcador); }
 .bee__letra:hover:not(:disabled) { filter: brightness(.95); }
 .bee__letra:active:not(:disabled) { transform: translate(-50%, -50%) scale(.94); }
@@ -1259,3 +1263,11 @@ html[data-tema="oscuro"] .mem__cara { --pl: 68%; }
 /* ---------- Botones sin redondeo (las teclas y selectores de color también) ---------- */
 .wd__tecla, .mm__color, .an__slot, .an__ficha { border-radius: 0; }
 .jg__ayuda { margin: 18px 0 0; text-align: center; color: var(--tinta-suave); }
+
+/* ---------- Wordle: colores clásicos en todos los diseños ----------
+   Verde = letra en su lugar, amarillo = está en otro lugar, gris = no está.
+   Van con !important porque los diseños pintan las celdas a su manera y eso confundía. */
+:root { --wd-verde: #538d4e; --wd-amarillo: #b59f3b; --wd-gris: #6e7173; }
+.wd__celda.c, .wd__tecla.c { background: var(--wd-verde) !important; border-color: var(--wd-verde) !important; color: #fff !important; text-shadow: none !important; box-shadow: none !important; }
+.wd__celda.p, .wd__tecla.p { background: var(--wd-amarillo) !important; border-color: var(--wd-amarillo) !important; color: #fff !important; text-shadow: none !important; box-shadow: none !important; }
+.wd__celda.a, .wd__tecla.a { background: var(--wd-gris) !important; border-color: var(--wd-gris) !important; color: #fff !important; text-shadow: none !important; box-shadow: none !important; }

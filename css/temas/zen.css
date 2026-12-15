@@ -40,8 +40,8 @@ html[data-diseno^="zen-"] {
   --sombra-marco: none;
   --sombra-tablero: none;
   --sombra-dialogo: 0 30px 70px -30px rgba(30, 30, 25, .45);
-  --barra: transparent;
-  --barra-linea: transparent;
+  --barra: var(--hoja);
+  --barra-linea: rgba(43, 43, 43, .18);
 }
 
 html[data-diseno^="zen-"] body { letter-spacing: .01em; }

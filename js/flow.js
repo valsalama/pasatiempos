@@ -271,8 +271,8 @@
       pintar();
     }
 
-    function pedirNueva(tam) {
-      if (fase === 'jugando' && mov > 0 && !global.confirm('Si empezás un juego nuevo, perdés la partida actual. ¿Seguimos?')) return;
+    async function pedirNueva(tam) {
+      if (fase === 'jugando' && mov > 0 && !await global.Pasatiempos.confirmar('Si empezás un juego nuevo, perdés la partida actual. ¿Seguimos?')) return;
       nueva(tam);
     }
 

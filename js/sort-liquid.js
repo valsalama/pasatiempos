@@ -157,7 +157,8 @@
       botones = tubos.map((_, i) => {
         const b = el('button', { clase: 'lq__tubo', attrs: { type: 'button' } });
         for (let k = 0; k < CAP; k++) b.append(el('span', { clase: 'lq__seg' }));
-        b.addEventListener('click', () => tocar(i));
+        b.addEventListener('click', () => { if (arrastreHecho) { arrastreHecho = false; return; } tocar(i); });
+        b.dataset.i = String(i);
         zona.append(b);
         return b;
       });
@@ -249,6 +250,64 @@
       timers.push(setTimeout(() => { limpiar(); anim = null; pintar(); }, 820));
     }
 
+    /* Arrastrar y soltar: se toma un tubo, se lleva sobre otro y al soltar se vuelca.
+       Un toque sin arrastre sigue funcionando como antes (elegir y después tocar el destino). */
+    let arrastre = null;
+    let arrastreHecho = false;
+    function tuboBajo(x, y, salvo) {
+      for (const b of botones) {
+        if (b === salvo) continue;
+        const r = b.getBoundingClientRect();
+        if (x >= r.left - 6 && x <= r.right + 6 && y >= r.top - 30 && y <= r.bottom + 6) return Number(b.dataset.i);
+      }
+      return -1;
+    }
+    function marcarDestino(i) {
+      botones.forEach((b, k) => b.classList.toggle('lq__tubo--destino', k === i));
+    }
+    zona.addEventListener('pointerdown', (ev) => {
+      if (base.fase() === 'ganado' || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
+      const b = ev.target.closest && ev.target.closest('.lq__tubo');
+      if (!b) return;
+      const i = Number(b.dataset.i);
+      if (!tubos[i] || !tubos[i].length) return;
+      arrastre = { id: ev.pointerId, i, b, x0: ev.clientX, y0: ev.clientY, activo: false, destino: -1 };
+    });
+    zona.addEventListener('pointermove', (ev) => {
+      if (!arrastre || ev.pointerId !== arrastre.id) return;
+      const dx = ev.clientX - arrastre.x0, dy = ev.clientY - arrastre.y0;
+      if (!arrastre.activo) {
+        if (Math.hypot(dx, dy) < 10) return;
+        arrastre.activo = true;
+        cortarAnim();
+        sel = -1; pistaMov = null; pintar();
+        try { zona.setPointerCapture(ev.pointerId); } catch (e) { /* sin captura */ }
+        arrastre.b.classList.add('lq__tubo--arrastra');
+      }
+      ev.preventDefault();
+      arrastre.b.style.transform = 'translate(' + dx + 'px,' + dy + 'px) rotate(' + Math.max(-14, Math.min(14, dx / 8)) + 'deg)';
+      arrastre.destino = tuboBajo(ev.clientX, ev.clientY, arrastre.b);
+      marcarDestino(arrastre.destino);
+    });
+    function soltarArrastre(ev) {
+      if (!arrastre || ev.pointerId !== arrastre.id) return;
+      const a = arrastre;
+      arrastre = null;
+      if (!a.activo) return;
+      arrastreHecho = true;
+      setTimeout(() => { arrastreHecho = false; }, 0);
+      a.b.classList.remove('lq__tubo--arrastra');
+      a.b.style.transform = '';
+      marcarDestino(-1);
+      if (ev.type === 'pointerup' && a.destino >= 0) {
+        sel = a.i;
+        tocar(a.destino);
+        if (sel === a.destino) { sel = -1; pintar(); }
+      }
+    }
+    zona.addEventListener('pointerup', soltarArrastre);
+    zona.addEventListener('pointercancel', soltarArrastre);
+
     function tocar(i) {
       if (base.fase() === 'ganado') return;
       pistaMov = null;
@@ -258,6 +317,7 @@
       }
       if (sel === i) { sel = -1; pintar(); return; }
       if (!puedeVolcar(tubos, sel, i)) {
+        global.Sonidos && global.Sonidos.efecto('error');
         aviso.textContent = 'No se puede volcar ahí: tiene que estar vacío o tener el mismo color arriba, y con lugar.';
         if (tubos[i].length) sel = i; else sel = -1;
         pintar(); return;

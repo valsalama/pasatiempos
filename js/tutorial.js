@@ -92,6 +92,74 @@
 
     let escena, def, paso, toque, fallos, bien, aviso, verPista;
 
+    // Voz de cada diseño: título, rótulos, presentación, muletillas entre pasos, festejos y cierre.
+    // Así el "Cómo se juega" de cada juego se lee distinto en cada diseño.
+    const VOCES = {
+      clasico: { titulo: 'Cómo se juega', paso: (a, b) => 'Paso ' + a + ' de ' + b, fin: 'Terminaste', listo: 'Listo, a jugar', salir: 'Salir',
+        intro: (n) => 'Bienvenida a la aldea. Te cuento de a poco cómo se juega ' + n + '. ',
+        abre: ['', 'Ahora: ', 'Seguimos. ', 'Último detalle: '], bien: ['Muy bien. ', 'Eso es. ', 'Perfecto. '],
+        cierre: (n) => ' Ya sabés jugar ' + n + '. Cuando quieras, empezá una partida.' },
+      'rustico-01': { titulo: 'Manual del taller', paso: (a, b) => 'Pieza ' + a + ' de ' + b, fin: 'Obra terminada', listo: 'Al banco de trabajo', salir: 'Dejar la herramienta',
+        intro: (n) => 'En el taller, ' + n + ' se trabaja con paciencia, como la madera. ', abre: ['', 'Lijá este detalle: ', 'Ahora, con el formón: ', 'Ajustá la última pieza: '],
+        bien: ['Quedó a escuadra. ', 'Buen corte. ', 'Encastre perfecto. '], cierre: (n) => ' Con esto ya podés tallar tu propia partida de ' + n + '.' },
+      'rustico-02': { titulo: 'Reglas de la taberna', paso: (a, b) => 'Ronda ' + a + ' de ' + b, fin: 'Ronda ganada', listo: 'A la mesa', salir: 'Volver a la barra',
+        intro: (n) => 'Arrimá una silla, que el tabernero te explica ' + n + '. ', abre: ['', 'Otra ronda: ', 'Mirá bien la mesa: ', 'La última, prometido: '],
+        bien: ['Salud por eso. ', 'Jugada de la casa. ', 'Eso se festeja. '], cierre: (n) => ' La mesa de ' + n + ' es tuya. Que corra la próxima ronda.' },
+      'rustico-03': { titulo: 'Pergamino de instrucciones', paso: (a, b) => 'Folio ' + a + ' de ' + b, fin: 'Pergamino sellado', listo: 'Abrir el juego', salir: 'Enrollar',
+        intro: (n) => 'Este pergamino guarda el arte de ' + n + '. Leelo con calma. ', abre: ['', 'Dice el siguiente folio: ', 'Más abajo, en tinta vieja: ', 'Y al pie del pergamino: '],
+        bien: ['Bien leído. ', 'Así está escrito. ', 'Correcto, viajera. '], cierre: (n) => ' El secreto de ' + n + ' ya es tuyo.' },
+      'rustico-06': { titulo: 'Tratado de la biblioteca', paso: (a, b) => 'Capítulo ' + a + ' de ' + b, fin: 'Fin del tratado', listo: 'Pasar al salón', salir: 'Cerrar el libro',
+        intro: (n) => 'Tome asiento junto a la chimenea: este tratado explica ' + n + '. ', abre: ['', 'Prosigamos. ', 'Nótese lo siguiente: ', 'Para concluir: '],
+        bien: ['Impecable. ', 'Muy distinguido. ', 'Brillante deducción. '], cierre: (n) => ' Queda usted instruida en el noble arte de ' + n + '.' },
+      'pixel-01': { titulo: 'Instrucciones', paso: (a, b) => 'NIVEL ' + a + '/' + b, fin: 'STAGE CLEAR', listo: 'PRESS START', salir: 'EXIT',
+        intro: (n) => 'INSERT COIN. Bienvenida a ' + n + '. ', abre: ['', 'NEXT: ', 'BONUS: ', 'FINAL STAGE: '],
+        bien: ['+100 PTS. ', 'COMBO. ', 'HIGH SCORE. '], cierre: (n) => ' Ya estás lista para ' + n + '. Player 1, tu turno.' },
+      'pixel-10': { titulo: 'Manual de la red', paso: (a, b) => 'ESTACIÓN ' + a + '/' + b, fin: 'ACCESO CONCEDIDO', listo: 'SUBIR AL TREN', salir: 'DESCONECTAR',
+        intro: (n) => 'Último tren de la noche. El sistema carga ' + n + '. ', abre: ['', 'Próxima estación: ', 'Señal recibida: ', 'Terminal: '],
+        bien: ['Hackeo limpio. ', 'Paquete entregado. ', 'Puerta abierta. '], cierre: (n) => ' ' + n + ' desbloqueado en tu terminal.' },
+      'cozy-01-06': { titulo: 'Receta del juego', paso: (a, b) => 'Paso ' + a + ' de ' + b, fin: 'Recién salido del horno', listo: 'Servir', salir: 'Guardar para después',
+        intro: (n) => 'Con un café caliente, preparamos ' + n + ' juntas. ', abre: ['', 'Sumá este ingrediente: ', 'Ahora, a fuego lento: ', 'Para decorar: '],
+        bien: ['Qué rico. ', 'Punto justo. ', 'Esponjoso. '], cierre: (n) => ' Tu ' + n + ' está listo para disfrutar con una medialuna.' },
+      'cozy-02-09': { titulo: 'Cuaderno del jardín', paso: (a, b) => 'Hoja ' + a + ' de ' + b, fin: 'Floreció', listo: 'Al jardín', salir: 'Cerrar el cuaderno',
+        intro: (n) => 'Un domingo tranquilo para aprender ' + n + ' entre flores. ', abre: ['', 'Regá esto: ', 'Con cuidado, como una semilla: ', 'Y para que florezca: '],
+        bien: ['Brotó. ', 'Qué lindo. ', 'Va creciendo. '], cierre: (n) => ' Tu ' + n + ' ya tiene raíces. Que florezca.' },
+      'cozy-04-10': { titulo: 'Diario de viaje', paso: (a, b) => 'Parada ' + a + ' de ' + b, fin: 'Destino alcanzado', listo: 'Seguir viaje', salir: 'Marcar la página',
+        intro: (n) => 'Querido diario: hoy aprendí ' + n + '. ', abre: ['', 'En la siguiente parada: ', 'Anoté también esto: ', 'Antes de llegar: '],
+        bien: ['Buena ruta. ', 'Otro sello en el pasaporte. ', 'Bien encaminada. '], cierre: (n) => ' Una página más del viaje: ' + n + ' aprendido.' },
+      'clay-05': { titulo: 'Cómo se arma', paso: (a, b) => 'Bloque ' + a + ' de ' + b, fin: 'Torre terminada', listo: 'A construir', salir: 'Guardar los bloques',
+        intro: (n) => '¡A jugar con bloques! Así se arma ' + n + '. ', abre: ['', 'Apilá este: ', 'Otro bloquecito: ', 'El de arriba de todo: '],
+        bien: ['Encaja. ', 'Bien apilado. ', 'Qué torre. '], cierre: (n) => ' Ya sabés armar ' + n + ' bloque por bloque.' },
+      'zen-03': { titulo: 'El camino', paso: (a, b) => a + ' · ' + b, fin: 'En calma', listo: 'Comenzar', salir: 'Respirar',
+        intro: (n) => 'Respirá hondo. ' + n + ' se aprende sin apuro. ', abre: ['', 'Un trazo más: ', 'Con la mente quieta: ', 'Por último: '],
+        bien: ['Así. ', 'Fluye. ', 'Sereno. '], cierre: (n) => ' El camino de ' + n + ' está abierto.' },
+      'neon-03': { titulo: 'Manual retro', paso: (a, b) => 'TRACK ' + a + '/' + b, fin: 'PLAYBACK COMPLETO', listo: 'PLAY', salir: 'EJECT',
+        intro: (n) => 'Sintonizá la frecuencia: suena ' + n + '. ', abre: ['', 'Rebobiná y mirá: ', 'Subí el volumen: ', 'Último track: '],
+        bien: ['Aesthetic. ', 'Qué vibra. ', 'Totalmente radical. '], cierre: (n) => ' ' + n + ' en loop, cuando quieras.' },
+      'neon-02-10': { titulo: 'Briefing nocturno', paso: (a, b) => 'CALLE ' + a + '/' + b, fin: 'MISIÓN CUMPLIDA', listo: 'SALIR A LA CALLE', salir: 'VOLVER AL REFUGIO',
+        intro: (n) => 'Llueve en la ciudad y los carteles encienden ' + n + '. ', abre: ['', 'Doblá en la esquina: ', 'Bajo el cartel rojo: ', 'Al final del callejón: '],
+        bien: ['Limpio. ', 'Nadie te vio. ', 'Así se mueve la noche. '], cierre: (n) => ' La ciudad es tuya: ' + n + ' te espera.' },
+      'galaxia-02': { titulo: 'Bitácora estelar', paso: (a, b) => 'Órbita ' + a + ' de ' + b, fin: 'Misión cumplida', listo: 'Despegar', salir: 'Volver a la nave',
+        intro: (n) => 'Bitácora, día estelar: exploramos ' + n + '. ', abre: ['', 'Coordenadas nuevas: ', 'En la nebulosa: ', 'Aproximación final: '],
+        bien: ['Contacto. ', 'Señal estable. ', 'Órbita perfecta. '], cierre: (n) => ' Sistema ' + n + ' cartografiado.' },
+      'galaxia-03': { titulo: 'Manual del cohete', paso: (a, b) => 'Etapa ' + a + ' de ' + b, fin: '¡Aterrizaje!', listo: '¡Ignición!', salir: 'Abortar misión',
+        intro: (n) => '¡Atención, cadete! Hoy se entrena ' + n + '. ', abre: ['', 'Cuenta regresiva: ', 'Activá los propulsores: ', 'Última etapa: '],
+        bien: ['¡Bravo, cadete! ', '¡Propulsión total! ', '¡Rumbo correcto! '], cierre: (n) => ' ¡Ya pilotás ' + n + ' como una heroína del espacio!' },
+      'galaxia-04': { titulo: 'Cuaderno del observatorio', paso: (a, b) => 'Observación ' + a + ' de ' + b, fin: 'Registro completo', listo: 'Abrir la cúpula', salir: 'Cerrar el telescopio',
+        intro: (n) => 'Ajustemos el telescopio para estudiar ' + n + '. ', abre: ['', 'Se observa: ', 'Anotá en el cuaderno: ', 'Última medición: '],
+        bien: ['Medición precisa. ', 'Bien calibrado. ', 'Hallazgo confirmado. '], cierre: (n) => ' ' + n + ' queda registrado en tus cartas celestes.' },
+      'comic-04': { titulo: 'Función de dibujos', paso: (a, b) => 'Cuadro ' + a + ' de ' + b, fin: '¡Eso es todo, amigos!', listo: '¡Que empiece la función!', salir: 'Salir del cine',
+        intro: (n) => '¡Se apagan las luces y empieza el corto de ' + n + '! ', abre: ['', 'Siguiente cuadro: ', '¡Atención al saltito!: ', 'Gran final: '],
+        bien: ['¡Boing! ', '¡Ja, ja! ', '¡Qué gracia! '], cierre: (n) => ' Ya sos la estrella de ' + n + '.' },
+      'comic-05': { titulo: 'Expediente', paso: (a, b) => 'Pista ' + a + ' de ' + b, fin: 'Caso cerrado', listo: 'Tomar el caso', salir: 'Archivar',
+        intro: (n) => 'Era una noche lluviosa cuando el caso de ' + n + ' cayó en mi escritorio. ', abre: ['', 'Siguiente pista: ', 'Algo no cerraba: ', 'La verdad era esta: '],
+        bien: ['Buena deducción. ', 'Nada se te escapa. ', 'Elemental. '], cierre: (n) => ' El caso ' + n + ' está resuelto. Por ahora.' },
+      'comic-09': { titulo: '¡Instrucciones de uso!', paso: (a, b) => 'Paso ' + a + ' de ' + b, fin: '¡Satisfacción garantizada!', listo: '¡Probalo ya!', salir: 'Más tarde',
+        intro: (n) => '¡Nuevo y mejorado! Descubrí ' + n + ' en simples pasos. ', abre: ['', '¡Y eso no es todo!: ', '¡Atención!: ', '¡Lo mejor al final!: '],
+        bien: ['¡Increíble! ', '¡Así de fácil! ', '¡Como en la tele! '], cierre: (n) => ' ¡' + n + ', la diversión de toda la familia!' }
+    };
+    // Tras dos puntos, el texto del paso sigue en minúscula
+    const unir = (a, t) => (a.endsWith(': ') && t ? a + t.charAt(0).toLowerCase() + t.slice(1) : a + t);
+    const voz = () => VOCES[document.documentElement.getAttribute('data-diseno') || 'clasico'] || VOCES.clasico;
     const dlg = el('dialog', { clase: 'tut', attrs: { 'aria-labelledby': 'tut-titulo' } });
     const titulo = el('h2', { texto: 'Cómo se juega: ' + nombreJuego, attrs: { id: 'tut-titulo' } });
     const cerrar = el('button', { clase: 'btn-icono', attrs: { type: 'button', 'aria-label': 'Cerrar' } });
@@ -143,15 +211,19 @@
     function textos() {
       const total = def.pasos.length;
       const terminado = paso >= total;
-      lblPaso.textContent = terminado ? 'Terminaste' : 'Paso ' + (paso + 1) + ' de ' + total;
-      txtPaso.textContent = terminado ? def.fin : def.pasos[paso].texto;
-      txtBien.textContent = bien || '';
+      const v = voz();
+      titulo.textContent = v.titulo + ': ' + nombreJuego;
+      lblPaso.textContent = terminado ? v.fin : v.paso(paso + 1, total);
+      const base = terminado ? '' : def.pasos[paso].texto;
+      txtPaso.textContent = terminado ? def.fin + v.cierre(nombreJuego)
+        : (paso === 0 ? v.intro(nombreJuego) + base : unir(v.abre[paso % v.abre.length], base));
+      txtBien.textContent = bien ? v.bien[paso % v.bien.length] + bien : '';
       txtBien.hidden = !bien;
       const pista = !terminado && verPista ? (def.pasos[paso].pista || 'Tocá lo que tiene el contorno grueso.') : '';
       txtAviso.textContent = aviso || pista;
       txtAviso.hidden = !(aviso || pista);
       btnPista.hidden = terminado;
-      btnListo.textContent = terminado ? 'Listo, a jugar' : 'Salir';
+      btnListo.textContent = terminado ? v.listo : v.salir;
       btnListo.classList.toggle('btn--primario', terminado);
     }
 

@@ -241,8 +241,8 @@
       pintar();
     }
 
-    function pedirNueva() {
-      if (fase === 'jugando' && (errores || resueltos.length) && !global.confirm('Si empezás de nuevo, perdés la partida actual. ¿Seguimos?')) return;
+    async function pedirNueva() {
+      if (fase === 'jugando' && (errores || resueltos.length) && !await global.Pasatiempos.confirmar('Si empezás de nuevo, perdés la partida actual. ¿Seguimos?')) return;
       nueva();
     }
 

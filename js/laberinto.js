@@ -216,6 +216,25 @@
         celdasEl.push(c);
         tablero.append(c);
       }
+      // Paredes como un solo trazo continuo, sin cortes en las esquinas
+      let d = '';
+      for (let k = 0; k < n * n; k++) {
+        const x = k % n, y = Math.floor(k / n), p = paredes[k];
+        if (p & N) d += 'M' + x + ' ' + y + 'h1';
+        if (p & O) d += 'M' + x + ' ' + y + 'v1';
+        if ((p & E) && x === n - 1) d += 'M' + (x + 1) + ' ' + y + 'v1';
+        if ((p & S) && y === n - 1) d += 'M' + x + ' ' + (y + 1) + 'h1';
+      }
+      const ns = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(ns, 'svg');
+      svg.setAttribute('class', 'lab__paredes');
+      svg.setAttribute('viewBox', '0 0 ' + n + ' ' + n);
+      svg.setAttribute('preserveAspectRatio', 'none');
+      svg.setAttribute('aria-hidden', 'true');
+      const trazo = document.createElementNS(ns, 'path');
+      trazo.setAttribute('d', d);
+      svg.append(trazo);
+      tablero.append(svg);
       visitadas.forEach((v, k) => { if (v) celdasEl[k].classList.add('paso'); });
       celdasEl[pos].classList.add('yo');
       botonesTam && ORDEN.forEach((id) => botonesTam[id].setAttribute('aria-pressed', String(id === tam)));
@@ -260,8 +279,8 @@
       tablero.focus({ preventScroll: true });
     }
 
-    function pedirNueva(id) {
-      if (fase === 'jugando' && pasos > 0 && !global.confirm('Si empezás un juego nuevo, perdés la partida actual. ¿Seguimos?')) return;
+    async function pedirNueva(id) {
+      if (fase === 'jugando' && pasos > 0 && !await global.Pasatiempos.confirmar('Si empezás un juego nuevo, perdés la partida actual. ¿Seguimos?')) return;
       nueva(id);
     }
 

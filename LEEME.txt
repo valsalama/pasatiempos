@@ -1,0 +1,17 @@
+ENTREGA 10, ETAPA 5 (va encima de la etapa 4)
+
+Qué trae
+- "Partida en curso" en el menú, con la misma letra y el mismo fondo que el nombre del juego (sin cartelito ni otro color) en:
+  Carpintería y madera tallada, Fieltro de taberna y latón, Cuero repujado y pergamino, Biblioteca victoriana y terciopelo,
+  Cabina arcade clásica, Cyberpunk pixel de los 90, Novela gráfica noir y Publicidad vintage pop.
+- Ventana de diseños: imágenes nuevas sacadas de cómo se ve cada diseño hoy, más chicas y sin nombres.
+
+1) COPIAR (reemplazar), respetando las carpetas:
+   css/menu-diseno.css
+   css/selector.css
+   js/selector-diseno.js
+   img/disenos/  (los 20 archivos .webp, reemplazan a los que ya tenés)
+
+2) BORRAR: nada.
+
+3) Publicar con: vercel --prod

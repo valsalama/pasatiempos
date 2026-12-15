@@ -160,7 +160,41 @@
     return g;
   }
 
+  // Dibujos hechos a mano (js/dibujos-nonograma.js); se pueden espejar para que varíen más
+  function dibujosDe(n) {
+    const lista = (global.DibujosNonograma && global.DibujosNonograma[n]) || [];
+    return lista.map((d) => ({ nombre: d.nombre, sol: Array.from(d.filas.join(''), (ch) => (ch === '#' ? 1 : 0)) }));
+  }
+  function espejar(n, sol) {
+    const out = new Array(n * n);
+    for (let f = 0; f < n; f++) for (let c = 0; c < n; c++) out[f * n + c] = sol[f * n + (n - 1 - c)];
+    return out;
+  }
+  function nombreDibujo(n, sol) {
+    const s = sol.join('');
+    for (const d of dibujosDe(n)) {
+      if (d.sol.join('') === s || espejar(n, d.sol).join('') === s) return d.nombre;
+    }
+    return '';
+  }
+
   function generarNonograma(n) {
+    const lista = dibujosDe(n);
+    const ultimoId = 'nono:ultimo:' + n;
+    let previo = '';
+    const recordar = MODO !== 'diario'; // el del día tiene que ser igual para todas
+    if (recordar) try { previo = (global.Almacen && global.Almacen.leer(ultimoId)) || ''; } catch (e) { previo = ''; }
+    const opciones = lista.length > 1 ? lista.filter((d) => d.nombre !== previo) : lista;
+    if (opciones.length) {
+      const d = opciones[Math.floor(Math.random() * opciones.length)];
+      const sol = Math.random() < 0.5 ? espejar(n, d.sol) : d.sol.slice();
+      const { filas, cols } = pistasDelTablero(n, sol);
+      if (resolverPorLogica(n, filas, cols)) {
+        if (recordar) try { global.Almacen && global.Almacen.escribir(ultimoId, d.nombre); } catch (e) { /* sin guardado */ }
+        return { n, sol, filas, cols, logica: true, nombre: d.nombre };
+      }
+    }
+    // Respaldo: dibujo al azar con manchas
     const dens = (TAMANOS[n] || TAMANOS[10]).densidad;
     let ultimo = null;
     for (let intento = 0; intento < 400; intento++) {
@@ -175,7 +209,7 @@
     return ultimo;
   }
 
-  global.NonogramaMotor = { generarNonograma, resolverLinea, resolverPorLogica, pistasDeLinea, pistasDelTablero, TAMANOS };
+  global.NonogramaMotor = { generarNonograma, nombreDibujo, resolverLinea, resolverPorLogica, pistasDeLinea, pistasDelTablero, TAMANOS };
 
   /* ---------------------------------------------------------
      Guardado
@@ -372,9 +406,9 @@
       construir();
     }
 
-    function pedirNueva(id) {
+    async function pedirNueva(id) {
       const enCurso = fase === 'jugando' && celdas.some((v) => v !== 0);
-      if (enCurso && !global.confirm('Si empezás un juego nuevo, perdés la partida actual. ¿Seguimos?')) return;
+      if (enCurso && !await global.Pasatiempos.confirmar('Si empezás un juego nuevo, perdés la partida actual. ¿Seguimos?')) return;
       nueva(id);
     }
 
@@ -392,9 +426,9 @@
       crono.iniciar();
     }
 
-    function limpiar() {
+    async function limpiar() {
       if (fase === 'ganado' || celdas.every((v) => v === 0)) return;
-      if (!global.confirm('¿Borrar todo lo que pintaste y marcaste?')) return;
+      if (!await global.Pasatiempos.confirmar('Se borra todo lo que pintaste y marcaste.', { titulo: '¿Empezar de cero?', si: 'Sí, borrar', no: 'Cancelar' })) return;
       celdas = new Array(n * n).fill(0);
       pintarTodo();
       guardarYa();
@@ -471,7 +505,7 @@
       if (MODO === 'diario') {
         const rd = global.Diario.registrar(BASE, ms);
         celebrar({
-          titulo: 'Desafío del día resuelto',
+          titulo: nombreDibujo(n, sol) || 'Desafío del día resuelto',
           mensaje: 'Nonograma del día en ' + Cronometro.formatear(ms) + '.',
           detalle: rd.primera ? 'Quedó registrado en tu desafío de hoy. Racha: ' + rd.racha + (rd.racha === 1 ? ' día.' : ' días.') : 'Hoy ya habías registrado un resultado.',
           botones: [{ texto: 'Ver el menú', primario: true, alClick: () => { global.location.hash = '#/'; } }, { texto: 'Cerrar' }]
@@ -479,7 +513,7 @@
         return;
       }
       if (MODO === 'practica') {
-        celebrar({ titulo: 'Dibujo completo', mensaje: 'Práctica en ' + Cronometro.formatear(ms) + '. No suma al ranking.', botones: [{ texto: 'Cerrar', primario: true }] });
+        celebrar({ titulo: nombreDibujo(n, sol) || 'Dibujo completo', mensaje: 'Práctica en ' + Cronometro.formatear(ms) + '. No suma al ranking.', botones: [{ texto: 'Cerrar', primario: true }] });
         return;
       }
       if (pistasUsadas > 0) {
@@ -491,7 +525,7 @@
         else detalle = 'Tu mejor marca en este tamaño es ' + Cronometro.formatear(Records.mejor(ID, tam)) + '.';
       }
       celebrar({
-        titulo: 'Dibujo completo',
+        titulo: nombreDibujo(n, sol) || 'Dibujo completo',
         mensaje: 'Nonograma ' + TAMANOS[tam].nombre.toLowerCase() + ' en ' + Cronometro.formatear(ms) + '.',
         detalle,
         botones: [

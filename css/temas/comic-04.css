@@ -84,7 +84,6 @@ html[data-diseno="comic-04"] .barra::after {
   -webkit-mask: none;
   pointer-events: none;
 }
-html[data-diseno="comic-04"] .barra { position: relative; }
 html[data-diseno="comic-04"] .juego__titulo { color: #1a1a1a; }
 
 /* Grano y parpadeo de proyector sobre toda la página */
@@ -128,3 +127,4 @@ html[data-diseno="comic-04"] .ganaste__letra { animation: g-letra-saltar .6s cub
 
 /* La escena ya está dibujada en el fondo de historieta */
 html[data-diseno="comic-04"] .md__e { display: none; }
+html[data-diseno="comic-04"] #btn-cuenta.con-sesion::after { background: #c23a2b; box-shadow: 0 0 0 2px #1a1a1a; }

@@ -12,7 +12,7 @@
   const VOLUMEN = 0.05;
   const SELECTOR = 'button, a[href], .md-pieza, [role="button"], [role="gridcell"], [class*="__celda"], [class*="__tecla"], [class*="__ficha"], [class*="__carta"]';
   // Un tono distinto por diseño para que cada máquina suene un poco diferente
-  const TONOS = { 'pixel-01': 660, 'pixel-03': 740, 'pixel-10': 520 };
+  const TONOS = { 'pixel-01': 660, 'pixel-10': 520 };
 
   let ctx = null;
   let activo = false;

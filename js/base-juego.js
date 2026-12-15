@@ -99,9 +99,9 @@
       cfg.nueva(id, api);
     }
 
-    function pedirNueva(id) {
+    async function pedirNueva(id) {
       const hayAvance = cfg.hayAvance ? cfg.hayAvance() : mov > 0;
-      if (fase === 'jugando' && hayAvance && !global.confirm('Si empezás un juego nuevo, perdés la partida actual. ¿Seguimos?')) return;
+      if (fase === 'jugando' && hayAvance && !await global.Pasatiempos.confirmar('Si empezás un juego nuevo, perdés la partida actual. ¿Seguimos?')) return;
       nuevaPartida(id);
     }
 

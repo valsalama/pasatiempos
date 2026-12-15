@@ -306,11 +306,11 @@
       guardarYa();
     }
 
-    function pedirNueva(catId) {
+    async function pedirNueva(catId) {
       const enCurso = puntaje > 0 && fase !== 'perdida';
       const hayJugada = fase === 'jugando' && (letras.size > 0 || puntaje > 0);
       if ((enCurso || hayJugada) &&
-          !global.confirm(puntaje > 0
+          !await global.Pasatiempos.confirmar(puntaje > 0
             ? '¿Empezar de nuevo? Tu puntaje actual se guarda en las mejores marcas.'
             : 'Si empezás un juego nuevo, perdés la palabra actual. ¿Seguimos?')) {
         selCat.value = cat;

@@ -12,7 +12,7 @@ Dirección: https://pasatiempos.vercel.app/
 
 ## Juegos
 - Sudoku: Completá la grilla de 9×9 sin repetir números. Cuatro dificultades.
-- Crucigrama autodefinido: Las pistas van dentro del tablero, con flechas.
+- Crucigrama: Grilla llena, cada letra cruza una palabra horizontal y una vertical.
 - Sopa de letras: Encontrá todas las palabras escondidas. Elegí el tema y el tamaño.
 - Buscaminas: Despejá el tablero sin pisar ninguna mina.
 - 2048: Deslizá las fichas y fusioná números hasta llegar a 2048.

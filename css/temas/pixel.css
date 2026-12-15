@@ -177,3 +177,15 @@ html[data-diseno^="pixel-"][data-efectos="bajos"] .md-pieza { transition: none; 
 @keyframes px-subir { from { transform: translateY(100px); } to { transform: none; } }
 @keyframes px-rebote { 0% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 @keyframes px-parpadeo { 0% { opacity: 1; } 50% { opacity: 0; } }
+
+/* ---------- Números legibles ----------
+   Press Start 2P es demasiado cuadrada para números chicos (8, 3 y 0 se confundían).
+   En las fichas y celdas con números va VT323 (letra de terminal), que sigue siendo pixel pero cada número se distingue.
+   font-size-adjust la agranda para que ocupe lo mismo que la letra anterior. */
+html[data-diseno^="pixel-"] :is(.sdk__celda, .sdk__notas, .sdk__tecla, .pr__casilla, .pr__tecla, .bm__celda, .bm__estado, .d48__ficha, .pz__num, .nono__pc, .nono__pf, .mm__n, .dato__valor, .demo__reloj, .ll__num, .rk__pos, .rk__valor, .dia-hecho__valor, .records td, .records__valor) {
+  font-family: "VT323", "Courier New", monospace;
+  font-weight: 400;
+  font-size-adjust: .62;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}

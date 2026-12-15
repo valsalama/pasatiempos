@@ -5,7 +5,7 @@
      Van en el orden de las familias, pero sin encabezados.
    - Cada opción es un radio de verdad (se maneja con teclado y lector de pantalla).
    - Al elegir, Diseno.establecer() carga el CSS del diseño; mientras carga, la opción dice "Cargando".
-     Si falla, se muestra el error dentro de la ventana y queda el diseño anterior.
+     Cuando carga, la ventana se cierra sola. Si falla, se muestra el error dentro de la ventana y queda el diseño anterior.
    - Las vistas previas son imágenes de img/disenos/<id>.webp. Los textos van con textContent. */
 (function (global) {
   'use strict';
@@ -91,7 +91,7 @@
     ui.dlg.querySelectorAll('input[name="sd-diseno"]').forEach((input) => {
       input.checked = input.value === actual;
       const est = input.closest('.sd-op').querySelector('.sd-op__estado');
-      est.textContent = input.checked ? 'Puesto' : '';
+      est.textContent = '';
     });
   }
 
@@ -111,7 +111,7 @@
     global.Diseno.establecer(id).then((ok) => {
       etiqueta.classList.remove('sd-op--cargando');
       marcarActual();
-      if (ok) ui.notificar('Diseño cambiado.');
+      if (ok) ui.cerrarDialogo(ui.dlg); // al elegir, la ventana se cierra sola; si falla, queda abierta con el error
     });
   }
 

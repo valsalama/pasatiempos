@@ -1,7 +1,7 @@
 /* ==========================================================
    Pasatiempos · temas/zen-03.css
    5.03 Tinta sumi-e y acuarela
-   Papel washi claro con manchas de tinta y salpicaduras, sello rojo (hanko),
+   Papel washi claro con manchas de tinta y salpicaduras, sin sellos rojos,
    letras serif negras y un ensō (círculo de pincel) detrás de cada juego del menú.
    ========================================================== */
 
@@ -74,29 +74,6 @@ html[data-diseno="zen-03"] body::before {
 @keyframes z03-tinta { from { opacity: 0; transform: scale(.92); } to { opacity: .85; transform: none; } }
 html[data-diseno="zen-03"][data-efectos="completos"] body::before { animation: z03-tinta 1.6s ease-out both; }
 
-/* Sello rojo en la esquina de la tarjeta del juego */
-html[data-diseno="zen-03"] #vista-juego:not([hidden])::after {
-  content: "";
-  position: absolute;
-  right: 18px;
-  bottom: 18px;
-  width: 42px;
-  height: 42px;
-  background: url("../../img/temas/zen-hanko.svg") center / contain no-repeat;
-  opacity: .9;
-  pointer-events: none;
-}
-/* Al ganar, el sello se estampa */
-@keyframes z03-sello { 0% { transform: scale(2.4) rotate(-10deg); opacity: 0; } 60% { transform: scale(.92) rotate(2deg); opacity: 1; } 100% { transform: none; } }
-html[data-diseno="zen-03"] .celebracion::before {
-  content: "";
-  display: block;
-  width: 56px;
-  height: 56px;
-  margin: 0 auto 6px;
-  background: url("../../img/temas/zen-hanko.svg") center / contain no-repeat;
-}
-html[data-diseno="zen-03"][data-efectos="completos"] dialog[open] .celebracion::before { animation: z03-sello .5s cubic-bezier(.2, .8, .3, 1.2) .15s both; }
 
 /* Palabra encontrada: trazo de pincel en lugar de resaltado de color */
 html[data-diseno="zen-03"] .sl__celda { font-family: var(--fuente-titulo); }
@@ -108,19 +85,9 @@ html[data-diseno="zen-03"] .md__item:nth-child(3n+2) .md-pieza__pantalla { trans
 html[data-diseno="zen-03"] .md__item:nth-child(3n+2) .md-pieza__icono { transform: rotate(-120deg); }
 html[data-diseno="zen-03"] .md__item:nth-child(3n) .md-pieza__pantalla { transform: rotate(230deg); }
 html[data-diseno="zen-03"] .md__item:nth-child(3n) .md-pieza__icono { transform: rotate(-230deg); }
-html[data-diseno="zen-03"] .md-pieza--curso::after {
-  content: "";
-  position: absolute;
-  right: 12px;
-  top: 12px;
-  width: 22px;
-  height: 22px;
-  background: url("../../img/temas/zen-hanko.svg") center / contain no-repeat;
-}
 
 /* ---------- Ganaste ---------- */
 @property --z03-ang { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
-html[data-diseno="zen-03"] .celeb--ganaste .celebracion::before { display: none; }
 html[data-diseno="zen-03"] .ganaste__luz { background: #f6f1e6; }
 html[data-diseno="zen-03"] .ganaste__ilus { width: 160px; height: 160px; margin-left: -80px; top: 8px; background-image: url("../../img/ganaste/zen-03.svg"); -webkit-mask: conic-gradient(from 20deg, #000 var(--z03-ang), transparent 0); mask: conic-gradient(from 20deg, #000 var(--z03-ang), transparent 0); animation: z03-pincel 1.4s cubic-bezier(.5, 0, .3, 1) both; }
 html[data-diseno="zen-03"] .ganaste__p { display: none; }

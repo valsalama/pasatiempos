@@ -231,9 +231,9 @@
       pintar();
     }
 
-    function reiniciar() {
+    async function reiniciar() {
       if (!movs.length || base.fase() === 'ganado') return;
-      if (!global.confirm('¿Volver al comienzo de este nivel?')) return;
+      if (!await global.Pasatiempos.confirmar('Las cajas vuelven a su lugar de inicio.', { titulo: '¿Reiniciar el nivel?', si: 'Sí, reiniciar', no: 'Seguir jugando' })) return;
       movs = '';
       repetir(movs);
       base.ponerMov(0);

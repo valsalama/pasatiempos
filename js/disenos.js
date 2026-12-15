@@ -23,9 +23,10 @@
 (function (global) {
   'use strict';
 
-  const VERSION = '4'; // subir este número cuando cambie el CSS de un tema, para que no quede viejo en caché
+  const VERSION = '8'; // subir este número cuando cambie el CSS de un tema, para que no quede viejo en caché
   const CLAVE = 'diseno';
   const CLAVE_EFECTOS = 'efectos';
+  const INICIAL = 'comic-09'; // Publicidad vintage: lo ve quien todavía no eligió diseño (o tenía uno que ya no existe)
   const ID_OK = /^[a-z0-9-]{3,30}$/;
   const html = document.documentElement;
 
@@ -52,7 +53,6 @@
     { id: 'rustico-06', familia: 'rustico', hoja: '1.06', nombre: 'Biblioteca victoriana y terciopelo', muestra: ['#5b1a2a', '#c9a45c', '#1f2b24'], listo: true, tono: 'claro', comun: true, evitar: ['buscaminas', 'lights-out'] },
 
     { id: 'pixel-01', familia: 'pixel', hoja: '2.01', nombre: 'Cabina arcade clásica', muestra: ['#101018', '#ffd23f', '#e8402e'], listo: true, tono: 'oscuro', comun: true, js: 'pixel', evitar: [] },
-    { id: 'pixel-03', familia: 'pixel', hoja: '2.03', nombre: 'Neón vaporwave arcade', muestra: ['#2a0b4a', '#ff4fd8', '#33e1ff'], listo: true, tono: 'oscuro', comun: true, js: 'pixel', evitar: [] },
     { id: 'pixel-10', familia: 'pixel', hoja: '2.10', nombre: 'Cyberpunk pixel de los 90', muestra: ['#0d0f1e', '#00f0c8', '#ff3a6e'], listo: true, tono: 'oscuro', comun: true, js: 'pixel', evitar: [] },
 
     { id: 'cozy-01-06', familia: 'cozy', hoja: '3.01 + 3.06', nombre: 'Café mañanero y pastelería', muestra: ['#f6ead6', '#c98b5a', '#6b3f2a'], listo: true, tono: 'claro', comun: true, evitar: ['mahjong'] },
@@ -62,10 +62,8 @@
     { id: 'clay-05', familia: 'clay', hoja: '4.05', nombre: 'Bloques de madera pintada', muestra: ['#f3dfb8', '#e8453c', '#2f7fd8'], listo: true, tono: 'claro', evitar: [] },
 
     { id: 'zen-03', familia: 'zen', hoja: '5.03', nombre: 'Tinta sumi-e y acuarela', muestra: ['#f7f3ea', '#2b2b2b', '#b8463a'], listo: true, tono: 'claro', comun: true, evitar: ['sort-liquid', 'simon'] },
-    { id: 'zen-08', familia: 'zen', hoja: '5.08', nombre: 'Silencio botánico', muestra: ['#eef1ea', '#7d9a7a', '#3c4a3b'], listo: true, tono: 'claro', comun: true, evitar: [] },
 
     { id: 'neon-03', familia: 'neon', hoja: '6.03', nombre: 'Vaporwave cyber-grid', muestra: ['#1a0730', '#ff3fd0', '#3ff4ff'], listo: true, tono: 'oscuro', comun: true, evitar: [] },
-    { id: 'neon-07', familia: 'neon', hoja: '6.07', nombre: 'Neón underground', muestra: ['#0b0b10', '#ff2d55', '#39ff88'], listo: true, tono: 'oscuro', comun: true, evitar: [] },
     { id: 'neon-02-10', familia: 'neon', hoja: '6.02 + 6.10', nombre: 'Neo-Tokyo y megalópolis nocturna', muestra: ['#090d1f', '#ff4f9a', '#4fd8ff'], listo: true, tono: 'oscuro', comun: true, evitar: [] },
 
     { id: 'galaxia-02', familia: 'galaxia', hoja: '8.02', nombre: 'Nebulosa profunda', muestra: ['#0a0820', '#8b5cf6', '#f472b6'], listo: true, tono: 'oscuro', comun: true, evitar: [] },
@@ -251,22 +249,25 @@
   /* ---------- Arranque ---------- */
   aplicarEfectos();
   (function inicial() {
-    const guardado = Almacen.leer(CLAVE, 'clasico');
-    if (guardado !== 'clasico' && disponible(guardado)) {
-      actual = guardado;
-      pintar();
-      cargarTema(porId(guardado), true).then(() => poner(guardado), () => {
-        // Si el tema no carga (sin conexión, archivo borrado), se vuelve al clásico sin romper nada
-        Almacen.escribir(CLAVE, 'clasico');
-        poner('clasico');
-      });
-    }
+    const guardado = Almacen.leer(CLAVE, '');
+    if (guardado === 'clasico') return; // eligió la aldea
+    const id = guardado && disponible(guardado) ? guardado : INICIAL;
+    if (!disponible(id)) return;
+    actual = id;
+    pintar();
+    cargarTema(porId(id), true).then(() => poner(id), () => {
+      // Si el tema no carga (sin conexión, archivo borrado), queda la aldea sin romper nada
+      if (guardado) Almacen.escribir(CLAVE, 'clasico');
+      poner('clasico');
+    });
   })();
 
   global.Diseno = {
     familias() { return FAMILIAS.slice(); },
     lista() { return DISENOS.map((d) => Object.assign({}, d)); },
     actual() { return actual; },
+    /* true si la persona eligió un diseño en este navegador (no es el inicial por defecto) */
+    elegido() { return Almacen.leer(CLAVE, '') !== ''; },
     /* Lo llama app.js al abrir un juego (id) o al volver al menú (null) */
     alAbrir(idJuego) {
       juegoAbierto = typeof idJuego === 'string' ? idJuego : null;

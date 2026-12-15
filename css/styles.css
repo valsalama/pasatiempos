@@ -46,7 +46,11 @@ a { color: inherit; }
   border-bottom: var(--g-fuerte) var(--linea-estilo) var(--barra-linea);
   -webkit-backdrop-filter: var(--desenfoque);
   backdrop-filter: var(--desenfoque);
+  /* La barra no se selecciona como texto: si no, al arrastrar desde ahí se seleccionaba media página */
+  -webkit-user-select: none;
+  user-select: none;
 }
+.barra a, .barra svg { -webkit-user-drag: none; }
 
 .marca {
   display: inline-flex;
@@ -305,6 +309,17 @@ dialog.celeb--ganaste { width: min(440px, calc(100% - 24px)); }
 }
 .celeb--ganaste .celebracion__botones { margin-top: 6px; padding: 0 18px; }
 
+/* Pregunta (reemplaza al aviso del navegador): la escena del diseño quieta y más baja, con el título visible */
+dialog.celeb--pregunta { width: min(420px, calc(100% - 24px)); }
+.celeb--pregunta .celebracion { padding: 0 0 22px; }
+.celeb--pregunta .celebracion__confeti.ganaste,
+.celeb--pregunta .ganaste--pregunta { position: relative; inset: auto; --g-alto: 120px; }
+.ganaste--pregunta .ganaste__ilus { top: 14px; width: 92px; height: 92px; margin-left: -46px; }
+.ganaste--pregunta, .ganaste--pregunta * { animation: none !important; transition: none !important; }
+.celeb--pregunta .celebracion h2 { margin: 16px 18px 0; font-size: clamp(1.4rem, 5.5vw, 1.9rem); }
+.celeb--pregunta .celebracion p { margin: 8px 20px 0; }
+.celeb--pregunta .celebracion__botones { margin-top: 18px; padding: 0 18px; }
+
 .ganaste {
   --g-alto: 250px;
   position: relative;
@@ -429,8 +444,11 @@ html[data-efectos="bajos"] .ganaste__p { display: none; }
   max-width: calc(100% - 32px);
   padding: 11px 20px;
   border-radius: var(--r-pill);
-  background: var(--tinta);
-  color: var(--hoja);
+  /* Mismos colores que las ventanas de cada diseño (antes era tinta sobre hoja y en varios diseños quedaba ilegible) */
+  background: var(--toast-fondo, var(--superficie));
+  color: var(--toast-texto, var(--tinta));
+  border: var(--g) solid var(--contorno, var(--borde));
+  box-shadow: 0 8px 24px -6px rgba(0, 0, 0, .45);
   font-weight: var(--w-fuerte);
   font-size: .95rem;
   text-align: center;
@@ -526,7 +544,19 @@ html[data-efectos="bajos"] .ganaste__p { display: none; }
 .dia-hecho__valor { margin: 4px 0 10px; font-family: var(--fuente-titulo); font-weight: var(--w-titulo); font-size: 2rem; color: var(--acento); }
 
 /* ---------- Nube: cuenta y ranking ---------- */
-.btn-icono.con-sesion { background: var(--acento); border-color: var(--btn-p-borde); color: var(--sobre-acento); }
+/* Con sesión, el botón de cuenta se ve igual que los otros de la barra (toma los colores de cada diseño)
+   y suma un punto chico del color de acento para avisar que hay sesión iniciada */
+#btn-cuenta { position: relative; }
+#btn-cuenta.con-sesion::after {
+  content: "";
+  position: absolute;
+  top: 1px; right: 1px;
+  width: 11px; height: 11px;
+  border-radius: 50%;
+  background: var(--acento);
+  box-shadow: 0 0 0 2px var(--barra);
+  pointer-events: none;
+}
 .nube { display: flex; flex-direction: column; gap: 12px; padding-bottom: 20px; }
 .nube p { margin: 0; }
 .nube__form { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }

@@ -1,7 +1,7 @@
 /* ==========================================================
    Pasatiempos · temas/neon-03.css
    6.03 Vaporwave cyber-grid
-   Atardecer violeta, sol de franjas y montañas con aristas de neón (img/temas/vapor-horizonte.svg), techo de grilla y un suelo de grilla
+   Atardecer con sol de franjas y palmeras de neón (img/temas/vapor-atardecer*.webp, IA), techo de grilla y un suelo de grilla
    en perspectiva que avanza. Tubos magenta y cian.
    ========================================================== */
 
@@ -62,9 +62,12 @@ html[data-diseno="neon-03"] body::before,
 html[data-diseno="neon-03"] body::after { content: ""; position: fixed; z-index: -1; pointer-events: none; }
 html[data-diseno="neon-03"] body::before {
   left: 0; right: 0;
-  bottom: 40vh;
-  height: min(52vh, 42vw);
-  background: url("../../img/temas/vapor-horizonte.svg") center bottom / auto 100% no-repeat;
+  top: 0; bottom: 40vh;
+  /* Atardecer con sol de franjas y palmeras de neón (imagen generada con IA) */
+  background: url("../../img/temas/vapor-atardecer.webp") center bottom / cover no-repeat;
+}
+@media (max-width: 759px) {
+  html[data-diseno="neon-03"] body::before { background-image: url("../../img/temas/vapor-atardecer-movil.webp"); }
 }
 /* Techo de grilla violeta que se pierde hacia el horizonte */
 html[data-diseno="neon-03"]::before {

@@ -1,8 +1,10 @@
-/* crucigrama.js · Etapa 6: Crucigrama autodefinido (estilo Cripti)
-   - Las casillas grises del tablero muestran el número de la definición y una flecha que indica hacia dónde va la
-     palabra (→ hacia la derecha, ↓ hacia abajo). La definición completa se lee arriba del tablero y en la lista.
-     Una casilla puede tener dos definiciones. Se mezclan definiciones fáciles y difíciles.
-   - Cada crucigrama se arma al azar con las palabras de palabras.js.
+/* crucigrama.js · Etapa 6: Crucigrama de grilla llena (estilo americano)
+   - Casi todas las casillas son letras y cada letra forma parte de una palabra horizontal y de una vertical.
+     Las casillas negras son pocas y simétricas. Cada palabra lleva un número en su primera casilla y su
+     definición se lee arriba del tablero y en la lista. Se mezclan definiciones fáciles y difíciles.
+   - Las grillas no se arman en el navegador: vienen ya resueltas de js/grillas-crucigrama.js (generadas aparte,
+     con todas las palabras de palabras.js) y el juego elige una al azar. A veces la muestra traspuesta
+     (filas por columnas), que también es válida. Las definiciones salen de palabras.js en cada partida.
    - Se juega tocando una casilla (si tocás de nuevo cambia de dirección) y escribiendo con el teclado de la compu
      o con el teclado en pantalla. También podés tocar una definición de la lista.
    - Con la tecla Tab pasás a la definición siguiente (Shift + Tab, a la anterior).
@@ -13,30 +15,23 @@
   const BASE = 'crucigrama';
   let ID = BASE;            // 'crucigrama', 'crucigrama-diario' o 'crucigrama-practica'
   let MODO = 'libre';       // 'libre' | 'diario' | 'practica'
-  let soloDificiles = false; // el desafío del día usa únicamente definiciones difíciles
+  let soloDificiles = false; // el desafío del día prefiere las definiciones difíciles
   const { el, notificar, celebrar } = global.Pasatiempos;
 
   const TAMANOS = {
-    chico: { nombre: 'Chico', f: 9, c: 9, objetivo: 0.6 },
-    mediano: { nombre: 'Mediano', f: 11, c: 11, objetivo: 0.6 },
-    grande: { nombre: 'Grande', f: 13, c: 13, objetivo: 0.6 },
-    // Solo para el desafío del día: 13×13 con definiciones difíciles. No aparece en los botones.
-    diario: { nombre: 'Desafío del día', f: 13, c: 13, objetivo: 0.62 }
+    chico7: { nombre: 'Chico', f: 7, c: 7 },
+    mediano9: { nombre: 'Mediano', f: 9, c: 9 },
+    grande11: { nombre: 'Grande', f: 11, c: 11 },
+    // Solo para el desafío del día: 11×11 con definiciones difíciles. No aparece en los botones.
+    diario: { nombre: 'Desafío del día', f: 11, c: 11 }
   };
-  const ORDEN = ['chico', 'mediano', 'grande'];
+  const ORDEN = ['chico7', 'mediano9', 'grande11'];
   const FILAS_TECLADO = ['QWERTYUIOP', 'ASDFGHJKLÑ', 'ZXCVBNM'];
+  const VERSION_GUARDADO = 2;
 
   const azar = (k) => Math.floor(Math.random() * k);
-  function mezclar(lista) {
-    const a = lista.slice();
-    for (let i = a.length - 1; i > 0; i--) {
-      const j = azar(i + 1);
-      [a[i], a[j]] = [a[j], a[i]];
-    }
-    return a;
-  }
 
-  // Mezcla definiciones fáciles y difíciles (estilo autodefinido de diario)
+  // Mezcla definiciones fáciles y difíciles (las difíciles empiezan con * en palabras.js)
   function elegirDefinicion(e) {
     const dif = e.dificiles || [];
     const faciles = e.d || [];
@@ -45,142 +40,79 @@
   }
 
   /* ---------------------------------------------------------
-     Generador
-     Casillas: tipo 0 = vacía (después queda como bloque), 1 = letra, 2 = casilla de definición
+     Grillas: cada una es un texto de F×C letras, con # en las casillas negras
      --------------------------------------------------------- */
-  function armar(F, C, maxLen, entradas, objetivo) {
-    const tipo = new Array(F * C).fill(0);
-    const letra = new Array(F * C).fill('');
-    let slots = [];
-    const usadas = new Set();
-    const porLargo = {};
-    entradas.forEach((e) => { (porLargo[e.p.length] = porLargo[e.p.length] || []).push(e); });
+  let diccionario = null;
+  function definicionesDe(p) {
+    if (!diccionario) {
+      diccionario = new Map();
+      global.PalabrasCrucigrama.lista.forEach((e) => diccionario.set(e.p, e));
+    }
+    return diccionario.get(p) || null;
+  }
 
-    function valido() {
-      const claves = new Map();
-      for (const s of slots) claves.set(s.dir + s.r + ',' + s.c, s);
-      if (claves.size !== slots.length) return false;
-      for (let r = 0; r < F; r++) {
-        let c = 0;
-        while (c < C) {
-          if (tipo[r * C + c] !== 1) { c++; continue; }
-          let e = c;
-          while (e < C && tipo[r * C + e] === 1) e++;
-          if (e - c >= 2) {
-            const s = claves.get('h' + r + ',' + c);
-            if (!s || s.p.length !== e - c) return false;
+  // Palabras de una grilla: corridas de 2 o más letras, horizontales y verticales
+  function corridas(sol, F, C) {
+    const out = [];
+    for (const dir of ['h', 'v']) {
+      const A = dir === 'h' ? F : C, B = dir === 'h' ? C : F;
+      for (let a = 0; a < A; a++) {
+        let b = 0;
+        while (b < B) {
+          const idx = (k) => (dir === 'h' ? a * C + k : k * C + a);
+          if (!sol[idx(b)]) { b++; continue; }
+          let e = b;
+          while (e < B && sol[idx(e)]) e++;
+          if (e - b >= 2) {
+            const celdas = [];
+            for (let k = b; k < e; k++) celdas.push(idx(k));
+            out.push({ r: dir === 'h' ? a : b, c: dir === 'h' ? b : a, dir, celdas });
           }
-          c = e;
+          b = e;
         }
       }
-      for (let c = 0; c < C; c++) {
-        let r = 0;
-        while (r < F) {
-          if (tipo[r * C + c] !== 1) { r++; continue; }
-          let e = r;
-          while (e < F && tipo[e * C + c] === 1) e++;
-          if (e - r >= 2) {
-            const s = claves.get('v' + r + ',' + c);
-            if (!s || s.p.length !== e - r) return false;
-          }
-          r = e;
-        }
-      }
-      return true;
     }
+    return out;
+  }
 
-    function intentar(r, c, dir, conectar) {
-      const dr = dir === 'h' ? 0 : 1, dc = dir === 'h' ? 1 : 0;
-      const pr = r - dr, pc = c - dc;
-      if (pr < 0 || pc < 0) return false;
-      if (tipo[pr * C + pc] === 1 || tipo[r * C + c] === 2) return false;
-      // hasta dónde puede llegar la palabra
-      const patron = [];
-      for (let k = 0; k < maxLen; k++) {
-        const rr = r + dr * k, cc = c + dc * k;
-        if (rr >= F || cc >= C) break;
-        const t = tipo[rr * C + cc];
-        if (t === 2) break;
-        patron.push(t === 1 ? letra[rr * C + cc] : '');
-      }
-      if (patron.length < 3) return false;
-
-      // candidatas por largo
-      const porL = [];
-      for (let L = 3; L <= patron.length; L++) {
-        const rr = r + dr * L, cc = c + dc * L;
-        if (rr < F && cc < C && tipo[rr * C + cc] === 1) continue; // la palabra tendría que seguir
-        const fijas = patron.slice(0, L).filter(Boolean).length;
-        if (conectar && fijas === 0) continue;
-        if (fijas === L) continue; // no aporta letras nuevas
-        const lista = (porLargo[L] || []).filter((e) => {
-          if (usadas.has(e.p)) return false;
-          for (let k = 0; k < L; k++) if (patron[k] && patron[k] !== e.p[k]) return false;
-          return true;
-        });
-        if (lista.length) porL.push(lista);
-      }
-      if (!porL.length) return false;
-      const lista = porL[azar(porL.length)];
-      const e = lista[azar(lista.length)];
-
-      // aplicamos y validamos; si no sirve, deshacemos
-      const tipoAntes = tipo.slice(), letraAntes = letra.slice(), nSlots = slots.length;
-      if (tipo[pr * C + pc] === 0) tipo[pr * C + pc] = 2;
-      for (let k = 0; k < e.p.length; k++) {
-        const i = (r + dr * k) * C + (c + dc * k);
-        tipo[i] = 1;
-        letra[i] = e.p[k];
-      }
-      const def = elegirDefinicion(e);
-      slots.push({ r, c, dir, p: e.p, d: def });
-      if (!valido()) {
-        for (let i = 0; i < tipo.length; i++) { tipo[i] = tipoAntes[i]; letra[i] = letraAntes[i]; }
-        slots.length = nSlots;
-        return false;
-      }
-      usadas.add(e.p);
-      return true;
-    }
-
-    // Primera palabra: larga, arriba a la izquierda
-    for (let k = 0; k < 20 && !slots.length; k++) intentar(1, 1, azar(2) ? 'h' : 'v', false);
-
-    // Pasadas: primero palabras que cruzan con lo que ya hay; después, las que quepan
-    const posiciones = [];
-    for (let r = 1; r < F; r++) for (let c = 1; c < C; c++) { posiciones.push([r, c, 'h']); posiciones.push([r, c, 'v']); }
-    for (let pasada = 0; pasada < 8; pasada++) {
-      let puso = 0;
-      for (const [r, c, dir] of mezclar(posiciones)) {
-        if (intentar(r, c, dir, pasada < 4)) puso++;
-      }
-      const letras = tipo.filter((t) => t === 1).length;
-      if (letras / (F * C) >= objetivo + 0.1) break;
-      if (!puso && pasada >= 4) break;
-    }
-
-    return { F, C, tipo, letra, slots, letras: tipo.filter((t) => t === 1).length };
+  // Las últimas grillas jugadas de cada tamaño, para no repetirlas enseguida
+  function recientes(tamId) {
+    const v = Almacen.leer('crucigrama:vistas:' + tamId, []);
+    return Array.isArray(v) ? v.filter((x) => typeof x === 'string').slice(-40) : [];
   }
 
   function generarCrucigrama(tamId) {
     const cfg = TAMANOS[tamId];
     const F = cfg.f, C = cfg.c;
-    const maxLen = Math.min(8, Math.max(F, C) - 1);
-    // En el desafío del día solo entran palabras que tengan definición difícil
-    const entradas = global.PalabrasCrucigrama.lista.filter((e) => e.p.length <= maxLen && (!soloDificiles || (e.dificiles || []).length));
-    let mejor = null;
-    const t0 = Date.now();
-    for (let intento = 0; intento < 40; intento++) {
-      const r = armar(F, C, maxLen, entradas, cfg.objetivo);
-      if (!mejor || r.letras > mejor.letras) mejor = r;
-      // En el desafío del día no se corta por tiempo: así sale el mismo crucigrama en cualquier dispositivo
-      if (mejor.letras / (F * C) >= cfg.objetivo || (!(global.Diario && global.Diario.generando) && Date.now() - t0 > 600)) break;
+    const todas = (global.GrillasCrucigrama && global.GrillasCrucigrama[F]) || [];
+    if (!todas.length) throw new Error('No hay grillas de ' + F + '×' + C);
+    const diario = global.Diario && global.Diario.generando;
+    const vistas = diario ? [] : recientes(tamId);
+    const libres = todas.map((g, k) => k).filter((k) => !vistas.includes(F + ':' + k));
+    const opciones = libres.length ? libres : todas.map((g, k) => k);
+    for (let intento = 0; intento < 20; intento++) {
+      const k = opciones[azar(opciones.length)];
+      const plano = todas[k];
+      const trasponer = azar(2) === 1;
+      const sol = new Array(F * C);
+      for (let r = 0; r < F; r++) {
+        for (let c = 0; c < C; c++) {
+          const ch = trasponer ? plano[c * F + r] : plano[r * C + c];
+          sol[r * C + c] = ch === '#' ? '' : ch;
+        }
+      }
+      const slots = [];
+      let ok = true;
+      for (const s of corridas(sol, F, C)) {
+        const e = definicionesDe(s.celdas.map((i) => sol[i]).join(''));
+        if (!e) { ok = false; break; }
+        slots.push({ r: s.r, c: s.c, dir: s.dir, d: elegirDefinicion(e) });
+      }
+      if (!ok || !slots.length) continue;
+      if (!diario) Almacen.escribir('crucigrama:vistas:' + tamId, vistas.concat(F + ':' + k).slice(-40));
+      return { f: F, c: C, sol, slots };
     }
-    return {
-      f: F, c: C,
-      sol: mejor.letra.map((l, i) => (mejor.tipo[i] === 1 ? l : '')),
-      slots: mejor.slots.map((s) => ({ r: s.r, c: s.c, dir: s.dir, d: s.d }))
-    };
+    throw new Error('No encontré una grilla válida de ' + F + '×' + C);
   }
 
   global.CrucigramaMotor = { generarCrucigrama, TAMANOS };
@@ -196,33 +128,27 @@
         if (r >= F || c >= C || !puz.sol[r * C + c]) break;
         celdas.push(r * C + c);
       }
-      return {
-        r: s.r, c: s.c, dir: s.dir, d: s.d, celdas,
-        antes: (s.r - dr) * C + (s.c - dc),
-        palabra: celdas.map((i) => puz.sol[i]).join('')
-      };
+      return { r: s.r, c: s.c, dir: s.dir, d: s.d, celdas, inicio: celdas[0], palabra: celdas.map((i) => puz.sol[i]).join('') };
     });
-    // numeración por orden de lectura de la casilla de definición (la horizontal antes que la vertical)
-    slots.slice().sort((a, b) => (a.antes - b.antes) || (a.dir === 'h' ? -1 : 1) - (b.dir === 'h' ? -1 : 1))
-      .forEach((s, k) => { s.n = k + 1; });
+    // numeración clásica: por orden de lectura de la primera casilla; la horizontal y la vertical que
+    // empiezan en la misma casilla comparten el número
+    const numeros = new Map();
+    slots.map((s) => s.inicio).sort((a, b) => a - b).forEach((i) => { if (!numeros.has(i)) numeros.set(i, numeros.size + 1); });
+    slots.forEach((s) => { s.n = numeros.get(s.inicio); });
     const celdaSlots = new Array(F * C).fill(null);
     slots.forEach((s) => s.celdas.forEach((i) => {
       celdaSlots[i] = celdaSlots[i] || { h: null, v: null };
       celdaSlots[i][s.dir] = s;
     }));
-    const pistas = new Map(); // casilla de definición -> slots que salen de ella
-    slots.forEach((s) => {
-      if (!pistas.has(s.antes)) pistas.set(s.antes, []);
-      pistas.get(s.antes).push(s);
-    });
-    return { slots, celdaSlots, pistas };
+    const orden = slots.slice().sort((a, b) => (a.n - b.n) || (a.dir === 'h' ? -1 : 1));
+    return { slots, celdaSlots, numeros, orden };
   }
 
   /* ---------------------------------------------------------
      Guardado
      --------------------------------------------------------- */
   function validoGuardado(s) {
-    if (!s || !TAMANOS[s.tam] || typeof s.sol !== 'string' || typeof s.usuario !== 'string' || !Array.isArray(s.slots)) return false;
+    if (!s || s.v !== VERSION_GUARDADO || !TAMANOS[s.tam] || typeof s.sol !== 'string' || typeof s.usuario !== 'string' || !Array.isArray(s.slots)) return false;
     const { f: F, c: C } = TAMANOS[s.tam];
     if (s.sol.length !== F * C || s.usuario.length !== F * C) return false;
     if (!/^[A-ZÑ.]+$/.test(s.sol) || !/^[A-ZÑ.]+$/.test(s.usuario)) return false;
@@ -231,9 +157,10 @@
     return s.slots.every((q) => {
       if (!q || (q.dir !== 'h' && q.dir !== 'v') || typeof q.d !== 'string' || q.d.length > 200) return false;
       if (!Number.isInteger(q.r) || !Number.isInteger(q.c) || q.r < 0 || q.c < 0 || q.r >= F || q.c >= C) return false;
+      if (s.sol[q.r * C + q.c] === '.') return false;
       const dr = q.dir === 'h' ? 0 : 1, dc = q.dir === 'h' ? 1 : 0;
       const pr = q.r - dr, pc = q.c - dc;
-      if (pr < 0 || pc < 0 || s.sol[pr * C + pc] !== '.') return false;
+      if (pr >= 0 && pc >= 0 && s.sol[pr * C + pc] !== '.') return false;
       let largo = 0;
       while (q.r + dr * largo < F && q.c + dc * largo < C && s.sol[(q.r + dr * largo) * C + q.c + dc * largo] !== '.') largo++;
       return largo >= 2;
@@ -244,8 +171,8 @@
      Interfaz
      --------------------------------------------------------- */
   function crear(contenedor) {
-    let tam = 'chico';
-    let F = 9, C = 9;
+    let tam = 'chico7';
+    let F = 7, C = 7;
     let puz = null;
     let info = null;
     let usuario = [];
@@ -295,7 +222,7 @@
     const btnPausa = mk('Pausa', alternarPausa);
 
     const barra = el('div', { clase: 'cru__barra', attrs: { role: 'status', 'aria-live': 'polite' } });
-    const tablero = el('div', { clase: 'cru__tablero', attrs: { role: 'grid', 'aria-label': 'Crucigrama autodefinido' } });
+    const tablero = el('div', { clase: 'cru__tablero', attrs: { role: 'grid', 'aria-label': 'Crucigrama' } });
     const velo = el('div', { clase: 'jg__velo', attrs: { hidden: '' } },
       el('div', { texto: 'En pausa' }),
       (() => { const b = el('button', { clase: 'btn btn--primario', texto: 'Seguir', attrs: { type: 'button' } }); b.addEventListener('click', alternarPausa); return b; })());
@@ -352,16 +279,9 @@
       for (let i = 0; i < F * C; i++) {
         let nodo;
         if (puz.sol[i]) {
-          nodo = el('div', { clase: 'cru__celda letra', attrs: { role: 'gridcell', 'data-i': String(i) } },
-            el('span', { clase: 'cru__letra' }));
-        } else if (info.pistas.has(i)) {
-          nodo = el('div', { clase: 'cru__celda pista', attrs: { 'data-i': String(i) } });
-          const ss = info.pistas.get(i).slice().sort((a, b) => (a.dir === 'h' ? -1 : 1) - (b.dir === 'h' ? -1 : 1));
-          ss.forEach((s) => {
-            nodo.append(el('div', { clase: 'cru__def ' + (ss.length > 1 ? 'doble' : 'simple'), attrs: { title: s.d } },
-              el('span', { clase: 'cru__n', texto: String(s.n) }),
-              el('span', { clase: 'cru__flecha', texto: s.dir === 'h' ? '→' : '↓', attrs: { 'aria-hidden': 'true' } })));
-          });
+          nodo = el('div', { clase: 'cru__celda letra', attrs: { role: 'gridcell', 'data-i': String(i) } });
+          if (info.numeros.has(i)) nodo.append(el('span', { clase: 'cru__num', texto: String(info.numeros.get(i)), attrs: { 'aria-hidden': 'true' } }));
+          nodo.append(el('span', { clase: 'cru__letra' }));
         } else {
           nodo = el('div', { clase: 'cru__celda bloque', attrs: { 'aria-hidden': 'true' } });
         }
@@ -377,7 +297,7 @@
       listaH.replaceChildren();
       listaV.replaceChildren();
       itemsEl = [];
-      info.slots.slice().sort((a, b) => a.n - b.n).forEach((s) => {
+      info.orden.forEach((s) => {
         const b = el('button', { clase: 'cru__item', attrs: { type: 'button' } },
           el('span', { clase: 'cru__itemn', texto: s.n + '.' }),
           el('span', { texto: ' ' + s.d + ' (' + s.celdas.length + ')' }));
@@ -420,6 +340,7 @@
     function serializar() {
       if (fase === 'ganado' || !puz) return null;
       return {
+        v: VERSION_GUARDADO,
         tam,
         sol: puz.sol.map((l) => l || '.').join(''),
         usuario: puz.sol.map((l, i) => (l ? (usuario[i] || '.') : '.')).join(''),
@@ -451,7 +372,7 @@
       crono.reiniciar(ms || 0);
       if (jugando) crono.iniciar();
       // la primera casilla del primer horizontal
-      const primero = info.slots.slice().sort((a, b) => a.n - b.n)[0];
+      const primero = info.orden[0];
       sel = { i: primero.celdas[0], dir: primero.dir };
       construir();
     }
@@ -471,9 +392,9 @@
       empezar(generarCrucigrama(id), 0, null, 0, false);
     }
 
-    function pedirNueva(id) {
+    async function pedirNueva(id) {
       const enCurso = fase === 'jugando' && usuario.some(Boolean);
-      if (enCurso && !global.confirm('Si empezás un juego nuevo, perdés la partida actual. ¿Seguimos?')) return;
+      if (enCurso && !await global.Pasatiempos.confirmar('Si empezás un juego nuevo, perdés la partida actual. ¿Seguimos?')) return;
       nueva(id);
     }
 
@@ -527,7 +448,7 @@
     // Tab / Shift + Tab: pasar a la definición siguiente o anterior
     function cambiarPalabra(paso) {
       if (fase === 'ganado' || pausado) return;
-      const orden = info.slots.slice().sort((a, b) => a.n - b.n);
+      const orden = info.orden;
       const act = slotActivo();
       const k = act ? orden.indexOf(act) : -1;
       const sig = orden[(k + paso + orden.length) % orden.length];
@@ -567,10 +488,6 @@
         if (sel.i === i && s.h && s.v) dir = dir === 'h' ? 'v' : 'h';
         else if (!s[dir]) dir = dir === 'h' ? 'v' : 'h';
         seleccionar(i, dir);
-      } else if (info.pistas.has(i)) {
-        const ss = info.pistas.get(i);
-        const s = ss.find((q) => q.dir === sel.dir && q.antes === i) || ss[0];
-        seleccionar(s.celdas.find((k) => !usuario[k]) ?? s.celdas[0], s.dir);
       }
     });
 
@@ -722,8 +639,8 @@
     } else if (MODO !== 'libre') {
       nueva('diario');
     } else {
-      const ultimo = Almacen.leer('crucigrama:tamano', 'chico');
-      nueva(TAMANOS[ultimo] && ultimo !== 'diario' ? ultimo : 'chico');
+      const ultimo = Almacen.leer('crucigrama:tamano', 'chico7');
+      nueva(TAMANOS[ultimo] && ultimo !== 'diario' ? ultimo : 'chico7');
     }
 
     return {

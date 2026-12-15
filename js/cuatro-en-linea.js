@@ -135,6 +135,7 @@
     let jugadas = 0;
     let ganadora = null;
     let pensando = false;
+    let cae = null; // última ficha puesta, para animar la caída
 
     const cols = [];
     const grilla = el('div', { clase: 'c4__tablero', attrs: { role: 'group', 'aria-label': 'Tablero de cuatro en línea' } });
@@ -143,6 +144,7 @@
       const celdas = [];
       for (let f = 0; f < FILAS; f++) {
         const s = el('span', { clase: 'c4__celda' });
+        s.addEventListener('animationend', (ev) => { if (ev.animationName === 'c4-rebote') s.classList.remove('c4__celda--cae'); });
         celdas.push(s);
         b.append(s);
       }
@@ -192,12 +194,19 @@
         for (let f = 0; f < FILAS; f++) {
           const v = tablero[idx(c, f)];
           const s = cols[c].celdas[f];
-          s.className = 'c4__celda' + (v ? ' c4__celda--' + v : '');
+          const cayendo = v && s.classList.contains('c4__celda--cae');
+          s.className = 'c4__celda' + (v ? ' c4__celda--' + v : '') + (cayendo ? ' c4__celda--cae' : '');
+          if (cae && cae.c === c && cae.f === f) {
+            s.style.setProperty('--caida', String(f + 1));
+            void s.offsetWidth;
+            s.classList.add('c4__celda--cae');
+          }
           if (!v) libre = true;
         }
         cols[c].b.disabled = !libre || turno !== 1 || !!ganadora || pensando || base.fase() === 'ganado';
         cols[c].b.setAttribute('aria-label', 'Columna ' + (c + 1) + (libre ? '' : ', llena'));
       }
+      cae = null;
       if (ganadora) ganadora.forEach(([c, f]) => cols[c].celdas[f].classList.add('c4__celda--gana'));
       if (base.accion('deshacer')) base.accion('deshacer').disabled = !historial.length || pensando || base.fase() === 'ganado';
       if (base.fase() !== 'ganado') estado.textContent = turno === 1 ? 'Tu turno: elegí una columna.' : 'Piensa la máquina...';
@@ -207,6 +216,7 @@
       const f = filaLibre(tablero, c);
       if (f < 0) return null;
       tablero[idx(c, f)] = j;
+      cae = { c, f };
       return f;
     }
 

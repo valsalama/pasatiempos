@@ -24,7 +24,7 @@ html[data-diseno="galaxia-02"] {
   --borde: #3b3070;
   --contorno: #a78bfa;
   --velo: rgba(6, 4, 18, .75);
-  --barra: rgba(10, 8, 32, .55);
+  --barra: rgb(14, 11, 38);
   --barra-linea: rgba(167, 139, 250, .35);
   --desenfoque: blur(10px);
   --btn-h-fondo: #2a2160;

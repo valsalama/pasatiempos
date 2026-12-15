@@ -8,9 +8,11 @@
   const NIVELES = {
     facil: { nombre: 'Fácil', filas: 4, max: 9, dadas: 0.6 },
     medio: { nombre: 'Medio', filas: 5, max: 12, dadas: 0.45 },
-    dificil: { nombre: 'Difícil', filas: 6, max: 15, dadas: 0.34 }
+    dificil: { nombre: 'Difícil', filas: 6, max: 15, dadas: 0.34 },
+    experto: { nombre: 'Experto', filas: 7, max: 18, dadas: 0.28 },
+    maestro: { nombre: 'Maestro', filas: 8, max: 20, dadas: 0.24 }
   };
-  const ORDEN = ['facil', 'medio', 'dificil'];
+  const ORDEN = ['facil', 'medio', 'dificil', 'experto', 'maestro'];
 
   /* ---------- Lógica pura ----------
      La pirámide se guarda como arreglo plano por filas: fila r (0 arriba) tiene r+1 casillas. */
@@ -117,6 +119,7 @@
     function poner(f, s, d, v) {
       filas = f; sol = s.slice(); dada = d.slice(); valor = v.slice(); sel = -1;
       piramide.replaceChildren();
+      piramide.style.setProperty('--pf', String(filas));
       casillas = [];
       for (let r = 0; r < filas; r++) {
         const fila = el('div', { clase: 'pr__fila pr__fila--' + ((r % 6) + 1) });

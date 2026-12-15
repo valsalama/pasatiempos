@@ -144,8 +144,8 @@
       pintar();
     }
 
-    function pedirNueva(cant) {
-      if (fase === 'jugando' && mov > 0 && !global.confirm('Si empezás un juego nuevo, perdés la partida actual. ¿Seguimos?')) return;
+    async function pedirNueva(cant) {
+      if (fase === 'jugando' && mov > 0 && !await global.Pasatiempos.confirmar('Si empezás un juego nuevo, perdés la partida actual. ¿Seguimos?')) return;
       nueva(cant);
     }
 
@@ -227,11 +227,12 @@
       let est = null;
       boton.addEventListener('pointerdown', (ev) => {
         if (fase === 'ganado' || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
-        const disco = ev.target.closest ? ev.target.closest('.han__disco') : null;
-        if (!disco || !torres[k].length) return;
-        const arriba = boton.querySelector('.han__pila').lastElementChild;
-        if (disco !== arriba) return;
-        est = { id: ev.pointerId, x0: ev.clientX, y0: ev.clientY, mov: false, disco };
+        // Tocar en cualquier parte de la torre toma el disco de arriba (no hace falta apuntarle justo al disco)
+        if (!torres[k].length) return;
+        const disco = boton.querySelector('.han__pila').lastElementChild;
+        if (!disco) return;
+        const r = disco.getBoundingClientRect();
+        est = { id: ev.pointerId, x0: ev.clientX, y0: ev.clientY, cx: r.left + r.width / 2, cy: r.top + r.height / 2, mov: false, disco };
       });
       boton.addEventListener('pointermove', (ev) => {
         if (!est || ev.pointerId !== est.id) return;
@@ -243,7 +244,8 @@
           est.disco.classList.add('arrastrado');
           boton.classList.add('arrastrando');
         }
-        est.disco.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+        // El disco queda debajo del dedo o del cursor, aunque se haya tocado lejos de él
+        est.disco.style.transform = 'translate(' + (ev.clientX - est.cx) + 'px,' + (ev.clientY - est.cy) + 'px)';
         const o = torreBajo(ev.clientX);
         torresEl.forEach((t, q) => t.classList.toggle('objetivo', q === o && q !== k));
       });

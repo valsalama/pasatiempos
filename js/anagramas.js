@@ -198,8 +198,8 @@
       cargarPalabra();
     }
 
-    function pedirNueva(id) {
-      if (fase === 'jugando' && (idx > 0 || usadas.length) && !global.confirm('Si empezás una ronda nueva, perdés la actual. ¿Seguimos?')) return;
+    async function pedirNueva(id) {
+      if (fase === 'jugando' && (idx > 0 || usadas.length) && !await global.Pasatiempos.confirmar('Si empezás una ronda nueva, perdés la actual. ¿Seguimos?')) return;
       nueva(id);
     }
 

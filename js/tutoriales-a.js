@@ -66,9 +66,9 @@
     for (let r = 0; r < 3; r++) {
       for (let c = 0; c < 5; c++) {
         let t = '', k = 'vacia', inerte = true;
-        if (r === 0 && c === 3) { t = '2 ↓'; k = 'pista'; }
-        if (r === 1 && c === 0) { t = '1 →'; k = 'pista'; }
         if ((r === 1 && c >= 1) || (r === 2 && c === 3)) { k = ''; inerte = false; }
+        if (r === 1 && c === 1) t = '1';
+        if (r === 1 && c === 3) t = '2';
         celdas.push(cel(pos(r, c), t, k, { inerte }));
       }
     }
@@ -91,15 +91,15 @@
         g('teclado', 8, teclas, { clase: 'tut-grupo--chico', rotulo: 'Teclado', etiqueta: 'Teclado' })
       ],
       pasos: [
-        { texto: 'Las casillas grises tienen la definición y una flecha: → la palabra va hacia la derecha, ↓ hacia abajo. Tocá la primera casilla de la palabra 1, la que está pegada a su definición.', pista: 'Es la casilla vacía que está a la derecha del 1 →.', clic: ['a11'],
+        { texto: 'Cada palabra empieza en la casilla que tiene su número: → va hacia la derecha, ↓ hacia abajo. Tocá la casilla del 1.', pista: 'Es la casilla que tiene el número 1.', clic: ['a11'],
           tras: (e) => { cursor.lista = ['a11', 'a12', 'a13', 'a14']; cursor.i = 0; cursor.lista.forEach((i) => e.mas(i, 'igual')); e.mas('a11', 'sel'); } },
         { texto: 'La definición dice "Animal que maúlla", 4 letras. Escribí GATO con el teclado: G, A, T, O.', pista: 'Tocá G, después A, después T y por último O.', clic: ['kG', 'kA', 'kT', 'kO'], tras: escribir,
           bien: 'GATO quedó completo. La T también sirve para otra palabra.' },
-        { texto: 'La palabra 2 baja desde la T y las dos comparten esa casilla. Tocá la casilla que está justo abajo de la T.', pista: 'Es la casilla vacía de la última fila.', clic: ['a23'],
+        { texto: 'La palabra 2 empieza en la T y baja: las dos comparten esa casilla. Tocá la casilla que está justo abajo de la T.', pista: 'Es la casilla vacía de la última fila.', clic: ['a23'],
           tras: (e) => { cursor.lista = ['a23']; cursor.i = 0; e.mas('a13', 'igual'); e.mas('a23', 'sel'); } },
         { texto: 'Infusión caliente, dos letras: TÉ. La T ya está, falta la E (en los crucigramas no hace falta la tilde).', pista: 'Tocá la E.', clic: ['kE'], tras: escribir }
       ],
-      fin: 'Crucigrama resuelto. Si tocás una casilla que ya está elegida, cambia entre horizontal y vertical. En el juego también podés tocar una definición de la lista, usar Pista, Revisar o revelar una palabra.'
+      fin: 'Crucigrama resuelto. En el juego la grilla está llena: cada letra es parte de una palabra horizontal y de una vertical. Si tocás una casilla que ya está elegida, cambia entre horizontal y vertical. También podés tocar una definición de la lista, usar Pista, Revisar o revelar una palabra.'
     };
   });
 

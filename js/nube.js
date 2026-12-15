@@ -120,8 +120,8 @@
     } catch (e) { return; }
     if (disenoNube && D.valido(disenoNube)) {
       if (disenoNube !== D.actual()) D.establecer(disenoNube, { origen: 'nube' });
-    } else if (D.actual() !== 'clasico') {
-      guardarDiseno(D.actual()); // primera vez: sube el que eligió en este navegador
+    } else if (D.elegido && D.elegido()) {
+      guardarDiseno(D.actual()); // primera vez: sube el que eligió en este navegador (el inicial por defecto no se sube)
     }
   }
 

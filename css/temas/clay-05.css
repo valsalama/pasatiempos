@@ -36,8 +36,8 @@ html[data-diseno="clay-05"] {
   --borde: #d9b884;
   --contorno: #a87a45;
   --velo: rgba(60, 40, 15, .45);
-  --barra: transparent;
-  --barra-linea: transparent;
+  --barra: var(--hoja);
+  --barra-linea: rgba(74, 46, 26, .25);
   --desenfoque: none;
 
   --fuente: "Fredoka", "Trebuchet MS", system-ui, sans-serif;
@@ -252,6 +252,19 @@ html[data-diseno="clay-05"] .md__e3 { right: 3vw; top: 64vh; background-color: v
 html[data-diseno="clay-05"] .md__e4 { right: 6vw; top: 14vh; background-color: var(--c-azul); rotate: 14deg; width: 52px; height: 52px; }
 html[data-diseno="clay-05"] .md__e5 { left: 8vw; top: 40vh; background-color: var(--c-azul); width: 40px; height: 40px; border-radius: 50%; }
 html[data-diseno="clay-05"] .md__e6 { right: 2vw; top: 88vh; background-color: var(--c-rojo); width: 44px; height: 44px; border-radius: 50%; }
+/* Números pintados en los bloques, como bloques de juguete */
+html[data-diseno="clay-05"] .md__e { display: grid; place-items: center; }
+html[data-diseno="clay-05"] .md__e::after {
+  font: 700 calc(var(--n-tam, 40px)) / 1 var(--fuente-titulo);
+  color: #fffaf0;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, .25);
+}
+html[data-diseno="clay-05"] .md__e1::after { content: "1"; }
+html[data-diseno="clay-05"] .md__e2::after { content: "2"; --n-tam: 32px; }
+html[data-diseno="clay-05"] .md__e3::after { content: "3"; color: #5a3d10; text-shadow: 0 2px 0 rgba(255, 255, 255, .4); }
+html[data-diseno="clay-05"] .md__e4::after { content: "4"; --n-tam: 30px; }
+html[data-diseno="clay-05"] .md__e5::after { content: "5"; --n-tam: 22px; }
+html[data-diseno="clay-05"] .md__e6::after { content: "6"; --n-tam: 24px; }
 
 html[data-diseno="clay-05"] .md__dado {
   --lado: 64px;

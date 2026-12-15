@@ -167,9 +167,9 @@
     { id: 'sudoku', categoria: 'logica', nombre: 'Sudoku', hue: 330, etapa: 2, metrica: 'tiempo',
       desc: 'Completá la grilla de 9×9 sin repetir números. Cuatro dificultades.',
       variantes: { facil: 'Fácil', medio: 'Medio', dificil: 'Difícil', experto: 'Experto' } },
-    { id: 'crucigrama', categoria: 'palabras', nombre: 'Crucigrama autodefinido', hue: 270, etapa: 6, metrica: 'tiempo',
-      desc: 'Las pistas van dentro del tablero, con flechas.',
-      variantes: { chico: 'Chico 9×9', mediano: 'Mediano 11×11', grande: 'Grande 13×13' } },
+    { id: 'crucigrama', categoria: 'palabras', nombre: 'Crucigrama', hue: 270, etapa: 6, metrica: 'tiempo',
+      desc: 'Grilla llena: cada letra cruza una palabra horizontal y una vertical.',
+      variantes: { chico7: 'Chico 7×7', mediano9: 'Mediano 9×9', grande11: 'Grande 11×11' } },
     { id: 'sopa-de-letras', categoria: 'palabras', nombre: 'Sopa de letras', hue: 170, etapa: 4, metrica: 'tiempo',
       desc: 'Encontrá todas las palabras escondidas. Elegí el tema y el tamaño.',
       variantes: { chica: 'Chica 10×10', mediana: 'Mediana 14×14', grande: 'Grande 18×18',
@@ -242,7 +242,7 @@
       variantes: { lento: 'Lento', normal: 'Normal', rapido: 'Rápido' } },
     { id: 'piramide', categoria: 'logica', nombre: 'Pirámide matemática', hue: 75, etapa: 12, metrica: 'tiempo',
       desc: 'Cada casilla es la suma de las dos de abajo. Completá la pirámide.',
-      variantes: { facil: 'Fácil', medio: 'Medio', dificil: 'Difícil' } },
+      variantes: { facil: 'Fácil', medio: 'Medio', dificil: 'Difícil', experto: 'Experto', maestro: 'Maestro' } },
     { id: 'escalera', categoria: 'palabras', nombre: 'Escalera de palabras', hue: 255, etapa: 12, metrica: 'cantidad', unidad: ['paso', 'pasos'],
       desc: 'Llegá de una palabra a otra cambiando una letra por vez.',
       variantes: { facil: 'Fácil', medio: 'Medio', dificil: 'Difícil' } },
@@ -253,8 +253,8 @@
       desc: 'Empujá las cajas hasta dejarlas sobre las marcas.',
       variantes: { facil: 'Fácil', medio: 'Medio', dificil: 'Difícil' } },
     { id: 'parking-jam', categoria: 'logica', nombre: 'Parking Jam', hue: 345, etapa: 12, metrica: 'cantidad', unidad: ['movimiento', 'movimientos'],
-      desc: 'Deslizá los autos para dejar salir al de color.',
-      variantes: { facil: 'Fácil', medio: 'Medio', dificil: 'Difícil' } },
+      desc: 'Tocá los autos para que salgan del estacionamiento lleno.',
+      variantes: { chico: 'Chico', mediano: 'Mediano', grande: 'Grande', gigante: 'Gigante' } },
     { id: 'loop-line', categoria: 'logica', nombre: 'Loop Line', hue: 120, etapa: 12, metrica: 'tiempo',
       desc: 'Dibujá una sola línea cerrada que respete los números.',
       variantes: { facil: 'Fácil', medio: 'Medio', dificil: 'Difícil' } },
@@ -368,10 +368,11 @@
 
   /* Al ganar (confeti: true) se muestra solo la animación y los botones; el título queda
      para lectores de pantalla. En los demás finales (perder, empatar) queda el cartel con texto. */
-  function celebrar({ titulo, mensaje = '', detalle = '', botones = null, confeti = true }) {
+  function celebrar({ titulo, mensaje = '', detalle = '', botones = null, confeti = true, pregunta = false }) {
     const dlg = $('#dlg-celebracion');
     const gano = !!confeti;
     dlg.classList.toggle('celeb--ganaste', gano);
+    dlg.classList.toggle('celeb--pregunta', !!pregunta);
     $('#celebracion-titulo').textContent = titulo;
     const msj = $('#celebracion-mensaje');
     msj.textContent = gano ? '' : mensaje;
@@ -392,15 +393,42 @@
       cont.append(btn);
     });
 
+    if (global.Sonidos) global.Sonidos.efecto(pregunta ? 'abrir' : gano ? 'ganar' : 'perder');
     const capa = $('#celebracion-confeti');
     capa.replaceChildren();
-    capa.className = gano ? 'ganaste' : 'celebracion__confeti';
+    capa.className = gano ? 'ganaste' : pregunta ? 'ganaste ganaste--pregunta' : 'celebracion__confeti';
+    // En las preguntas va la misma escena del diseño, quieta y más baja, sin letras ni partículas
+    if (pregunta) capa.append(el('div', { clase: 'ganaste__luz' }), el('div', { clase: 'ganaste__x1' }), el('div', { clase: 'ganaste__x2' }), el('div', { clase: 'ganaste__ilus' }));
 
     abrirDialogo(dlg);
     // La escena se arma con el diálogo ya abierto, así las animaciones arrancan de cero
     if (gano) crearGanaste(capa);
     const foco = cont.querySelector('.btn--primario') || cont.firstElementChild;
     if (foco) foco.focus();
+  }
+
+  /* ---------- Confirmación propia ----------
+     Reemplaza al aviso del navegador (confirm). Usa la misma ventana que el final de partida,
+     así toma el estilo de cada diseño. Devuelve una promesa: true si aceptó, false si no. */
+  function confirmar(mensaje, opciones) {
+    const op = Object.assign({ titulo: '¿Empezar otra partida?', si: 'Sí, empezar', no: 'Seguir jugando' }, opciones || {});
+    const dlg = $('#dlg-celebracion');
+    return new Promise((resolver) => {
+      let listo = false;
+      const fin = (v) => { if (listo) return; listo = true; resolver(v); };
+      celebrar({
+        titulo: op.titulo,
+        mensaje,
+        confeti: false,
+        pregunta: true,
+        botones: [
+          { texto: op.no, alClick: () => fin(false) },
+          { texto: op.si, primario: true, alClick: () => fin(true) }
+        ]
+      });
+      // Escape o tocar afuera cuentan como "no"
+      dlg.addEventListener('close', () => fin(false), { once: true });
+    });
   }
 
   /* ---------- Registro de juegos ---------- */
@@ -416,6 +444,7 @@
   }
 
   function limpiarActivo() {
+    if (observadorPanel) { observadorPanel.disconnect(); observadorPanel = null; }
     if (activo && typeof activo.destruir === 'function') {
       try { activo.destruir(); } catch (e) { console.error(e); }
     }
@@ -556,6 +585,53 @@
     } else {
       activo = montarPlaceholder(juego, area);
     }
+    vigilarPanel(area, vista);
+  }
+
+  /* ---------- Panel de controles ----------
+     Junta los controles de cada juego (partida libre o desafío, nivel, nuevo juego, tiempo, pausa)
+     en un panel con el estilo del diseño. El tablero va en .jg__juego y los botones de acción quedan aparte.
+     En el celular el panel va arriba del tablero y las acciones abajo, cerca del pulgar;
+     en la compu el panel y las acciones van a la derecha del tablero (ver css/panel.css).
+     Solo mueve nodos (no los vuelve a crear), así los juegos siguen usando sus mismas referencias.
+     Si un juego agrega o rearma sus controles, el observador los vuelve a acomodar. */
+  let observadorPanel = null;
+  function organizarPanel(area, vista) {
+    const jg = area.querySelector('.jg');
+    if (!jg) return;
+    let panel = jg.querySelector(':scope > .jg__panel');
+    let cuerpo = jg.querySelector(':scope > .jg__juego');
+    if (!panel) {
+      panel = el('div', { clase: 'jg__panel panel', attrs: { role: 'group', 'aria-label': 'Controles' } });
+      cuerpo = el('div', { clase: 'jg__juego' });
+      jg.prepend(panel, cuerpo);
+      jg.classList.add('jg--panel');
+    }
+    const modos = vista.querySelector(':scope > .modos');
+    if (modos && modos.parentNode !== panel) panel.prepend(modos);
+    Array.from(jg.children).forEach((hijo) => {
+      if (hijo === panel || hijo === cuerpo) return;
+      if (hijo.classList.contains('jg__fila')) panel.append(hijo);
+      else if (hijo.classList.contains('jg__acciones')) jg.append(hijo); // queda al final, fuera del tablero
+      else cuerpo.append(hijo);
+    });
+  }
+  function vigilarPanel(area, vista) {
+    if (observadorPanel) observadorPanel.disconnect();
+    organizarPanel(area, vista);
+    let pendiente = false;
+    observadorPanel = new MutationObserver(() => {
+      if (pendiente) return;
+      pendiente = true;
+      queueMicrotask(() => {
+        pendiente = false;
+        const jg = area.querySelector('.jg');
+        if (!jg) return;
+        const suelto = Array.from(jg.children).some((h) => !h.classList.contains('jg__panel') && !h.classList.contains('jg__juego') && !h.classList.contains('jg__acciones'));
+        if (suelto || !jg.querySelector(':scope > .jg__panel')) organizarPanel(area, vista);
+      });
+    });
+    observadorPanel.observe(area, { childList: true, subtree: true });
   }
 
   /* Pantalla provisoria de los juegos que todavía no existen.
@@ -730,8 +806,8 @@
 
     $('#btn-records').addEventListener('click', abrirRecords);
     $('#btn-cerrar-records').addEventListener('click', () => cerrarDialogo($('#dlg-records')));
-    $('#btn-borrar-records').addEventListener('click', () => {
-      if (global.confirm('¿Borrar todas las marcas guardadas? No se puede deshacer.')) {
+    $('#btn-borrar-records').addEventListener('click', async () => {
+      if (await global.Pasatiempos.confirmar('Se borran todas las marcas guardadas y no se puede deshacer.', { titulo: '¿Borrar las marcas?', si: 'Sí, borrar', no: 'Cancelar' })) {
         Records.borrarTodo();
         pintarRecords();
         notificar('Marcas borradas.');
@@ -754,6 +830,7 @@
     registrar,
     notificar,
     celebrar,
+    confirmar,
     el,
     abrirDialogo,
     cerrarDialogo,

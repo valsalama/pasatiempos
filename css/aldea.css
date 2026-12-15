@@ -25,7 +25,7 @@ html[data-tema="oscuro"] body[data-vista="menu"] {
     radial-gradient(rgba(255, 240, 190, .08) 1px, transparent 1.6px),
     radial-gradient(rgba(0, 0, 0, .2) 1px, transparent 1.6px);
 }
-body[data-vista="menu"] .barra { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; position: relative; }
+/* La barra queda fija y opaca también en el menú (se tocaba sin querer al bajar) */
 
 .aldea { width: 100%; }
 

@@ -20,7 +20,7 @@
   --borde: #d6caae;
   --contorno: #6b5340;        /* madera */
   --velo: rgba(30, 28, 22, .55);
-  --barra: rgba(201, 212, 163, .86);
+  --barra: rgb(201, 212, 163);
   --barra-linea: transparent;
   --desenfoque: blur(8px);
   --fondo-img: radial-gradient(rgba(255, 255, 255, .22) 1px, transparent 1.6px), radial-gradient(rgba(70, 90, 40, .12) 1px, transparent 1.6px);
@@ -240,7 +240,7 @@ html[data-tema="oscuro"] {
   --borde: #46534f;
   --contorno: #d8cbb0;
   --velo: rgba(5, 8, 8, .7);
-  --barra: rgba(31, 44, 43, .86);
+  --barra: rgb(31, 44, 43);
   --fondo-img: radial-gradient(rgba(255, 236, 170, .07) 1px, transparent 1.6px), radial-gradient(rgba(0, 0, 0, .18) 1px, transparent 1.6px);
   --btn-p-h-fondo: #f0c879;
   --btn-p-h-texto: #1f2c2b;

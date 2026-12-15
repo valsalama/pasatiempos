@@ -42,7 +42,7 @@ html[data-diseno^="neon-"] {
   --sombra-marco: 0 0 0 1px var(--neon1), 0 0 26px -4px var(--neon1), inset 0 0 20px -8px var(--neon1);
   --sombra-tablero: none;
   --sombra-dialogo: 0 0 0 1px var(--neon1), 0 0 40px -6px var(--neon1);
-  --barra: rgba(5, 6, 16, .7);
+  --barra: rgb(5, 6, 16);
   --barra-linea: var(--neon1);
   --velo: rgba(2, 3, 10, .78);
   --sobre-acento: #07060f;
@@ -150,3 +150,14 @@ html[data-diseno^="neon-"][data-efectos="completos"] .md-pieza--curso .md-pieza_
 html[data-diseno^="neon-"][data-efectos="bajos"] :is(.md-pieza, .barra, #vista-juego) { backdrop-filter: none; transition: none; }
 @media (max-width: 1100px) { html[data-diseno^="neon-"] .md__e { opacity: .4; } }
 @media (max-width: 700px) { html[data-diseno^="neon-"] .md__e { display: none; } }
+
+/* ---------- Números legibles ----------
+   Orbitron es muy cuadrada y los números se confundían (8 con 0, 5 con S).
+   En todo lo que muestra números va Exo 2, que mantiene el aire tecnológico pero se lee bien. */
+@font-face { font-family: "Exo 2"; font-style: normal; font-weight: 300 800; font-display: swap; src: url("../../fonts/exo-2-latin.woff2") format("woff2"); }
+html[data-diseno^="neon-"] :is(.sdk__celda, .sdk__notas, .sdk__tecla, .pr__casilla, .pr__tecla, .bm__celda, .bm__estado, .d48__ficha, .pz__num, .nono__pc, .nono__pf, .mm__n, .dato__valor, .demo__reloj, .ll__num, .rk__pos, .rk__valor, .dia-hecho__valor, .records td, .records__valor) {
+  font-family: "Exo 2", "Segoe UI", system-ui, sans-serif;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: 0;
+}

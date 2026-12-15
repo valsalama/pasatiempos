@@ -6,56 +6,56 @@
    ========================================================== */
 
 html[data-diseno="neon-02-10"] {
-  --neon1: #ff4f9a;
-  --neon2: #4fd8ff;
-  --hoja: #090d1f;
-  --pagina-color: #090d1f;
+  --neon1: #ff4060;
+  --neon2: #ffb347;
+  --hoja: #120d0e;
+  --pagina-color: #120d0e;
   /* Calle de Neo-Tokyo de noche: carteles de neón, rascacielos al fondo y piso mojado (img/temas/neotokyo.webp) */
-  --pagina-img: radial-gradient(ellipse 110% 80% at 50% 45%, transparent 50%, rgba(3, 4, 14, .6)), url("../../img/temas/neotokyo.webp");
+  --pagina-img: radial-gradient(ellipse 110% 80% at 50% 45%, transparent 50%, rgba(10, 6, 6, .6)), url("../../img/temas/neotokyo.webp");
   --pagina-tam: 100% 100%, cover;
 
-  --superficie: #101633;
-  --superficie-2: #182046;
-  --tinta: #eef3ff;
-  --tinta-suave: #a9b6e0;
-  --acento: #ff4f9a;
-  --lila: #4fd8ff;
-  --borde: #2c3670;
-  --contorno: #4fd8ff;
-  --btn-h-fondo: #1f2a5c;
+  --superficie: #1e1517;
+  --superficie-2: #2b1e20;
+  --tinta: #fff3ea;
+  --tinta-suave: #d9bdb2;
+  --acento: #ff4060;
+  --lila: #ffb347;
+  --borde: #4d3430;
+  --contorno: #ffb347;
+  --btn-h-fondo: #3a2622;
   --btn-h-texto: #fff;
-  --btn-p-h-fondo: #ff7db5;
+  --btn-p-h-fondo: #ff7a8e;
   --btn-p-h-texto: #07060f;
-  --sel: #1e2a5e;
-  --sel-fondo: #4fd8ff;
+  --sel: #3a2622;
+  --sel-fondo: #ffb347;
   --sel-texto: #07060f;
-  --tecla-a-fondo: #ff4f9a;
+  --tecla-a-fondo: #ff4060;
   --tecla-a-texto: #07060f;
-  --celeb-titulo: #4fd8ff;
-  --marco-fondo: rgba(5, 7, 26, .9);
+  --celeb-titulo: #ffb347;
+  --marco-fondo: rgba(18, 12, 13, .9);
 
-  --acierto-f: #10405a; --acierto-b: #4fd8ff; --acierto-t: #d8f6ff;
+  --acierto-f: #4a3410; --acierto-b: #ffb347; --acierto-t: #ffe9c8;
   --error-fondo: #4f1030; --error-texto: #ff9ac4;
-  --marcador: #ffd84f; --sobre-marcador: #090d1f;
-  --igual: #161e44; --par: #121a3c;
-  --bandera: #ff4f9a;
-  --oculta-bg: #2a3570;
-  --n1: #4fd8ff; --n2: #6fff9a; --n3: #ff4f9a; --n4: #b07bff; --n5: #ffb347; --n6: #4ff0d8; --n7: #fff; --n8: #a9b6e0;
-  --d48-fondo: #05071a;
-  --d48-hueco: rgba(79, 216, 255, .08);
-  --t2: #eef3ff; --t4: #cfd9ff; --t8: #4fd8ff; --t16: #4f9aff; --t32: #b07bff; --t64: #d45cff;
-  --t128: #ff4f9a; --t256: #ff5f5f; --t512: #ff9a4f; --t1024: #ffd84f; --t2048: #6fff9a; --tmax: #fff;
-  --tx1: #090d1f; --tx2: #090d1f; --tx3: #fff; --tx4: #090d1f;
-  --horca: #4fd8ff; --soga: #ff4f9a;
-  --nono-lleno: #4fd8ff;
-  --bloque-bg: #05071a; --bloque-borde: #4fd8ff;
-  --sticker: #4fd8ff;
-  --vida-bg: #ff4f9a;
-  --pal-1: #ff4f9a; --pal-2: #4fd8ff; --pal-3: #6fff9a; --pal-4: #ffd84f; --pal-5: #b07bff;
-  --pal-6: #4ff0d8; --pal-7: #ff9a4f; --pal-8: #ff5f5f; --pal-9: #eef3ff;
+  --marcador: #ffd84f; --sobre-marcador: #120d0e;
+  --igual: #22191a; --par: #1c1415;
+  --bandera: #ff4060;
+  --oculta-bg: #4a3328;
+  --n1: #ffb347; --n2: #6fff9a; --n3: #ff4060; --n4: #b07bff; --n5: #ffb347; --n6: #4ff0d8; --n7: #fff; --n8: #d9bdb2;
+  --d48-fondo: #0e0a0a;
+  --d48-hueco: rgba(255, 179, 71, .08);
+  --t2: #fff3ea; --t4: #ffe2c8; --t8: #ffb347; --t16: #ff7a3c; --t32: #b07bff; --t64: #d45cff;
+  --t128: #ff4060; --t256: #ff5f5f; --t512: #ff9a4f; --t1024: #ffd84f; --t2048: #6fff9a; --tmax: #fff;
+  --tx1: #120d0e; --tx2: #120d0e; --tx3: #fff; --tx4: #120d0e;
+  --horca: #ffb347; --soga: #ff4060;
+  --nono-lleno: #ffb347;
+  --bloque-bg: #0e0a0a; --bloque-borde: #ffb347;
+  --sticker: #ffb347;
+  --vida-bg: #ff4060;
+  --pal-1: #ff4060; --pal-2: #ffb347; --pal-3: #6fff9a; --pal-4: #ffd84f; --pal-5: #b07bff;
+  --pal-6: #4ff0d8; --pal-7: #ff9a4f; --pal-8: #ff5f5f; --pal-9: #fff3ea;
   --sopa-h0: 220; --sopa-s: 60%; --sopa-l: 30%;
   --ic-bg-l: 22%; --ic-fg-l: 82%;
-  --confeti: #ff4f9a, #4fd8ff, #ffd84f, #6fff9a, #b07bff;
+  --confeti: #ff4060, #ffb347, #ffd84f, #6fff9a, #b07bff;
 }
 
 /* Lluvia por delante del fondo (fija, detrás del contenido) */
@@ -63,16 +63,21 @@ html[data-diseno="neon-02-10"] body::after { content: ""; position: fixed; z-ind
 html[data-diseno="neon-02-10"] body::after {
   top: 0; bottom: 0;
   background:
-    repeating-linear-gradient(104deg, transparent 0 22px, rgba(180, 210, 255, .16) 22px 23px, transparent 23px 61px),
-    repeating-linear-gradient(98deg, transparent 0 37px, rgba(180, 210, 255, .1) 37px 38px, transparent 38px 83px);
+    repeating-linear-gradient(104deg, transparent 0 22px, rgba(255, 225, 200, .16) 22px 23px, transparent 23px 61px),
+    repeating-linear-gradient(98deg, transparent 0 37px, rgba(255, 225, 200, .1) 37px 38px, transparent 38px 83px);
   background-size: 300px 220px, 360px 300px;
 }
 @keyframes n0210-lluvia { from { background-position: 0 0, 0 0; } to { background-position: -60px 220px, -40px 300px; } }
 html[data-diseno="neon-02-10"][data-efectos="completos"] body::after { animation: n0210-lluvia .7s linear infinite; }
 
 /* ---------- Ganaste ---------- */
-html[data-diseno="neon-02-10"] .ganaste__luz { background: linear-gradient(#0a0618, #1d0b3a); }
+html[data-diseno="neon-02-10"] .ganaste__luz { background: linear-gradient(#140a0a, #3a1414); }
 html[data-diseno="neon-02-10"] .ganaste__ilus { background-image: url("../../img/ganaste/neon-02-10.svg"); animation: g-letra-titilar 1.4s linear .2s both; filter: drop-shadow(0 0 10px #ff2bd6); }
 html[data-diseno="neon-02-10"] .ganaste__p { width: 2px; height: calc(22px * var(--s)); background: rgba(150, 220, 255, .55); animation: g-p-caer calc(var(--t) * .45) linear var(--d) infinite; }
 html[data-diseno="neon-02-10"] .ganaste__palabra { text-transform: uppercase; color: #fff; text-shadow: 0 0 4px #fff, 0 0 12px var(--neon1), 0 0 26px var(--neon1); }
 html[data-diseno="neon-02-10"] .ganaste__letra { animation: g-letra-titilar 1.4s linear calc(.5s + var(--i) * 70ms) both; }
+
+/* Fondo: la foto de la calle tal cual; en el celular, un recorte vertical más liviano */
+@media (max-width: 759px) {
+  html[data-diseno="neon-02-10"] { --pagina-img: radial-gradient(ellipse 110% 80% at 50% 45%, transparent 50%, rgba(10, 6, 6, .6)), url("../../img/temas/neotokyo-movil.webp"); }
+}

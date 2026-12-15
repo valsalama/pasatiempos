@@ -426,9 +426,9 @@
       return !!estado && !estado.terminado && estado.valores.some((v, i) => v !== estado.inicial[i]);
     }
 
-    function pedirNueva(nivelId) {
+    async function pedirNueva(nivelId) {
       if (generando) return;
-      if (hayProgreso() && !global.confirm('Si empezás un juego nuevo, perdés la partida actual. ¿Seguimos?')) return;
+      if (hayProgreso() && !await global.Pasatiempos.confirmar('Si empezás un juego nuevo, perdés la partida actual. ¿Seguimos?')) return;
       nueva(nivelId);
     }
 

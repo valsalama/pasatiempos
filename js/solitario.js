@@ -305,8 +305,8 @@
       pintar();
     }
 
-    function pedirNueva(m) {
-      if (fase === 'jugando' && mov > 0 && !global.confirm('Si empezás un juego nuevo, perdés la partida actual. ¿Seguimos?')) return;
+    async function pedirNueva(m) {
+      if (fase === 'jugando' && mov > 0 && !await global.Pasatiempos.confirmar('Si empezás un juego nuevo, perdés la partida actual. ¿Seguimos?')) return;
       nueva(m);
     }
 
@@ -479,6 +479,12 @@
         fan.append(c);
       });
       mesa.append(fan);
+      // Algunos diseños ponen un filtro, desenfoque o transformación en un contenedor de la mesa. Con eso,
+      // "position: fixed" deja de medirse desde la ventana y la carta se veía corrida respecto del cursor.
+      // Se mide dónde quedó el fantasma sin mover y se descuenta ese corrimiento.
+      fan.style.transform = 'none';
+      const base0 = fan.getBoundingClientRect();
+      gesto.bx = base0.left; gesto.by = base0.top;
       gesto.fantasma = fan;
       try { mesa.setPointerCapture(gesto.id); } catch (e) { /* sin captura */ }
     }
@@ -491,7 +497,7 @@
         if (!gesto) return;
       }
       ev.preventDefault();
-      gesto.fantasma.style.transform = 'translate(' + (ev.clientX - gesto.ox) + 'px, ' + (ev.clientY - gesto.oy) + 'px)';
+      gesto.fantasma.style.transform = 'translate(' + (ev.clientX - gesto.ox - gesto.bx) + 'px, ' + (ev.clientY - gesto.oy - gesto.by) + 'px)';
     });
 
     function destinoEn(x, y) {

@@ -231,8 +231,8 @@
       pintar();
     }
 
-    function pedirNueva(id) {
-      if (fase === 'jugando' && intentos.length > 0 && !global.confirm('Si empezás un juego nuevo, perdés la partida actual. ¿Seguimos?')) return;
+    async function pedirNueva(id) {
+      if (fase === 'jugando' && intentos.length > 0 && !await global.Pasatiempos.confirmar('Si empezás un juego nuevo, perdés la partida actual. ¿Seguimos?')) return;
       nueva(id);
     }
 
@@ -303,9 +303,9 @@
       }), 300);
     }
 
-    function rendirse() {
+    async function rendirse() {
       if (fase !== 'jugando') return;
-      if (intentos.length > 0 && !global.confirm('¿Querés ver el código? La partida se termina.')) return;
+      if (intentos.length > 0 && !await global.Pasatiempos.confirmar('Si ves el código, la partida se termina.', { titulo: '¿Ver el código?', si: 'Sí, mostrar', no: 'Seguir jugando' })) return;
       perder(true);
     }
 

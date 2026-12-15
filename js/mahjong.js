@@ -1,7 +1,7 @@
 /* mahjong.js · Mahjong solitario
    - Hay fichas apiladas en capas. Se sacan de a pares de fichas iguales.
    - Una ficha se puede sacar si está libre: no tiene otra encima y tiene libre el costado izquierdo o el derecho.
-   - Las fichas son las clásicas del mahjong (círculos, bambúes, caracteres, vientos, dragones, flor y estación).
+   - Las caras son los dibujos de la Memoria (animales, comida y objetos).
    - Tres niveles según la cantidad de fichas. Todos los tableros se arman "sacando" de a pares desde el final,
      así que siempre tienen solución. Si te quedás sin jugadas, el juego mezcla las fichas que quedan.
    - Pista (con pista no entra en las mejores marcas), deshacer, cronómetro, guardado automático y mejores marcas por nivel. */
@@ -12,60 +12,21 @@
   const { el, notificar, celebrar } = global.Pasatiempos;
 
   /* Cada capa: columnas, filas y posición de la esquina (en casillas de ficha) */
+  /* Cada capa: [columnas, filas, x0, y0, sin esquinas]. x0 e y0 van en medias fichas, así las capas de arriba
+     quedan corridas media ficha y apoyan sobre dos de abajo. Los tableros son más altos que anchos, para el celular. */
   const NIVELES = {
-    facil: { nombre: 'Fácil', tipos: 9, capas: [[6, 4, 0, 0], [4, 2, 1, 1], [2, 2, 2, 1]] },
-    medio: { nombre: 'Medio', tipos: 18, capas: [[8, 5, 0, 0], [6, 3, 1, 1], [4, 1, 2, 2]] },
-    dificil: { nombre: 'Difícil', tipos: 36, capas: [[10, 6, 0, 0], [8, 4, 1, 1], [6, 2, 2, 2], [2, 1, 4, 2]] }
+    facil: { nombre: 'Fácil', tipos: 10, capas: [[4, 5, 0, 0], [3, 4, 1, 1], [2, 3, 2, 2], [1, 2, 3, 3]] },
+    medio: { nombre: 'Medio', tipos: 18, capas: [[6, 7, 0, 0, true], [5, 6, 1, 1], [2, 2, 4, 5]] },
+    dificil: { nombre: 'Difícil', tipos: 28, capas: [[7, 8, 0, 0, true], [6, 7, 1, 1], [4, 4, 3, 4], [2, 1, 5, 7]] }
   };
   const ORDEN = ['facil', 'medio', 'dificil'];
 
-  /* Las 36 caras son las clásicas del mahjong: 9 círculos, 9 bambúes, 9 caracteres,
-     4 vientos, 3 dragones, una flor y una estación. Se dibujan en un cuadro de 30 x 40. */
-  const VERDE = '#1f7a4d'; const ROJO = '#b3261e'; const AZUL = '#1e4f8a'; const TINTA = '#1d1b18'; const MARFIL = '#fbf8ee';
-  const circulo = (x, y, r, c) => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + c + '"/><circle cx="' + x + '" cy="' + y + '" r="' + (r * 0.5) + '" fill="' + MARFIL + '"/><circle cx="' + x + '" cy="' + y + '" r="' + (r * 0.2) + '" fill="' + c + '"/>';
-  const palo = (x, y, h, c) => '<rect x="' + (x - 1.8) + '" y="' + (y - h / 2) + '" width="3.6" height="' + h + '" fill="' + c + '"/><path d="M' + (x - 1.8) + ' ' + y + 'h3.6" stroke="' + MARFIL + '" stroke-width="0.9"/>';
-  const PUNTOS = [
-    [[15, 20, 8, VERDE]],
-    [[15, 12, 5, VERDE], [15, 28, 5, AZUL]],
-    [[8, 10, 4, AZUL], [15, 20, 4, ROJO], [22, 30, 4, VERDE]],
-    [[9, 12, 4.5, AZUL], [21, 12, 4.5, VERDE], [9, 28, 4.5, VERDE], [21, 28, 4.5, AZUL]],
-    [[9, 11, 4, AZUL], [21, 11, 4, VERDE], [15, 20, 4, ROJO], [9, 29, 4, VERDE], [21, 29, 4, AZUL]],
-    [[9, 9, 4, VERDE], [21, 9, 4, VERDE], [9, 20, 4, ROJO], [21, 20, 4, ROJO], [9, 31, 4, VERDE], [21, 31, 4, VERDE]],
-    [[7, 8, 3.6, VERDE], [15, 12, 3.6, VERDE], [23, 16, 3.6, VERDE], [9, 27, 3.8, ROJO], [21, 27, 3.8, ROJO], [9, 35, 3.8, ROJO], [21, 35, 3.8, ROJO]],
-    [[10, 8, 3.4, AZUL], [20, 8, 3.4, AZUL], [10, 16, 3.4, AZUL], [20, 16, 3.4, AZUL], [10, 24, 3.4, AZUL], [20, 24, 3.4, AZUL], [10, 32, 3.4, AZUL], [20, 32, 3.4, AZUL]],
-    [[8, 10, 3.4, VERDE], [15, 10, 3.4, ROJO], [22, 10, 3.4, AZUL], [8, 20, 3.4, VERDE], [15, 20, 3.4, ROJO], [22, 20, 3.4, AZUL], [8, 30, 3.4, VERDE], [15, 30, 3.4, ROJO], [22, 30, 3.4, AZUL]]
-  ];
-  const BAMBUES = [
-    [[15, 20, 24, VERDE]],
-    [[15, 11, 14, VERDE], [15, 29, 14, VERDE]],
-    [[15, 11, 14, VERDE], [10, 29, 14, VERDE], [20, 29, 14, VERDE]],
-    [[10, 11, 14, VERDE], [20, 11, 14, AZUL], [10, 29, 14, AZUL], [20, 29, 14, VERDE]],
-    [[9, 11, 14, VERDE], [21, 11, 14, VERDE], [15, 20, 14, ROJO], [9, 29, 14, VERDE], [21, 29, 14, VERDE]],
-    [[8, 11, 14, VERDE], [15, 11, 14, VERDE], [22, 11, 14, VERDE], [8, 29, 14, VERDE], [15, 29, 14, VERDE], [22, 29, 14, VERDE]],
-    [[15, 8, 11, ROJO], [8, 20, 11, VERDE], [15, 20, 11, VERDE], [22, 20, 11, VERDE], [8, 33, 11, VERDE], [15, 33, 11, VERDE], [22, 33, 11, VERDE]],
-    [[6, 11, 14, VERDE], [12, 11, 14, VERDE], [18, 11, 14, VERDE], [24, 11, 14, VERDE], [6, 29, 14, VERDE], [12, 29, 14, VERDE], [18, 29, 14, VERDE], [24, 29, 14, VERDE]],
-    [[8, 8, 10, VERDE], [15, 8, 10, ROJO], [22, 8, 10, AZUL], [8, 20, 10, VERDE], [15, 20, 10, ROJO], [22, 20, 10, AZUL], [8, 32, 10, VERDE], [15, 32, 10, ROJO], [22, 32, 10, AZUL]]
-  ];
-  const caracter = (n) => '<text x="15" y="19" font-size="16" font-weight="700" text-anchor="middle" fill="' + TINTA + '" font-family="Georgia, serif">' + n + '</text>' +
-    '<path d="M7 25h16M9 29.5h12M15 25v10M10.5 35l-3 3M19.5 35l3 3" stroke="' + ROJO + '" stroke-width="2.2" fill="none"/>';
-  const viento = (l) => '<rect x="6" y="8" width="18" height="24" fill="none" stroke="' + TINTA + '" stroke-width="1.4"/>' +
-    '<text x="15" y="26" font-size="16" font-weight="700" text-anchor="middle" fill="' + TINTA + '" font-family="Georgia, serif">' + l + '</text>';
+  /* Caras clásicas hechas con IA (img/mahjong/fNN.webp): círculos, bambúes y caracteres del 1 al 9,
+     los cuatro vientos, los tres dragones, flor y estación. */
   const CARAS = [];
-  PUNTOS.forEach((l) => CARAS.push(l.map((d) => circulo(d[0], d[1], d[2], d[3])).join('')));
-  BAMBUES.forEach((l) => CARAS.push(l.map((d) => palo(d[0], d[1], d[2], d[3])).join('')));
-  for (let n = 1; n <= 9; n++) CARAS.push(caracter(n));
-  ['E', 'S', 'O', 'N'].forEach((l) => CARAS.push(viento(l)));
-  CARAS.push('<rect x="7" y="12" width="16" height="16" fill="none" stroke="' + ROJO + '" stroke-width="2.6"/><path d="M15 6v28" stroke="' + ROJO + '" stroke-width="2.6"/>');
-  CARAS.push('<path d="M15 6l9 14-9 14-9-14z" fill="none" stroke="' + VERDE + '" stroke-width="2.6"/><path d="M10 20h10M15 14v12" stroke="' + VERDE + '" stroke-width="2.6"/>');
-  CARAS.push('<rect x="6" y="8" width="18" height="24" fill="none" stroke="' + AZUL + '" stroke-width="2.4"/><rect x="10" y="12" width="10" height="16" fill="none" stroke="' + AZUL + '" stroke-width="1.2"/>');
-  CARAS.push('<g fill="' + ROJO + '"><circle cx="15" cy="11" r="4.6"/><circle cx="21.5" cy="16" r="4.6"/><circle cx="19" cy="23" r="4.6"/><circle cx="11" cy="23" r="4.6"/><circle cx="8.5" cy="16" r="4.6"/></g><circle cx="15" cy="18" r="3.4" fill="#e0a526"/><path d="M15 26v10" stroke="' + VERDE + '" stroke-width="2"/>');
-  CARAS.push('<path d="M15 35C5 27 7 13 15 6c8 7 10 21 0 29z" fill="' + VERDE + '"/><path d="M15 33V12" stroke="' + MARFIL + '" stroke-width="1.2"/>');
-  const NOMBRES = [];
-  for (let n = 1; n <= 9; n++) NOMBRES.push('círculos ' + n);
-  for (let n = 1; n <= 9; n++) NOMBRES.push('bambú ' + n);
-  for (let n = 1; n <= 9; n++) NOMBRES.push('carácter ' + n);
-  NOMBRES.push('viento este', 'viento sur', 'viento oeste', 'viento norte', 'dragón rojo', 'dragón verde', 'dragón blanco', 'flor', 'estación');
-  const nombreTipo = (t) => NOMBRES[t];
+  ['círculos', 'bambúes', 'caracteres'].forEach((palo) => { for (let i = 1; i <= 9; i++) CARAS.push(i + ' de ' + palo); });
+  CARAS.push('viento este', 'viento sur', 'viento oeste', 'viento norte', 'dragón rojo', 'dragón verde', 'dragón blanco', 'flor', 'estación');
+  const nombreTipo = (t) => CARAS[t];
 
   const mezclar = (a) => {
     for (let i = a.length - 1; i > 0; i--) {
@@ -80,8 +41,11 @@
      --------------------------------------------------------- */
   function posiciones(nivel) {
     const lista = [];
-    NIVELES[nivel].capas.forEach(([cols, filas, ox, oy], z) => {
-      for (let f = 0; f < filas; f++) for (let c = 0; c < cols; c++) lista.push({ x: (ox + c) * 2, y: (oy + f) * 2, z });
+    NIVELES[nivel].capas.forEach(([cols, filas, ox, oy, sinEsq], z) => {
+      for (let f = 0; f < filas; f++) for (let c = 0; c < cols; c++) {
+        if (sinEsq && (f === 0 || f === filas - 1) && (c === 0 || c === cols - 1)) continue;
+        lista.push({ x: ox + c * 2, y: oy + f * 2, z });
+      }
     });
     return lista;
   }
@@ -149,7 +113,7 @@
     const pos = posiciones(nivel);
     const fichas = pos.map((p) => ({ x: p.x, y: p.y, z: p.z, t: 0, vivo: true }));
     const T = NIVELES[nivel].tipos;
-    const elegidos = mezclar(Array.from({ length: 36 }, (_, i) => i)).slice(0, T);
+    const elegidos = mezclar(Array.from({ length: CARAS.length }, (_, i) => i)).slice(0, T);
     const pares = [];
     for (let i = 0; i < fichas.length / 2; i++) pares.push(elegidos[i % T]);
     if (!repartir(fichas, pares)) return generar(nivel);
@@ -202,6 +166,8 @@
     btnPista.addEventListener('click', () => pista());
     const btnDeshacer = el('button', { clase: 'btn btn--chico', texto: 'Deshacer', attrs: { type: 'button' } });
     btnDeshacer.addEventListener('click', () => deshacer());
+    const btnMezclar = el('button', { clase: 'btn btn--chico', texto: 'Mezclar', attrs: { type: 'button' } });
+    btnMezclar.addEventListener('click', () => mezclarAhora());
 
     const tablero = el('div', { clase: 'mj__tablero', attrs: { role: 'group', 'aria-label': 'Fichas' } });
     const raiz = el('div', { clase: 'jg mj' },
@@ -211,7 +177,7 @@
           el('div', { clase: 'dato' }, el('span', { clase: 'dato__etq', texto: 'Fichas' }), valFichas),
           el('div', { clase: 'dato' }, el('span', { clase: 'dato__etq', texto: 'Parejas libres' }), valPares),
           el('div', { clase: 'dato' }, el('span', { clase: 'dato__etq', texto: 'Tiempo' }), valReloj)),
-        el('div', { clase: 'jg__acciones jg__acciones--fila' }, btnPista, btnDeshacer)),
+        el('div', { clase: 'jg__acciones jg__acciones--fila' }, btnPista, btnMezclar, btnDeshacer)),
       el('div', { clase: 'mj__marco' }, tablero)
     );
     contenedor.append(raiz);
@@ -219,7 +185,7 @@
     /* --- Dibujo --- */
     function svgFicha(t) {
       const s = el('span', { clase: 'mj__forma', attrs: { 'aria-hidden': 'true' } });
-      s.innerHTML = '<svg viewBox="0 0 30 40">' + CARAS[t] + '</svg>';
+      s.append(el('img', { attrs: { src: 'img/mahjong/f' + String(t).padStart(2, '0') + '.webp', alt: '', width: '150', height: '200', draggable: 'false', decoding: 'async' } }));
       return s;
     }
 
@@ -235,7 +201,7 @@
         b.style.top = (f.y / H * 100) + '%';
         b.style.width = (2 / W * 100) + '%';
         b.style.height = (2 / H * 100) + '%';
-        b.style.zIndex = String(f.z + 1);
+        b.style.zIndex = String(f.z * 1000 + f.y * 20 + f.x + 1);
         b.style.setProperty('--z', String(f.z));
         b.append(svgFicha(f.t));
         b.addEventListener('click', () => tocar(i));
@@ -252,7 +218,7 @@
       fichas.forEach((f, i) => {
         const b = botones[i];
         if (!b) return;
-        b.hidden = !f.vivo;
+        if (!b.classList.contains('mj__ficha--sale')) b.hidden = !f.vivo;
         if (!f.vivo) return;
         vivas++;
         const esLibre = hayLibres.has(i);
@@ -265,12 +231,13 @@
       valFichas.textContent = String(vivas);
       valPares.textContent = String(parejasLibres(fichas).length);
       btnDeshacer.disabled = historial.length === 0 || fase === 'ganado';
+      btnMezclar.disabled = fase === 'ganado' || vivas < 4;
     }
 
     /* --- Guardado --- */
     function serializar() {
       if (fase !== 'jugando') return null;
-      return { nivel, tipos: fichas.map((f) => (f.vivo ? f.t : -1)), mov, pistas, mezclas, ms: Math.round(crono.transcurrido) };
+      return { v: 3, nivel, tipos: fichas.map((f) => (f.vivo ? f.t : -1)), mov, pistas, mezclas, ms: Math.round(crono.transcurrido) };
     }
     function guardarYa() {
       const s = serializar();
@@ -291,8 +258,8 @@
       construir();
     }
 
-    function pedirNueva(id) {
-      if (fase === 'jugando' && mov > 0 && !global.confirm('Si empezás un juego nuevo, perdés la partida actual. ¿Seguimos?')) return;
+    async function pedirNueva(id) {
+      if (fase === 'jugando' && mov > 0 && !await global.Pasatiempos.confirmar('Si empezás un juego nuevo, perdés la partida actual. ¿Seguimos?')) return;
       nueva(id);
     }
 
@@ -309,22 +276,65 @@
     }
 
     /* --- Jugada --- */
+    const reducido = () => !!(global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    function sacudir(i) {
+      const b = botones[i];
+      if (!b || reducido() || !b.animate) return;
+      b.animate([{ translate: '0 0' }, { translate: '-6% 0' }, { translate: '6% 0' }, { translate: '-3% 0' }, { translate: '0 0' }], { duration: 260 });
+    }
+    // Las dos fichas se juntan en el medio y desaparecen
+    function animarPareja(a, b) {
+      const ba = botones[a], bb = botones[b];
+      if (reducido() || !ba.animate) return;
+      const ra = ba.getBoundingClientRect(), rb = bb.getBoundingClientRect();
+      const mx = (ra.left + rb.left) / 2, my = (ra.top + rb.top) / 2;
+      [[ba, ra], [bb, rb]].forEach(([n, r]) => {
+        n.classList.add('mj__ficha--sale');
+        n.hidden = false;
+        const an = n.animate([
+          { translate: '0 0', scale: '1', opacity: 1, filter: 'drop-shadow(0 0 0 rgba(255, 216, 79, 0))' },
+          { translate: '0 -8px', scale: '1.08', opacity: 1, filter: 'drop-shadow(0 0 10px rgba(255, 216, 79, .9))', offset: 0.25 },
+          { translate: (mx - r.left) + 'px ' + (my - r.top - 12) + 'px', scale: '1.12', opacity: 1, filter: 'drop-shadow(0 0 16px rgba(255, 236, 150, 1))', offset: 0.7 },
+          { translate: (mx - r.left) + 'px ' + (my - r.top - 30) + 'px', scale: '.4', opacity: 0, filter: 'drop-shadow(0 0 22px rgba(255, 255, 220, 1))' }
+        ], { duration: 520, easing: 'cubic-bezier(.3,.7,.4,1)' });
+        an.onfinish = an.oncancel = () => { n.classList.remove('mj__ficha--sale'); n.hidden = true; };
+      });
+    }
+
     function tocar(i) {
       if (fase === 'ganado' || !fichas[i].vivo) return;
-      if (!libre(fichas, i)) { notificar('Esa ficha está trabada: necesita el costado izquierdo o el derecho libre, y nada encima.'); return; }
+      if (!libre(fichas, i)) { sacudir(i); global.Sonidos && global.Sonidos.efecto('error'); return; }
       if (fase === 'listo') { fase = 'jugando'; crono.iniciar(); }
       pistaPar = null;
       if (sel === i) { sel = -1; pintar(); return; }
       if (sel >= 0 && fichas[sel].t === fichas[i].t) {
-        fichas[sel].vivo = false; fichas[i].vivo = false;
-        historial.push([sel, i]);
+        const a = sel;
+        fichas[a].vivo = false; fichas[i].vivo = false;
+        historial.push([a, i]);
         sel = -1; mov++;
+        animarPareja(a, i);
+        global.Sonidos && global.Sonidos.efecto('acierto');
         despues(revisarFinal, 0);
         pintar();
         return;
       }
+      if (sel >= 0) sacudir(sel);
       sel = i;
       pintar();
+    }
+
+    function refrescarCaras() {
+      fichas.forEach((f, i) => { if (f.vivo && botones[i]) { const viejo = botones[i].querySelector('.mj__forma'); if (viejo) viejo.replaceWith(svgFicha(f.t)); } });
+    }
+    function mezclarAhora() {
+      if (fase === 'ganado') return;
+      if (!repartir(fichas, tiposRestantes(fichas))) { notificar('No se pudo mezclar.'); return; }
+      if (fase === 'listo') { fase = 'jugando'; crono.iniciar(); }
+      mezclas++; sel = -1; pistaPar = null; historial = [];
+      refrescarCaras();
+      if (!reducido()) botones.forEach((b, i) => { if (fichas[i].vivo && b.animate) b.animate([{ rotate: '0deg' }, { rotate: (i % 2 ? 6 : -6) + 'deg' }, { rotate: '0deg' }], { duration: 300 }); });
+      pintar();
+      guardarYa();
     }
 
     function revisarFinal() {
@@ -343,7 +353,7 @@
         if (rep) {
           if (atras === 0) historial = [];
           mezclas++;
-          fichas.forEach((f, i) => { if (f.vivo && botones[i]) { const viejo = botones[i].querySelector('.mj__forma'); if (viejo) viejo.replaceWith(svgFicha(f.t)); } });
+          refrescarCaras();
           notificar(atras ? 'Te quedaste sin salida: volvimos ' + atras + (atras === 1 ? ' jugada' : ' jugadas') + ' atrás y mezclamos las fichas.' : 'No quedaban jugadas. Mezclamos las fichas que faltan.');
         }
         pintar();
@@ -404,7 +414,7 @@
       const n = posiciones(guardado.nivel).length;
       const vivas = guardado.tipos.filter((t) => t >= 0);
       ok = guardado.tipos.length === n && vivas.length > 0 && vivas.length % 2 === 0
-        && guardado.tipos.every((t) => Number.isInteger(t) && t >= -1 && t < 36);
+        && guardado.tipos.every((t) => Number.isInteger(t) && t >= -1 && t < CARAS.length) && guardado.v === 3;
       if (ok) {
         const c = {};
         vivas.forEach((t) => { c[t] = (c[t] || 0) + 1; });
@@ -421,7 +431,7 @@
     }
 
     return {
-      pruebas: { tocar, pista, deshacer, fichas: () => fichas, libres: () => libres(fichas), parejas: () => parejasLibres(fichas), nivel: () => nivel },
+      pruebas: { tocar, pista, deshacer, mezclar: mezclarAhora, fichas: () => fichas, libres: () => libres(fichas), parejas: () => parejasLibres(fichas), nivel: () => nivel },
       destruir() {
         destruido = true;
         temporizadores.forEach((id) => clearTimeout(id));

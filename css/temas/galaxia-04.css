@@ -31,7 +31,7 @@ html[data-diseno="galaxia-04"] {
   --borde: #3b4a66;
   --contorno: #c8a85a;
   --velo: rgba(6, 10, 20, .75);
-  --barra: rgba(10, 18, 34, .8);
+  --barra: rgb(10, 18, 34);
   --barra-linea: rgba(200, 168, 90, .5);
   --btn-h-fondo: #1f3052;
   --btn-h-texto: #f3e6bf;

@@ -249,9 +249,9 @@
       e.fase = 'listo';
     }
 
-    function pedirNueva(id) {
+    async function pedirNueva(id) {
       const enCurso = estado && estado.fase === 'jugando' && estado.reveladas > 0;
-      if (enCurso && !global.confirm('Si empezás un juego nuevo, perdés la partida actual. ¿Seguimos?')) return;
+      if (enCurso && !await global.Pasatiempos.confirmar('Si empezás un juego nuevo, perdés la partida actual. ¿Seguimos?')) return;
       nueva(id);
     }
 

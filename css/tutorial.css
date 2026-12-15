@@ -174,3 +174,8 @@ dialog.tut {
 .tc.tubo-t .s1 { background: var(--pal-1); } .tc.tubo-t .s2 { background: var(--pal-2); } .tc.tubo-t .s3 { background: var(--pal-3); }
 .tc.tubo-t .s4 { background: var(--pal-4); }
 .tc.tubo-t.sel { background: var(--superficie-2); color: inherit; }
+
+/* Wordle: mismos colores clásicos que en el juego (verde, amarillo, gris), en todos los diseños */
+.tc.letra-ok { background: #538d4e !important; border-color: #538d4e !important; color: #fff !important; text-shadow: none !important; }
+.tc.letra-casi { background: #b59f3b !important; border-color: #b59f3b !important; color: #fff !important; text-shadow: none !important; }
+.tc.letra-no { background: #6e7173 !important; border-color: #6e7173 !important; color: #fff !important; text-shadow: none !important; }

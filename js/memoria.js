@@ -16,28 +16,16 @@
   };
   const ORDEN = ['facil', 'medio', 'dificil', 'experto'];
 
-  // Figuras en una grilla de 24×24. Se pintan con el color de texto de cada carta.
-  const FIGURAS = [
-    { n: 'círculo', d: '<circle cx="12" cy="12" r="8.5"/>' },
-    { n: 'cuadrado', d: '<rect x="4" y="4" width="16" height="16"/>' },
-    { n: 'triángulo', d: '<path d="M12 3l9.5 17.5h-19z"/>' },
-    { n: 'rombo', d: '<path d="M12 2l9 10-9 10-9-10z"/>' },
-    { n: 'estrella', d: '<path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.7 7-6.3-3.8-6.3 3.8 1.7-7L2 9.2l7.1-.6z"/>' },
-    { n: 'corazón', d: '<path d="M12 21C4 15 2 11 2 8a5 5 0 0 1 10-1 5 5 0 0 1 10 1c0 3-2 7-10 13z"/>' },
-    { n: 'cruz', d: '<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>' },
-    { n: 'anillo', d: '<circle cx="12" cy="12" r="6.5" fill="none" stroke="currentColor" stroke-width="4"/>' },
-    { n: 'luna', d: '<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>' },
-    { n: 'hexágono', d: '<path d="M12 2l8.7 5v10L12 22l-8.7-5V7z"/>' },
-    { n: 'rayo', d: '<path d="M13 2L4 14h6l-1 8 9-12h-6z"/>' },
-    { n: 'gota', d: '<path d="M12 2c4 5 7 8 7 12a7 7 0 0 1-14 0c0-4 3-7 7-12z"/>' },
-    { n: 'flecha', d: '<path d="M12 2l9 10h-5v10H8V12H3z"/>' },
-    { n: 'bandera', d: '<path d="M5 3h2v18H5zM8 4l12 5-12 5z"/>' },
-    { n: 'casa', d: '<path d="M12 3l9 7v11H3V10z"/>' }
-  ];
-
-  function svgFigura(k) {
-    return '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' + FIGURAS[k].d + '</svg>';
-  }
+  // Dibujos hechos con IA (Figma), en img/memoria/<categoría>/<id>.webp. Cada partida usa una categoría.
+  const CATEGORIAS = {
+    animales: ['gato:Gato', 'perro:Perro', 'zorro:Zorro', 'buho:Búho', 'conejo:Conejo', 'oso:Oso', 'panda:Panda', 'pinguino:Pingüino',
+      'rana:Rana', 'tortuga:Tortuga', 'elefante:Elefante', 'leon:León', 'koala:Koala', 'erizo:Erizo', 'ballena:Ballena', 'vaquita:Vaquita de San Antonio'],
+    comida: ['frutilla:Frutilla', 'sandia:Sandía', 'banana:Banana', 'anana:Ananá', 'cerezas:Cerezas', 'palta:Palta', 'limon:Limón', 'uvas:Uvas',
+      'cupcake:Cupcake', 'dona:Dona', 'helado:Helado', 'medialuna:Medialuna', 'torta:Torta', 'galletita:Galletita', 'pera:Pera', 'durazno:Durazno'],
+    objetos: ['globo:Globo aerostático', 'paraguas:Paraguas', 'tetera:Tetera', 'barrilete:Barrilete', 'velero:Velero', 'bici:Bicicleta', 'cactus:Cactus', 'girasol:Girasol',
+      'casita:Casita hongo', 'cohete:Cohete', 'guitarra:Guitarra', 'camara:Cámara', 'reloj:Despertador', 'arcoiris:Arcoíris', 'faro:Faro', 'avioncito:Avión de papel']
+  };
+  const figura = (cat, k) => { const [id, n] = CATEGORIAS[cat][k].split(':'); return { id, n }; };
 
   function mezclar(lista) {
     for (let i = lista.length - 1; i > 0; i--) {
@@ -48,18 +36,18 @@
   }
 
   /* Elige `pares` figuras distintas, las duplica y las mezcla */
-  function generarMazo(pares) {
-    const figuras = mezclar(FIGURAS.map((_, k) => k)).slice(0, pares);
+  function generarMazo(pares, cat) {
+    const figuras = mezclar(CATEGORIAS[cat].map((_, k) => k)).slice(0, pares);
     return mezclar(figuras.concat(figuras));
   }
 
   function mazoValido(s) {
     const nv = NIVELES[s && s.nivel];
-    if (!nv || !Array.isArray(s.mazo) || s.mazo.length !== nv.pares * 2) return false;
+    if (!nv || !CATEGORIAS[s.cat] || !Array.isArray(s.mazo) || s.mazo.length !== nv.pares * 2) return false;
     if (typeof s.halladas !== 'string' || s.halladas.length !== s.mazo.length) return false;
     const cuenta = {};
     for (const f of s.mazo) {
-      if (!Number.isInteger(f) || f < 0 || f >= FIGURAS.length) return false;
+      if (!Number.isInteger(f) || f < 0 || f >= CATEGORIAS[s.cat].length) return false;
       cuenta[f] = (cuenta[f] || 0) + 1;
     }
     return Object.keys(cuenta).length === nv.pares && Object.keys(cuenta).every((f) => cuenta[f] === 2);
@@ -67,6 +55,7 @@
 
   function crear(contenedor) {
     let nivel = 'facil';
+    let cat = 'animales';
     let mazo = [];
     let halladas = [];   // true si la carta ya tiene pareja
     let abiertas = [];   // índices dados vuelta y todavía sin resolver (0, 1 o 2)
@@ -114,7 +103,7 @@
       const col = (k % NIVELES[nivel].cols) + 1;
       const visible = halladas[k] || abiertas.includes(k);
       return visible
-        ? 'Carta ' + FIGURAS[mazo[k]].n + (halladas[k] ? ', con pareja' : '')
+        ? 'Carta ' + figura(cat, mazo[k]).n + (halladas[k] ? ', con pareja' : '')
         : 'Carta boca abajo, fila ' + fila + ', columna ' + col;
     }
 
@@ -132,8 +121,9 @@
       tablero.style.setProperty('--cols', String(NIVELES[nivel].cols));
       cartas = [];
       mazo.forEach((f, k) => {
-        const cara = el('span', { clase: 'mem__cara', html: svgFigura(f) });
-        cara.style.setProperty('--ph', String(Math.round((f * 360) / FIGURAS.length * 1)));
+        const cara = el('span', { clase: 'mem__cara' });
+        const img = el('img', { attrs: { src: 'img/memoria/' + cat + '/' + figura(cat, f).id + '.webp', alt: '', width: '160', height: '160', draggable: 'false', decoding: 'async' } });
+        cara.append(img);
         const c = el('button', { clase: 'mem__carta', attrs: { type: 'button', 'data-k': String(k) } },
           el('span', { clase: 'mem__dorso', attrs: { 'aria-hidden': 'true' } }), cara);
         c.addEventListener('click', () => dar(k));
@@ -148,7 +138,7 @@
     /* --- Guardado --- */
     function serializar() {
       if (fase !== 'jugando') return null;
-      return { nivel, mazo, halladas: halladas.map((h) => (h ? '1' : '0')).join(''), mov, ms: Math.round(crono.transcurrido) };
+      return { nivel, cat, mazo, halladas: halladas.map((h) => (h ? '1' : '0')).join(''), mov, ms: Math.round(crono.transcurrido) };
     }
     function guardarYa() {
       const s = serializar();
@@ -159,7 +149,12 @@
     /* --- Partidas --- */
     function nueva(id) {
       nivel = id;
-      mazo = generarMazo(NIVELES[id].pares);
+      // otra categoría que la de la partida anterior
+      const previa = Almacen.leer('memoria:categoria');
+      const opciones = Object.keys(CATEGORIAS).filter((c) => c !== previa);
+      cat = opciones[Math.floor(Math.random() * opciones.length)];
+      Almacen.escribir('memoria:categoria', cat);
+      mazo = generarMazo(NIVELES[id].pares, cat);
       halladas = mazo.map(() => false);
       abiertas = [];
       mov = 0;
@@ -171,13 +166,14 @@
       construir();
     }
 
-    function pedirNueva(id) {
-      if (fase === 'jugando' && mov > 0 && !global.confirm('Si empezás un juego nuevo, perdés la partida actual. ¿Seguimos?')) return;
+    async function pedirNueva(id) {
+      if (fase === 'jugando' && mov > 0 && !await global.Pasatiempos.confirmar('Si empezás un juego nuevo, perdés la partida actual. ¿Seguimos?')) return;
       nueva(id);
     }
 
     function cargar(s) {
       nivel = s.nivel;
+      cat = s.cat;
       mazo = s.mazo.slice();
       halladas = Array.from(s.halladas, (ch) => ch === '1');
       abiertas = [];
@@ -202,12 +198,14 @@
       const [a, b] = abiertas;
       if (mazo[a] === mazo[b]) {
         halladas[a] = halladas[b] = true;
+        if (!halladas.every(Boolean)) global.Sonidos && global.Sonidos.efecto('acierto');
         abiertas = [];
         pintarCarta(a);
         pintarCarta(b);
         if (halladas.every(Boolean)) ganar();
         else guardarYa();
       } else {
+        global.Sonidos && global.Sonidos.efecto('error');
         bloqueado = true;
         despues(() => {
           abiertas = [];

@@ -1,0 +1,103 @@
+/* panel.css · Panel de controles de los juegos y tamaños según la pantalla
+   El panel lo arma js/app.js (organizarPanel): .jg > .jg__panel (controles) + .jg__juego (tablero) + .jg__acciones.
+   Lleva la clase .panel, así cada diseño lo viste como sus paneles (madera, pantallita arcade, papel, etc.). */
+
+/* ---------- Celular y tablet: panel arriba, compacto; acciones abajo del tablero ---------- */
+.jg__panel.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0 0 14px;
+  padding: 12px;
+}
+.jg__panel .jg__fila { margin: 0; gap: 10px; }
+.jg__panel .modos { margin: 0; }
+.jg__juego { min-width: 0; }
+.jg--panel > .jg__acciones { margin-top: 16px; }
+
+/* En pantallas chicas: todo entra en el ancho, sin scroll lateral */
+/* En el celular el panel es compacto, para que el tablero se vea sin bajar: las filas se desarman
+   y todo fluye en una o dos líneas (modo y nivel arriba; nuevo juego, tiempo y pausa abajo) */
+@media (max-width: 759px) {
+  .jg__panel.panel {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px;
+    margin-bottom: 10px;
+  }
+  .jg__panel .jg__fila { display: contents; }
+  .jg__panel :is(.seg, .modos) { flex: 1 1 100%; display: flex; flex-wrap: wrap; }
+  .jg__panel :is(.seg, .modos) > * { flex: 1 1 0; min-width: min-content; text-align: center; white-space: normal; line-height: 1.15; }
+  .jg__panel .datos { gap: 6px; }
+  .jg__panel .dato { padding: 4px 10px; }
+  .jg__panel .dato__valor { font-size: 1.1rem; }
+  .jg__panel .btn { min-height: 40px; padding-block: 6px; }
+}
+#vista-juego, #area-juego, .jg, .jg__juego { max-width: 100%; }
+#area-juego { overflow-x: clip; }
+
+/* ---------- Compu: tablero a la izquierda, panel y acciones a la derecha ---------- */
+@media (min-width: 960px) {
+  .jg.jg--panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas: "juego panel" "juego acciones" "juego .";
+    column-gap: 28px;
+    max-width: calc(var(--jg-ancho, 600px) + 308px);
+  }
+  .jg--ancho.jg--panel { --jg-ancho: 100%; max-width: 100%; }
+  .jg--panel > .jg__panel {
+    grid-area: panel;
+    position: sticky;
+    top: 88px;
+    align-self: start;
+    margin: 0;
+    padding: 16px;
+  }
+  .jg--panel > .jg__juego { grid-area: juego; }
+  .jg--panel > .jg__acciones {
+    grid-area: acciones;
+    align-self: start;
+    justify-content: stretch;
+    margin-top: 14px;
+  }
+  .jg--panel > .jg__acciones > * { flex: 1 1 calc(50% - 10px); }
+  /* En el panel angosto, cada fila va apilada y los botones ocupan todo el ancho */
+  .jg__panel .jg__fila { flex-direction: column; align-items: stretch; }
+  .jg__panel .jg__fila > * { width: 100%; justify-content: center; }
+  .jg__panel .seg { display: flex; flex-wrap: wrap; }
+  .jg__panel .seg > button { flex: 1 1 auto; }
+  .jg__panel .datos { justify-content: space-around; }
+  .jg__panel .modos { display: flex; }
+  .jg__panel .modos > * { flex: 1 1 0; text-align: center; }
+  /* Los tableros cuadrados no pasan del alto de la ventana, así se ven enteros sin bajar */
+  .jg--panel > .jg__juego { max-width: min(100%, calc(100dvh - 200px)); width: 100%; justify-self: center; }
+  .jg--ancho.jg--panel > .jg__juego { max-width: 100%; }
+}
+
+/* ---------- Panel con imagen propia de cada diseño (marcos generados con IA, img/paneles/<id>.webp) ---------- */
+html:not([data-diseno]) .jg__panel.panel { border: 20px solid transparent; border-image: url("../img/paneles/clasico.webp") 42 fill / 20px stretch; background: none; border-radius: 0; box-shadow: 0 8px 22px rgba(0,0,0,.28); }
+html[data-diseno="rustico-01"] .jg__panel.panel { border: 22px solid transparent; border-image: url("../img/paneles/rustico-01.webp") 46 fill / 22px stretch; background: none; border-radius: 0; box-shadow: 0 8px 22px rgba(0,0,0,.28); color: #3b2412; --tinta-panel: #3b2412; }
+html[data-diseno="rustico-02"] .jg__panel.panel { border: 12px solid transparent; border-image: url("../img/paneles/rustico-02.webp") 22 fill / 12px stretch; background: none; border-radius: 0; box-shadow: 0 8px 22px rgba(0,0,0,.28); color: #f5ead0; --tinta-panel: #f5ead0; }
+html[data-diseno="rustico-03"] .jg__panel.panel { border: 22px solid transparent; border-image: url("../img/paneles/rustico-03.webp") 48 fill / 22px stretch; background: none; border-radius: 0; box-shadow: 0 8px 22px rgba(0,0,0,.28); color: #3d2313; --tinta-panel: #3d2313; }
+html[data-diseno="rustico-06"] .jg__panel.panel { border: 14px solid transparent; border-image: url("../img/paneles/rustico-06.webp") 28 fill / 14px stretch; background: none; border-radius: 0; box-shadow: 0 8px 22px rgba(0,0,0,.28); color: #2b1a12; --tinta-panel: #2b1a12; }
+html[data-diseno="pixel-01"] .jg__panel.panel { border: 18px solid transparent; border-image: url("../img/paneles/pixel-01.webp") 38 fill / 18px stretch; background: none; border-radius: 0; box-shadow: 0 8px 22px rgba(0,0,0,.28); }
+html[data-diseno="pixel-10"] .jg__panel.panel { border: 16px solid transparent; border-image: url("../img/paneles/pixel-10.webp") 34 fill / 16px stretch; background: none; border-radius: 0; box-shadow: 0 8px 22px rgba(0,0,0,.28); }
+html[data-diseno="cozy-01-06"] .jg__panel.panel { border: 15px solid transparent; border-image: url("../img/paneles/cozy-01-06.webp") 30 fill / 15px stretch; background: none; border-radius: 0; box-shadow: 0 8px 22px rgba(0,0,0,.28); color: #4a2e1f; --tinta-panel: #4a2e1f; }
+html[data-diseno="cozy-04-10"] .jg__panel.panel { border: 14px solid transparent; border-image: url("../img/paneles/cozy-04-10.webp") 26 fill / 14px stretch; background: none; border-radius: 0; box-shadow: 0 8px 22px rgba(0,0,0,.28); color: #2f2a24; --tinta-panel: #2f2a24; }
+html[data-diseno="clay-05"] .jg__panel.panel { border: 26px solid transparent; border-image: url("../img/paneles/clay-05.webp") 66 fill / 26px stretch; background: none; border-radius: 0; box-shadow: 0 8px 22px rgba(0,0,0,.28); color: #3a2a18; --tinta-panel: #3a2a18; }
+html[data-diseno="zen-03"] .jg__panel.panel { border: 10px solid transparent; border-image: url("../img/paneles/zen-03.webp") 18 fill / 10px stretch; background: none; border-radius: 0; box-shadow: 0 8px 22px rgba(0,0,0,.28); color: #2b2b2b; --tinta-panel: #2b2b2b; }
+html[data-diseno="neon-03"] .jg__panel.panel { border: 15px solid transparent; border-image: url("../img/paneles/neon-03.webp") 30 fill / 15px stretch; background: none; border-radius: 0; box-shadow: 0 8px 22px rgba(0,0,0,.28); }
+html[data-diseno="neon-02-10"] .jg__panel.panel { border: 22px solid transparent; border-image: url("../img/paneles/neon-02-10.webp") 52 fill / 22px round; background: none; border-radius: 0; box-shadow: 0 8px 22px rgba(0,0,0,.28); }
+html[data-diseno="galaxia-02"] .jg__panel.panel { border: 16px solid transparent; border-image: url("../img/paneles/galaxia-02.webp") 34 fill / 16px stretch; background: none; border-radius: 0; box-shadow: 0 8px 22px rgba(0,0,0,.28); }
+html[data-diseno="galaxia-03"] .jg__panel.panel { border: 16px solid transparent; border-image: url("../img/paneles/galaxia-03.webp") 34 fill / 16px stretch; background: none; border-radius: 0; box-shadow: 0 8px 22px rgba(0,0,0,.28); color: #14213d; --tinta-panel: #14213d; }
+html[data-diseno="galaxia-04"] .jg__panel.panel { border: 18px solid transparent; border-image: url("../img/paneles/galaxia-04.webp") 38 fill / 18px stretch; background: none; border-radius: 0; box-shadow: 0 8px 22px rgba(0,0,0,.28); color: #e9e4d4; --tinta-panel: #e9e4d4; }
+html[data-diseno="comic-04"] .jg__panel.panel { border: 14px solid transparent; border-image: url("../img/paneles/comic-04.webp") 26 fill / 14px stretch; background: none; border-radius: 0; box-shadow: 0 8px 22px rgba(0,0,0,.28); color: #1a1a1a; --tinta-panel: #1a1a1a; }
+html[data-diseno="comic-05"] .jg__panel.panel { border: 14px solid transparent; border-image: url("../img/paneles/comic-05.webp") 26 fill / 14px stretch; background: none; border-radius: 0; box-shadow: 0 8px 22px rgba(0,0,0,.28); color: #111111; --tinta-panel: #111111; }
+html[data-diseno="comic-09"] .jg__panel.panel { border: 16px solid transparent; border-image: url("../img/paneles/comic-09.webp") 34 fill / 16px stretch; background: none; border-radius: 0; box-shadow: 0 8px 22px rgba(0,0,0,.28); color: #2a2320; --tinta-panel: #2a2320; }
+.jg__panel.panel::before, .jg__panel.panel::after { content: none !important; }
+.jg__panel.panel .dato__etiqueta, .jg__panel.panel .dato__valor { color: inherit; }

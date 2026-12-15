@@ -452,9 +452,9 @@
       arrancar(generarSopa(config.tema, config.tam, config.dificil), 0, 0);
     }
 
-    function pedirNueva(cambios) {
+    async function pedirNueva(cambios) {
       const enCurso = estado && estado.fase === 'jugando' && estado.palabras.some((p) => p.hallada);
-      if (enCurso && !global.confirm('Si empezás un juego nuevo, perdés la partida actual. ¿Seguimos?')) {
+      if (enCurso && !await global.Pasatiempos.confirmar('Si empezás un juego nuevo, perdés la partida actual. ¿Seguimos?')) {
         pintarControles(); // vuelve el selector a lo que estaba
         return;
       }
@@ -538,11 +538,24 @@
       return t ? Number(t.dataset.i) : -1;
     }
 
+    function limpiarSeleccionDeTexto() {
+      const sel = global.getSelection ? global.getSelection() : null;
+      if (sel && sel.rangeCount && !sel.isCollapsed) sel.removeAllRanges();
+    }
+    // Nunca se arrastra la grilla como si fuera texto o imagen
+    tablero.addEventListener('dragstart', (ev) => ev.preventDefault());
+    tablero.addEventListener('selectstart', (ev) => ev.preventDefault());
+
     tablero.addEventListener('pointerdown', (ev) => {
       if (!estado || estado.fase !== 'jugando' || pausado) return;
       if (ev.pointerType === 'mouse' && ev.button !== 0) return;
       const i = celdaDe(ev);
       if (i < 0) return;
+      // Sin esto, al arrastrar desde una letra hacia la barra de arriba el navegador seleccionaba texto de la página.
+      // Desde ahí, cada toque sobre la grilla arrastraba esa selección (una copia fantasma de la sopa) y el juego no respondía.
+      ev.preventDefault();
+      limpiarSeleccionDeTexto();
+      if (document.activeElement !== tablero) tablero.focus({ preventScroll: true }); // el teclado sigue andando
       gesto = { desde: ancla === null ? i : ancla, toque: i, tenia: ancla !== null, movio: false, hasta: i };
       if (!gesto.tenia) ancla = i;
       cursor = i;

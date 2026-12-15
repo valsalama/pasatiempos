@@ -10,9 +10,9 @@
   const R2 = Math.SQRT2;
   const AN = 12; const AL = 16; // tamaño del tablero en unidades (el cuadrado completo del tangram mide 4)
   const NIVELES = {
-    facil: { nombre: 'Fácil', guias: true, cobertura: 0.93, exceso: 0.07 },
-    medio: { nombre: 'Medio', guias: false, cobertura: 0.94, exceso: 0.06 },
-    dificil: { nombre: 'Difícil', guias: false, cobertura: 0.96, exceso: 0.04 }
+    facil: { nombre: 'Fácil', guias: true },
+    medio: { nombre: 'Medio', guias: false },
+    dificil: { nombre: 'Difícil', guias: false }
   };
   const ORDEN = ['facil', 'medio', 'dificil'];
 
@@ -27,6 +27,9 @@
   const TIPOS = ['TG', 'TG', 'TM', 'TP', 'TP', 'CU', 'PA'];
   const BANDEJA = [[2.3, 10.5], [6.0, 10.5], [9.6, 10.7], [1.7, 13.9], [4.3, 13.9], [6.9, 13.9], [10.0, 13.9]];
   const EPS = 1e-6;
+  /* Para ganar se mira siempre dónde está cada pieza AHORA. La pieza más chica ocupa 1/16 de la silueta (6,25 %),
+     así que estos márgenes solo perdonan el borde de las piezas, nunca una pieza afuera, encimada o con un hueco. */
+  const TOLERANCIA = { cobertura: 0.985, exceso: 0.015, doble: 0.015 };
 
   /* Cada forma se guarda centrada en su centroide */
   Object.keys(FORMAS).forEach((k) => {
@@ -135,16 +138,24 @@
     const S = sol.map((p) => poligono(p.tipo, p.cx, p.cy, p.r, p.f));
     const J = pz.map((p) => poligono(p.tipo, p.cx, p.cy, p.r, p.f));
     const c = cajaDe(S.concat(J));
-    let enSil = 0; let ambos = 0; let sobra = 0;
+    let enSil = 0; let ambos = 0; let sobra = 0; let doble = 0;
     const paso = 0.08;
-    for (let y = c.y0; y <= c.y1; y += paso) for (let x = c.x0; x <= c.x1; x += paso) {
+    // La grilla de puntos va corrida un poco en cada eje (y distinto en x que en y) para no caer justo
+    // sobre los bordes rectos o diagonales de las piezas, donde un punto contaría para dos piezas a la vez
+    for (let y = c.y0 + paso * 0.613; y <= c.y1; y += paso) for (let x = c.x0 + paso * 0.271; x <= c.x1; x += paso) {
       const a = S.some((p) => dentro(p, x, y));
-      const b = J.some((p) => dentro(p, x, y));
+      let n = 0;
+      for (let k = 0; k < J.length; k++) if (dentro(J[k], x, y)) n++;
       if (a) enSil++;
-      if (a && b) ambos++;
-      if (!a && b) sobra++;
+      if (a && n) ambos++;
+      if (!a && n) sobra++;
+      if (n > 1) doble++;
     }
-    return { cobertura: enSil ? ambos / enSil : 0, exceso: enSil ? sobra / enSil : 1 };
+    return {
+      cobertura: enSil ? ambos / enSil : 0,
+      exceso: enSil ? sobra / enSil : 1,
+      doble: enSil ? doble / enSil : 1
+    };
   }
 
   /* ---------- Interfaz ---------- */
@@ -246,17 +257,10 @@
 
     function revisar() {
       if (base.fase() === 'ganado') return;
-      const cfg = NIVELES[base.nivel()];
       const e = evaluar(sol, pz);
-      if (e.cobertura >= cfg.cobertura && e.exceso <= cfg.exceso && !solapadas()) {
+      if (e.cobertura >= TOLERANCIA.cobertura && e.exceso <= TOLERANCIA.exceso && e.doble <= TOLERANCIA.doble) {
         base.ganar({ titulo: 'Silueta armada', mensaje: 'Encajaron las siete piezas.' });
       }
-    }
-    function solapadas() {
-      const J = pz.map((p) => poligono(p.tipo, p.cx, p.cy, p.r, p.f));
-      let area = 0;
-      for (let i = 0; i < 7; i++) for (let j = i + 1; j < 7; j++) if (solapan(J[i], J[j])) area++;
-      return area > 1;
     }
 
     function ajustar(i) {

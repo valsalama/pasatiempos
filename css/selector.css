@@ -22,8 +22,8 @@ dialog.sd { width: min(760px, calc(100% - 24px)); max-height: min(88dvh, 820px);
 }
 .sd__ops {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 128px), 1fr));
+  gap: 8px;
 }
 
 /* Cada diseño: vista previa + nombre. El radio queda accesible pero sin el círculo del navegador */
@@ -45,9 +45,11 @@ dialog.sd { width: min(760px, calc(100% - 24px)); max-height: min(88dvh, 820px);
 .sd-op__vista { display: block; aspect-ratio: 16 / 10; background: var(--superficie-2); overflow: hidden; }
 .sd-op__img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .sd-op__img--falta { visibility: hidden; }
-.sd-op__texto { display: grid; gap: 2px; padding: 8px 10px 10px; }
-.sd-op__nombre { font: var(--w-neg) 1rem/1.2 var(--fuente-titulo); color: var(--tinta); }
-.sd-op__estado { font-size: .82rem; font-weight: var(--w-neg); color: var(--acento); min-height: 1.1em; }
+.sd-op__texto { position: absolute; left: 0; right: 0; bottom: 0; display: block; padding: 0; pointer-events: none; }
+/* Sin nombre a la vista: solo la imagen. El nombre queda para lectores de pantalla */
+.sd-op__nombre { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.sd-op__estado { display: block; font-size: .72rem; font-weight: var(--w-neg); color: var(--sobre-acento, #fff); background: var(--acento); text-align: center; }
+.sd-op__estado:empty { display: none; }
 .sd-op--cargando { opacity: .75; cursor: progress; }
 
 .sd__error {

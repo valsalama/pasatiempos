@@ -31,7 +31,7 @@
         { texto: 'Ahora las puntas son los triángulos. Tocá los dos.', pista: 'Los dos triángulos.', clic: ['m1', 'm4'], tras: par('m1', 'm4', ['m2', 'm3']) },
         { texto: 'Quedan los dos rombos, libres los dos. Tocalos.', pista: 'Los dos rombos del medio.', clic: ['m2', 'm3'], tras: par('m2', 'm3', []) }
       ],
-      fin: 'Tablero despejado. En el juego las fichas están apiladas en capas: una ficha con otra encima tampoco se puede sacar. Cada ficha es una forma con un color. Si te quedás sin jugadas, el juego mezcla las que quedan, y siempre hay solución. Con Pista te marca una pareja y con Deshacer volvés atrás.'
+      fin: 'Tablero despejado. En el juego las fichas están apiladas en capas: una ficha con otra encima tampoco se puede sacar. Si te quedás sin jugadas, el juego mezcla las que quedan, y siempre hay solución. Con Mezclar las mezclás cuando quieras.'
     };
   });
 
